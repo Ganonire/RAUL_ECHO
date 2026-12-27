@@ -737,9 +737,9 @@ RAULE ECHO — студенческий игровой проект, созда�
     const infoText = get("settingsInfoText");
     const titleText = get("menuTitleText");
     const menuBackground = get("menuBackground");
-    const stopVideo = startMenuVideo("coast-menu-v2.mp4", [get("lighthouse_1920x")].filter(Boolean));
+    const stopVideo = startMenuVideo("coast-menu-v2.mp4", [get("ФонМеню")].filter(Boolean));
     const stopLogo = startMenuVideo("raul-echo.webm",
-      runtime.objects["ГлитчанимацияPAULECHO"]?.getAllInstances() ?? [], true);
+      runtime.objects["ЛоготипМеню"]?.getAllInstances() ?? [], true);
 
     // Кадры menuBackground: 0 — старт игры, 1 — возврат/вход из игры.
     if (menuBackground && "animationFrame" in menuBackground) {
