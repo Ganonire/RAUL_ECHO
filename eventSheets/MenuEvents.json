@@ -79,10 +79,10 @@
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 690934407094484,
+					"sid": 444489988309210,
 					"parameters": {
 						"variable": "menuGlitchDelay",
-						"value": "random(6, 12)"
+						"value": "random(6,9)"
 					}
 				}
 			],
@@ -144,10 +144,10 @@
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 132459760982101,
+					"sid": 637359656618194,
 					"parameters": {
 						"variable": "menuGlitchDelay",
-						"value": "random(6,12)"
+						"value": "random(6,9)"
 					}
 				}
 			],

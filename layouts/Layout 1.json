@@ -534,7 +534,7 @@
 					"type": "changeFrameButton",
 					"properties": {
 						"type": "button",
-						"text": "<->",
+						"text": "<<->>",
 						"tooltip": "",
 						"initially-visible": true,
 						"enabled": true,
@@ -561,10 +561,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 11,
-						"y": 230,
-						"width": 91,
-						"height": 578,
+						"x": 8,
+						"y": 255,
+						"width": 72,
+						"height": 572,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -1772,6 +1772,46 @@
 							1,
 							1,
 							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "blackBlock",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 46,
+					"sid": 764030532216332,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1869,
+						"y": 1907,
+						"width": 4051.9999999999995,
+						"height": 1537,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
 						],
 						"z": 0,
 						"angle": 0
