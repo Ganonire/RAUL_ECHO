@@ -25,6 +25,8 @@ const DATA_PATHS = Object.freeze({
   echoDialogues: "echo_dialogues.json",
   reactions: "reactions.json",
   voiceAnalysis: "voice_analysis.json",
+  courierPersonalities: "courier_personalities.json",
+  echoProgression: "echo_progression.json",
 });
 
 let generatorDataPromise = null;
@@ -97,7 +99,23 @@ function prepareData(files) {
     }
   }
 
-  return { ...files, index };
+  const personalities = requireArray(files.courierPersonalities.profiles, "courierPersonalities.profiles");
+  const echoStages = requireArray(files.echoProgression.stages, "echoProgression.stages");
+  const personalityIndex = indexById(personalities, "courierPersonalities.profiles");
+  for (const stage of echoStages) {
+    if (!Array.isArray(stage.signals) || stage.signals.length === 0) {
+      throw new Error("SIDE ECHO: у стадии Эха отсутствует список signals");
+    }
+  }
+  for (const profile of personalities) {
+    for (const category of ["greetings", "weather", "cargo", "route", "sound"]) {
+      if (profile[category] !== undefined && !Array.isArray(profile[category])) {
+        throw new Error(`SIDE ECHO: ${profile.id}.${category} должен быть массивом`);
+      }
+    }
+  }
+
+  return { ...files, index, personalityIndex };
 }
 
 export function loadGeneratorData(runtime) {
@@ -286,7 +304,66 @@ function applyEchoError(field, claims, data) {
   return JSON.stringify(claims) !== before;
 }
 
-function buildDialogue(person, data, previousIds) {
+function pickProfileTemplate(profile, category, previousIds) {
+  const lines = profile?.[category];
+  if (!Array.isArray(lines) || lines.length === 0) return null;
+  const templates = lines.map((text, index) => ({
+    id: `${profile.id}_${category}_${index}`,
+    text,
+  }));
+  return pickTemplate(templates, previousIds, `personality_${profile.id}_${category}`);
+}
+
+function assignPersonality(callsign, data, personalityByCallsign) {
+  const key = callsign.id;
+  if (personalityByCallsign.has(key)) return personalityByCallsign.get(key);
+  const profiles = data.courierPersonalities.profiles;
+  const matching = profiles.filter((profile) =>
+    (profile.callsigns || []).some((name) =>
+      name.toLocaleLowerCase("ru") === callsign.text.toLocaleLowerCase("ru") ||
+      name === callsign.id
+    )
+  );
+  const candidates = (matching.length > 0 ? matching : profiles).slice().sort((a, b) => a.id.localeCompare(b.id));
+  // Deterministic assignment: the same callsign keeps its speech style between shifts.
+  let hash = 0;
+  for (const character of key) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+  const selected = candidates[hash % candidates.length];
+  personalityByCallsign.set(key, selected.id);
+  return selected.id;
+}
+
+function getEchoStage(signalNumber, data) {
+  return data.echoProgression.stages.find((stage) => stage.signals.includes(signalNumber)) ||
+    data.echoProgression.stages[data.echoProgression.stages.length - 1];
+}
+
+function pickEchoStoryLine(person, data, previousIds, signalNumber) {
+  const stage = getEchoStage(signalNumber, data);
+  const flags = new Set(person.echoKnowledgeFlags || []);
+  const templates = data.echoDialogues.templates.filter((template) => {
+    const minimum = template.stage_min ?? 1;
+    const maximum = template.stage_max ?? 10;
+    const required = template.requires || [];
+    return signalNumber >= minimum && signalNumber <= maximum && required.every((flag) => flags.has(flag));
+  });
+  if (templates.length === 0) {
+    // Safe fallback: neutral lines that do not require unavailable knowledge.
+    const fallback = data.echoDialogues.templates.filter((template) =>
+      (template.requires || []).length === 0 && (template.stage_min ?? 1) <= signalNumber &&
+      (template.stage_max ?? 10) >= signalNumber
+    );
+    return pickTemplate(fallback.length ? fallback : data.echoDialogues.templates, previousIds, "echoStory");
+  }
+  // The progression stage is authoritative; template ranges only refine which lines are eligible.
+  const stageNumbers = stage.signals || [signalNumber];
+  const stageFiltered = templates.filter((template) =>
+    stageNumbers.some((number) => number >= (template.stage_min ?? 1) && number <= (template.stage_max ?? 10))
+  );
+  return pickTemplate(stageFiltered.length ? stageFiltered : templates, previousIds, "echoStory");
+}
+
+function buildDialogue(person, data, previousIds, signalNumber) {
   const { facts, claims } = person;
   const cargo = fromId(data.index.cargo, claims.cargoId, "груз");
   const start = fromId(data.index.locations, claims.startLocationId, "локация");
@@ -303,38 +380,65 @@ function buildDialogue(person, data, previousIds) {
     end_location_dative: end.forms.dative,
     sound_list: soundNames(claims.soundIds, data).join(", "),
   };
+  const personality = data.personalityIndex.get(person.personalityId);
 
-  return {
-    greetings: renderTemplate(pickTemplate(data.greetings.templates, previousIds, "greetings"), values),
-    cargo: renderTemplate(pickTemplate(data.cargoDialogues.templates, previousIds, "cargo"), values),
-    weather: renderTemplate(pickTemplate(data.weatherDialogues.templates, previousIds, "weather"), values),
-    route: renderTemplate(pickTemplate(data.routeDialogues.templates, previousIds, "route"), values),
-    sound: renderTemplate(pickTemplate(data.soundDialogues.templates, previousIds, "sound"), values),
+  function phrase(category, baseTemplates, key) {
+    const profileTemplate = pickProfileTemplate(personality, category, previousIds);
+    const template = profileTemplate || pickTemplate(baseTemplates, previousIds, key);
+    return renderTemplate(template, values);
+  }
+
+  const dialogue = {
+    greetings: phrase("greetings", data.greetings.templates, "greetings"),
+    cargo: phrase("cargo", data.cargoDialogues.templates, "cargo"),
+    weather: phrase("weather", data.weatherDialogues.templates, "weather"),
+    route: phrase("route", data.routeDialogues.templates, "route"),
+    sound: phrase("sound", data.soundDialogues.templates, "sound"),
   };
+
+  if (person.isEcho) {
+    const storyLine = pickEchoStoryLine(person, data, previousIds, signalNumber);
+    dialogue.greetings = renderTemplate(storyLine, values);
+  }
+  return dialogue;
 }
 
 function buildReactions(isEcho, data, previousIds) {
+  function reaction(trigger, key) {
+    const group = data.reactions.reactions.find((item) => item.trigger === trigger);
+    if (!group) throw new Error(`SIDE ECHO: не найдена реакция ${trigger}`);
+    const template = pickTemplate(group.templates.map((text, index) => ({
+      id: `${group.id || key}_${index}`,
+      text,
+    })), previousIds, key);
+    return template.text;
+  }
+
   if (isEcho) {
+    const groups = data.echoDialogues.reactions || [];
+    function echoReaction(trigger, key, fallback) {
+      const group = groups.find((item) => item.trigger === trigger);
+      if (!group || !Array.isArray(group.templates) || group.templates.length === 0) return fallback;
+      return pickTemplate(group.templates.map((text, index) => ({
+        id: `${group.id || key}_${index}`,
+        text,
+      })), previousIds, key).text;
+    }
     return {
-      transfer: pickTemplate(data.echoDialogues.templates, previousIds, "echoTransfer").text,
-      decline: pickTemplate(data.echoDialogues.templates, previousIds, "echoDecline").text,
-      end: pickTemplate(data.echoDialogues.templates, previousIds, "echoEnd").text,
+      transfer: echoReaction("player_gives_coordinates", "echoTransfer", "Координаты приняты."),
+      decline: echoReaction("player_refuses_coordinates", "echoDecline", "Отказ принят."),
+      end: echoReaction("player_ends_call", "echoEnd", "Связь окончена."),
     };
   }
 
-  function reaction(trigger) {
-    const group = data.reactions.reactions.find((item) => item.trigger === trigger);
-    if (!group) throw new Error(`SIDE ECHO: не найдена реакция ${trigger}`);
-    return rnd(group.templates);
-  }
   return {
-    transfer: reaction("player_gives_coordinates"),
-    decline: reaction("player_refuses_coordinates"),
-    end: reaction("player_ends_call"),
+    transfer: reaction("player_gives_coordinates", "reactionTransfer"),
+    decline: reaction("player_refuses_coordinates", "reactionDecline"),
+    end: reaction("player_ends_call", "reactionEnd"),
   };
 }
 
-function finalizePerson(base, isEcho, data, previousIds) {
+function finalizePerson(base, isEcho, data, previousIds, signalNumber, personalityByCallsign) {
   const { facts, fax } = base;
   const claims = {
     frequencyMhz: facts.frequencyMhz,
@@ -344,7 +448,9 @@ function finalizePerson(base, isEcho, data, previousIds) {
     arrivalWeatherId: facts.routePoints.end.weatherId,
     soundIds: facts.routePoints.end.expectedSoundIds.slice(),
   };
-  const person = { facts, fax, claims, isEcho, mistakes: [], generationVersion: 4 };
+  const person = { facts, fax, claims, isEcho, mistakes: [], generationVersion: 4, signalNumber };
+  person.personalityId = assignPersonality(data.index.names.get(facts.callsignId), data, personalityByCallsign);
+  person.echoKnowledgeFlags = [];
 
   if (isEcho) {
     const rules = data.echoSettings;
@@ -360,7 +466,7 @@ function finalizePerson(base, isEcho, data, previousIds) {
     }
   }
 
-  person.dialogue = buildDialogue(person, data, previousIds);
+  person.dialogue = buildDialogue(person, data, previousIds, signalNumber);
   person.reactions = buildReactions(isEcho, data, previousIds);
   person.voiceAnalysis = pickTemplate(data.voiceAnalysis.templates, previousIds, "voiceAnalysis").text;
 
@@ -441,8 +547,9 @@ export function generateShiftPersons(data) {
   const echoCount = randomRange(echoRules.minimum, echoRules.maximum);
   const echoPositions = new Set(sampleUnique(Array.from({ length: count }, (_, i) => i), echoCount));
   const previousIds = new Map();
+  const personalityByCallsign = new Map();
 
   return records.map((record, index) =>
-    finalizePerson(record, echoPositions.has(index), data, previousIds),
+    finalizePerson(record, echoPositions.has(index), data, previousIds, index + 1, personalityByCallsign),
   );
 }

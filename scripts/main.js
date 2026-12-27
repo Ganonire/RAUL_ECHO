@@ -1230,11 +1230,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       const nextTuned = Math.max(1, Math.min(2000, tuned + delta));
       if (nextTuned === tuned) return;
       tuned = nextTuned;
-      // Предыдущий разговор исчезает с первого реального изменения частоты.
-      if (chatHistory.length > 0) {
-        chatHistory.length = 0;
-        renderDialog();
-      }
       setRadioFrequency();
       if (tuned === Math.round(currentSpeaker.frequency * 10)) {
         radioPhase = "handshake";
@@ -1584,115 +1579,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       });
     }
 
-    // Прокрутка радиодиалога поверх dialogText. В worker-режиме остаётся
-    // прежний Text с последними репликами.
-    let radioScroller = null;
-    let radioScrollerLayout = "";
-    let radioScrollerSignature = null;
-
-    function radioBbcodeToHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\[color=(#[0-9a-f]{6})\]/gi, '<span style="color:$1">')
-        .replace(/\[\/color\]/gi, "</span>")
-        .replace(/\[b\]/gi, "<strong>")
-        .replace(/\[\/b\]/gi, "</strong>")
-        .replace(/\n/g, "<br>");
-    }
-
-    function updateRadioScrollerContent() {
-      if (!radioScroller) return;
-      const signature = chatHistory.join("\u0000");
-      if (signature === radioScrollerSignature) return;
-      radioScrollerSignature = signature;
-      radioScroller.innerHTML = chatHistory.map((entry) =>
-        `<div style="margin:0 0 1em">${radioBbcodeToHtml(entry)}</div>`,
-      ).join("");
-      radioScroller.scrollTop = radioScroller.scrollHeight;
-    }
-
-    function mountRadioScroller() {
-      if (radioScroller || typeof document === "undefined" || runtime.isInWorker) return;
-      const box = document.createElement("div");
-      box.setAttribute("role", "log");
-      box.setAttribute("aria-label", "История радиодиалога");
-      Object.assign(box.style, {
-        position: "fixed",
-        zIndex: "999992",
-        display: "none",
-        overflowY: "auto",
-        overflowX: "hidden",
-        boxSizing: "border-box",
-        padding: "0 12px 12px 0",
-        margin: "0",
-        background: "transparent",
-        color: "#d7e8dc",
-        fontFamily: "Arial, sans-serif",
-        lineHeight: "1.25",
-        whiteSpace: "normal",
-        overflowWrap: "break-word",
-        overscrollBehavior: "contain",
-        touchAction: "pan-y",
-        scrollbarWidth: "thin",
-        scrollbarColor: "rgba(132, 230, 166, .8) transparent",
-      });
-      document.body.appendChild(box);
-      radioScroller = box;
-      radioScrollerSignature = null;
-      updateRadioScrollerContent();
-    }
-
-    function unmountRadioScroller() {
-      radioScroller?.remove();
-      radioScroller = null;
-      radioScrollerLayout = "";
-      radioScrollerSignature = null;
-    }
-
-    function syncRadioScroller() {
-      const wanted = dialogTab === "radio" && !!dialogText && !overlay &&
-        !isGameOver && runtime.globalVars.shopOpen !== 1 &&
-        runtime.globalVars.isTransitioning !== 1 && runtime.globalVars.roomSelect !== 1;
-
-      if (!wanted) {
-        if (radioScroller) radioScroller.style.display = "none";
-        radioScrollerLayout = "";
-        return;
-      }
-
-      if (!radioScroller) mountRadioScroller();
-      if (!radioScroller) return;
-
-      const layer = dialogText.layer;
-      const [x1, y1] = layer.layerToCssPx(dialogText.x, dialogText.y);
-      const [x2, y2] = layer.layerToCssPx(
-        dialogText.x + dialogText.width,
-        dialogText.y + dialogText.height,
-      );
-      const width = x2 - x1;
-      const height = y2 - y1;
-      if (!(width > 0 && height > 0)) {
-        radioScroller.style.display = "none";
-        radioScrollerLayout = "";
-        return;
-      }
-
-      const fontSize = Math.max(12, (width / dialogText.width) * 18);
-      const layoutKey = `${x1}:${y1}:${width}:${height}:${fontSize}`;
-      radioScroller.style.display = "block";
-      if (layoutKey !== radioScrollerLayout) {
-        radioScrollerLayout = layoutKey;
-        Object.assign(radioScroller.style, {
-          left: `${x1}px`, top: `${y1}px`,
-          width: `${width}px`, height: `${height}px`,
-          fontSize: `${fontSize}px`,
-        });
-      }
-      updateRadioScrollerContent();
-    }
-
     function renderDialog() {
       const radioMode = dialogTab === "radio";
       const questionsMode = dialogTab === "questions";
@@ -1700,7 +1586,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       const mailMode = dialogTab === "mail";
 
       syncMailScroller();
-      syncRadioScroller();
       if (dialogTabRadio)
         dialogTabRadio.animationFrame = radioMode || questionsMode ? 1 : 0;
       if (dialogTabDevices)
@@ -1721,10 +1606,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         dialogText.isVisible = true;
       }
 
-      if (radioMode && radioScroller) {
-        // DOM-область показывает всю историю и позволяет прокручивать её.
-        dialogText.isVisible = false;
-      } else if (radioMode) {
+      if (radioMode) {
         const visibleHistory = chatHistory.slice(-6);
         dialogText.text =
           visibleHistory.length > 0 ? visibleHistory.join("\n\n") : "";
@@ -2604,8 +2486,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       finishCatCall();
       updateCatUI();
       updateInventoryUI();
-      // Частота остаётся на месте после передачи координат или отказа.
-      setRadioFrequency();
+      setRadioEmpty();
 
       try {
         runtime.callFunction("PlayStaticNoise");
@@ -3445,7 +3326,6 @@ RAULE ECHO — студенческий игровой проект, созда�
     });
 
     onRuntime("tick", syncMailScroller);
-    onRuntime("tick", syncRadioScroller);
     onRuntime("tick", syncShopList);
 
     // Восстанавливаем радио из сохранения либо запускаем поиск для нового вызова.
@@ -3743,7 +3623,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       if (typeof document !== "undefined") document.removeEventListener("keydown",mapEscape);
       unmountHintScroller();
       unmountMailScroller();
-      unmountRadioScroller();
       unmountShopList();
       debugPanel?.remove();
       debugPanel = null;
