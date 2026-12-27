@@ -932,10 +932,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1667,
-						"y": 29,
-						"width": 185,
-						"height": 50,
+						"x": 1765,
+						"y": 26,
+						"width": 67,
+						"height": 67,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -967,10 +967,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1448,
-						"y": 29,
-						"width": 184,
-						"height": 50,
+						"x": 1689,
+						"y": 25,
+						"width": 67,
+						"height": 67,
 						"originX": 0,
 						"originY": 0,
 						"color": [
