@@ -7,6 +7,7 @@ import { noop, randomInt, rnd, setVisible } from "./utils.js";
 import { END_TEXT, END_FIELD_DEFS, HINT_MEMO_TEXT } from "./content.js";
 import { generateShiftPersons, loadGeneratorData } from "./generator.js";
 import { createAudioManager } from "./audio.js";
+import { mountTerminal } from "./terminal.js";
 
 runOnStartup((runtime) => {
   // --------------------------------------------------------------------------
@@ -118,8 +119,7 @@ RAULE ECHO — студенческий игровой проект, созда�
   // Меняет только оформление: размеры, доступность и обработчики не затрагиваются.
   // --------------------------------------------------------------------------
   const HTML_BUTTON_NAMES = Object.freeze([
-    "menuNewGameButton", "menuContinueButton", "menuSettingsButton",
-    "menuLoreButton", "menuExitButton", "loreBackButton",
+    "loreBackButton",
     "settingsBackButton", "settingsPickSaveFolderButton", "settingsButton",
     "hintButton", "hintCloseButton", "endTempButton", "endMenuButton",
     "askButton", "transferButton", "declineButton",
@@ -184,7 +184,7 @@ RAULE ECHO — студенческий игровой проект, созда�
   const EFFECTS_VOLUME_KEY = "side-echo-effects-volume";
 
   // Восстанавливаем громкость из прошлого запуска.
-  void Promise.all([
+  const volumeReady = Promise.all([
     runtime.storage.getItem(MUSIC_VOLUME_KEY),
     runtime.storage.getItem(EFFECTS_VOLUME_KEY),
   ])
@@ -657,6 +657,75 @@ RAULE ECHO — студенческий игровой проект, созда�
   // --------------------------------------------------------------------------
   // Главное меню
   // --------------------------------------------------------------------------
+  function startMenuVideo(file, posters, isLogo = false) {
+    if (typeof document === "undefined") return noop;
+    const canvas = document.querySelector("canvas");
+    if (!canvas) return noop;
+    if (isLogo) setVisible(posters, false);
+
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("aria-hidden", "true");
+    Object.assign(video.style, {
+      position: "absolute", pointerEvents: "none", objectFit: isLogo ? "contain" : "cover",
+      background: isLogo ? "transparent" : "#080a0a", visibility: "hidden",
+      opacity: isLogo ? "1" : "0.7", zIndex: isLogo ? "1" : "-1",
+      mixBlendMode: isLogo ? "screen" : "normal",
+    });
+    const parent = canvas.parentElement;
+    const isolation = parent.style.isolation;
+    if (!isLogo) parent.style.isolation = "isolate";
+    parent.insertBefore(video, canvas);
+    function fitVideo() {
+      // Корпус монитора начинается на Y=312. Центр логотипа — (960, 156).
+      const width = isLogo ? canvas.offsetWidth * 800 / 1920 : canvas.offsetWidth;
+      const height = isLogo ? width * 320 / 1080 : canvas.offsetHeight;
+      Object.assign(video.style, {
+        left: canvas.offsetLeft + (canvas.offsetWidth - width) / 2 + "px",
+        top: canvas.offsetTop + (isLogo ? canvas.offsetHeight * 156 / 1080 - height / 2 : 0) + "px",
+        width: width + "px", height: height + "px",
+      });
+    }
+    fitVideo();
+    const observer = new ResizeObserver(fitVideo);
+    observer.observe(canvas);
+    window.addEventListener("resize", fitVideo);
+    let disposed = false;
+    function dispose() {
+      if (disposed) return;
+      disposed = true;
+      observer.disconnect();
+      window.removeEventListener("resize", fitVideo);
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.remove();
+      if (!isLogo) parent.style.isolation = isolation;
+    }
+    function fallback(error) {
+      if (disposed) return;
+      console.warn("SIDE ECHO: видео меню недоступно", file, error);
+      setVisible(posters, true);
+      dispose();
+    }
+    video.addEventListener("error", fallback);
+    video.addEventListener("playing", () => {
+      if (disposed) return;
+      fitVideo();
+      video.style.visibility = "visible";
+      setVisible(posters, false);
+    }, { once: true });
+    void (async () => {
+      const src = await runtime.assets.getProjectFileUrl(file);
+      if (disposed) return;
+      video.src = src;
+      await video.play();
+    })().catch(fallback);
+    return dispose;
+  }
+
   async function initStartMenu() {
     const get = (name) => runtime.objects[name]?.getFirstInstance() ?? null;
     const newButton = get("menuNewGameButton");
@@ -668,6 +737,9 @@ RAULE ECHO — студенческий игровой проект, созда�
     const infoText = get("settingsInfoText");
     const titleText = get("menuTitleText");
     const menuBackground = get("menuBackground");
+    const stopVideo = startMenuVideo("coast-menu-v2.mp4", [get("lighthouse_1920x")].filter(Boolean));
+    const stopLogo = startMenuVideo("raul-echo.webm",
+      runtime.objects["ГлитчанимацияPAULECHO"]?.getAllInstances() ?? [], true);
 
     // Кадры menuBackground: 0 — старт игры, 1 — возврат/вход из игры.
     if (menuBackground && "animationFrame" in menuBackground) {
@@ -684,14 +756,18 @@ RAULE ECHO — студенческий игровой проект, созда�
     if (loreButton) loreButton.isEnabled = true;
     if (exitButton) exitButton.isEnabled = true;
 
-    const menuButtons = [
-      newButton,
-      continueButton,
-      settingsButton,
-      loreButton,
-      exitButton,
-      titleText,
-    ].filter(Boolean);
+    const terminal = mountTerminal({
+      menuNewGameButton: newButton,
+      menuContinueButton: continueButton,
+      menuSettingsButton: settingsButton,
+      menuLoreButton: loreButton,
+      menuExitButton: exitButton,
+    });
+    cleanup = () => {
+      terminal?.destroy();
+      stopLogo();
+      stopVideo();
+    };
 
     async function refreshCheckpoint() {
       try {
@@ -703,10 +779,39 @@ RAULE ECHO — студенческий игровой проект, созда�
       if (continueButton) continueButton.isEnabled = !!checkpoint;
     }
 
-    settingsButton?.addEventListener("click", () => {
-        playClick();
+    settingsButton?.addEventListener("click", async () => {
       if (opening) return;
-      runtime.goToLayout(SETTINGS_LAYOUT);
+      playClick();
+      if (!terminal) {
+        runtime.goToLayout(SETTINGS_LAYOUT);
+        return;
+      }
+      await volumeReady;
+      if (opening || runtime.layout.name !== MENU_LAYOUT) return;
+      terminal.openSettings({
+        playClick,
+        music: getMusicVolume(),
+        effects: getEffectsVolume(),
+        changeVolume(channel, value) {
+          const music = channel === "music";
+          (music ? setMusicVolume : setEffectsVolume)(value);
+          const key = music ? MUSIC_VOLUME_KEY : EFFECTS_VOLUME_KEY;
+          void runtime.storage.setItem(key, String(value)).catch(error => {
+            console.warn("SIDE ECHO: не удалось сохранить громкость", error);
+          });
+        },
+        canPickFolder: !hasDesktopDocuments() && supportsPreviewDocuments(),
+        async folderStatus() {
+          if (hasDesktopDocuments()) return "ДОКУМЕНТЫ";
+          if (!supportsPreviewDocuments()) return "НЕДОСТУПНА";
+          return getNativeSaveTag() || await hasDocumentsPermission("readwrite")
+            ? "ПОДКЛЮЧЕНА" : "ВЫБРАТЬ";
+        },
+        async pickFolder() {
+          await requestDocumentsFromClick({ forcePicker: true });
+          if (runtime.layout.name === MENU_LAYOUT) await refreshCheckpoint();
+        },
+      });
     });
 
     newButton?.addEventListener("click", () => {

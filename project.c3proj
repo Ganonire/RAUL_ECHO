@@ -260,6 +260,14 @@
 					}
 				},
 				{
+					"name": "terminal.js",
+					"type": "application/javascript",
+					"sid": 594723811726042,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
 					"name": "audio.js",
 					"type": "application/javascript",
 					"sid": 247309261111254,
@@ -598,6 +606,22 @@
 		"general": {
 			"items": [
 				{
+					"name": "raul-echo.webm",
+					"type": "video/webm",
+					"sid": 513722806139754,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "coast-menu-v2.mp4",
+					"type": "video/mp4",
+					"sid": 615420381764932,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
 					"name": "tik.json",
 					"type": "application/json",
 					"sid": 742075858078981,
@@ -625,6 +649,22 @@
 					"name": "cargo_dialogues.json",
 					"type": "application/json",
 					"sid": 329783532103625,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "courier_personalities.json",
+					"type": "application/json",
+					"sid": 682735491906254,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "echo_progression.json",
+					"type": "application/json",
+					"sid": 352764198273564,
 					"file-info": {
 						"purpose": "none"
 					}
