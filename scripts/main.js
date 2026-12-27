@@ -142,6 +142,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       "border-radius": "3px",
       "box-shadow": "inset 0 0 16px rgba(20, 60, 40, .75), 0 0 6px rgba(132, 230, 166, .18)",
       "font-family": "monospace",
+      "font-size": "18px",
       "font-weight": "600",
       "letter-spacing": "1px",
       "text-transform": "uppercase",

@@ -216,6 +216,40 @@
 					}
 				},
 				{
+					"type": "Monitor",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 45,
+					"sid": 633972475841605,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 963,
+						"y": 579,
+						"width": 793,
+						"height": 786,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "ГлитчанимацияPAULECHO",
 					"properties": {
 						"initially-visible": true,
@@ -234,9 +268,9 @@
 					"locked": false,
 					"world": {
 						"x": 971,
-						"y": 308,
+						"y": 341.5,
 						"width": 718,
-						"height": 237,
+						"height": 170,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -269,9 +303,9 @@
 					"locked": false,
 					"world": {
 						"x": 971,
-						"y": 306,
+						"y": 339.5,
 						"width": 718,
-						"height": 237,
+						"height": 170,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

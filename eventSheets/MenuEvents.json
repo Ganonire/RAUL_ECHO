@@ -42,9 +42,9 @@
 				{
 					"id": "set-animation-speed",
 					"objectClass": "lighthouse_1920x",
-					"sid": 291672643269095,
+					"sid": 334925789607730,
 					"parameters": {
-						"speed": "2"
+						"speed": "8"
 					}
 				},
 				{
