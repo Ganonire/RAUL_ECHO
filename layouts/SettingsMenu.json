@@ -220,7 +220,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 505,
+						"x": 484,
 						"y": 99,
 						"width": 920,
 						"height": 135,
@@ -307,8 +307,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 648.475830078125,
-						"y": 323.46527099609375,
+						"x": 635,
+						"y": 323,
 						"width": 620,
 						"height": 63,
 						"originX": 0,
@@ -342,8 +342,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 771,
-						"y": 784,
+						"x": 719,
+						"y": 861,
 						"width": 352,
 						"height": 62,
 						"originX": 0,
@@ -416,6 +416,41 @@
 						"y": 515.1952016287987,
 						"width": 606.072247706422,
 						"height": 31.060779816513786,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						]
+					}
+				},
+				{
+					"type": "Button",
+					"properties": {
+						"type": "button",
+						"text": "ВЫЙТИ В ГЛАВНОЕ МЕНЮ",
+						"tooltip": "",
+						"initially-visible": true,
+						"enabled": true,
+						"auto-font-size": true,
+						"checked": false,
+						"id": "",
+						"class": ""
+					},
+					"uid": 47,
+					"sid": 141426981442583,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 714,
+						"y": 778,
+						"width": 352,
+						"height": 62,
 						"originX": 0,
 						"originY": 0,
 						"color": [

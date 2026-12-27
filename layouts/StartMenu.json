@@ -233,17 +233,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 963,
-						"y": 579,
-						"width": 793,
-						"height": 786,
+						"x": 954,
+						"y": 1574,
+						"width": 884,
+						"height": 794,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							1
+							0.44
 						],
 						"z": 0,
 						"angle": 0

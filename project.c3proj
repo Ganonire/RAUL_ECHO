@@ -194,7 +194,8 @@
 			"AmbientSlider",
 			"Themonitor",
 			"MonitorSprite",
-			"Monitor"
+			"Monitor",
+			"Button"
 		],
 		"subfolders": []
 	},
