@@ -121,7 +121,7 @@ RAULE ECHO — студенческий игровой проект, созда�
   const HTML_BUTTON_NAMES = Object.freeze([
     "loreBackButton",
     "settingsBackButton", "settingsPickSaveFolderButton", "settingsButton",
-    "hintButton", "hintCloseButton", "endTempButton", "endMenuButton",
+    "hintCloseButton", "endTempButton", "endMenuButton",
     "askButton", "transferButton", "declineButton",
     "energyButton", "energyButton2", "energyButton3",
     "coffeeButton", "useCanButton", "useCandleButton", "useCatFoodButton",
@@ -175,7 +175,6 @@ RAULE ECHO — студенческий игровой проект, созда�
     energyButton2: "large",
     energyButton3: "large",
     settingsButton: "large",
-    hintButton: "large",
     hintCloseButton: "large",
     endTempButton: "large",
     changeFrameButton: "large",
@@ -201,8 +200,7 @@ RAULE ECHO — студенческий игровой проект, созда�
   }
 
   const buttonFontCache = new WeakMap();
-  // Эти кнопки содержат только значок: он должен занимать почти весь квадрат.
-  const ICON_FILL_BUTTONS = new Set(["hintButton", "settingsButton"]);
+  const ICON_FILL_BUTTONS = new Set(["settingsButton"]);
 
   function applyButtonFontPresets() {
     for (const name of HTML_BUTTON_NAMES) {
@@ -1286,7 +1284,6 @@ RAULE ECHO — студенческий игровой проект, созда�
     if (cameraObj)
       cameraObj.x = runtime.globalVars.roomSelect === 1 ? 2905 : 935;
 
-    const hintButton = getOne("hintButton");
     const settingsButton = getOne("settingsButton");
     const saveNoticeText = getOne("saveNoticeText");
     if (saveNoticeText) saveNoticeText.isVisible = false;
@@ -1643,113 +1640,40 @@ RAULE ECHO — студенческий игровой проект, созда�
 
     if (currentPerson?.isEcho) applyEchoMemory(currentPerson, echoMemory, generatorData);
 
-    // Прокручиваемый DOM-список поверх dialogText. В worker-режиме он отключён.
-    let mailScroller = null;
-
-    const mailRows = [];
-
-    function applyMailRowState(row, personIdx) {
-      const crossed = crossedCouriers[personIdx];
-      row.info.style.textDecoration = crossed ? "line-through" : "none";
-      row.info.style.opacity = crossed ? "0.45" : "1";
-      row.button.textContent = crossed ? "Вернуть" : "Зачеркнуть";
-    }
-
-    function mountMailScroller() {
-      if (mailScroller || typeof document === "undefined" || runtime.isInWorker)
-        return;
-      const box = document.createElement("div");
-      box.setAttribute("aria-label", "Список ожидаемых курьеров");
-      box.setAttribute("role", "region");
-      Object.assign(box.style, {
-        position: "fixed",
-        zIndex: "999990",
-        display: "none",
-        overflowY: "auto",
-        overflowX: "hidden",
-        boxSizing: "border-box",
-        padding: "0 8px 12px 0",
-        margin: "0",
-        background: "transparent",
-        color: "rgb(191, 255, 204)",
-        fontFamily: "Arial, sans-serif",
-        lineHeight: "1.25",
-        overscrollBehavior: "contain",
-        touchAction: "pan-y",
-        scrollbarWidth: "thin",
-        scrollbarColor: "rgba(190, 210, 190, .8) transparent",
-      });
-      const title = document.createElement("div");
-      title.textContent = "СПИСОК ОЖИДАЕМЫХ КУРЬЕРОВ:";
-      Object.assign(title.style, {
-        color: "#84e6a6",
-        fontWeight: "bold",
-        marginBottom: "0.8em",
-      });
-      box.appendChild(title);
-
-      waitOrder.forEach((personIdx, pos) => {
+    function mountMailList(list, count) {
+      const rows = waitOrder.map(personIdx => {
         const p = shiftPersons[personIdx];
-        const wrap = document.createElement("div");
-        Object.assign(wrap.style, {
-          display: "flex",
-          alignItems: "flex-start",
-          gap: "0.6em",
-          marginBottom: "0.9em",
-        });
+        const row = part("div", list, "courier");
+        const info = part("div", row, "info");
+        part("div", info, "name", `${p.name} (${p.frequency || "??"} МГц) - ${p.cargo}`);
+        part("div", info, "", `Маршрут: ${p.route?.start || "??"} → ${p.route?.end || "??"}`);
+        part("div", info, "", `Погода в пункте прибытия: ${p.fax?.arrivalWeather || p.weather || "??"}`);
+        part("div", info, "", `Ожидаемые звуки: ${p.fax?.expectedSounds?.join(", ") || "Не указаны"}`);
 
-        const info = document.createElement("div");
-        info.style.flex = "1"; info.style.minWidth = "0"; info.style.overflowWrap = "anywhere";
-        const l1 = document.createElement("div");
-        l1.textContent = `${pos + 1}. ${p.name} (${p.frequency || "??"} МГц) - ${p.cargo}`;
-        l1.style.color = "#84e6a6";
-        const l3 = document.createElement("div");
-        l3.textContent = `Маршрут: ${p.route?.start || "??"} → ${p.route?.end || "??"}`;
-        l3.style.color = "#aaaaaa";
-        const l4 = document.createElement("div");
-        l4.textContent = `Погода в пункте прибытия: ${p.fax?.arrivalWeather || p.weather || "??"}`;
-        l4.style.color = "#aaaaaa";
-        const l5 = document.createElement("div");
-        l5.textContent = `Ожидаемые звуки: ${p.fax?.expectedSounds?.join(", ") || "Не указаны"}`;
-        l5.style.color = "#aaaaaa";
-        info.append(l1, l3, l4, l5);
-
-        const button = document.createElement("button");
+        const button = part("button", row, "");
         button.type = "button";
-        Object.assign(button.style, {
-          flex: "none",
-          cursor: "pointer",
-          font: "inherit",
-          fontSize: "0.9em",
-          padding: "0.25em 0.6em",
-          color: "#e6f2e6",
-          background: "rgba(40, 70, 50, .9)",
-          border: "1px solid #84e6a6",
-          borderRadius: "4px",
-        });
-        button.addEventListener("click", () => {
+        button.onclick = () => {
           playFax();
           crossedCouriers[personIdx] = !crossedCouriers[personIdx];
-          applyMailRowState(row, personIdx);
+          refresh();
           void saveCheckpoint("action");
-        });
-
-        wrap.append(info, button);
-        box.appendChild(wrap);
-        const row = { info, button };
-        mailRows.push(row);
-        applyMailRowState(row, personIdx);
+        };
+        return { personIdx, row, button };
       });
 
-      document.body.appendChild(box);
-      mailScroller = box;
-    }
-
-    function unmountMailScroller() {
-      mailScroller?.remove();
-      mailScroller = null;
-
-      mailRows.length = 0;
+      // В обеих группах сохраняем порядок смены, включая возврат курьера в список.
+      function refresh() {
+        const pending = [], checked = [];
+        for (const { personIdx, row, button } of rows) {
+          const done = crossedCouriers[personIdx];
+          row.classList.toggle("checked", done);
+          button.textContent = done ? "Вернуть" : "Проверен";
+          (done ? checked : pending).push(row);
+        }
+        count.textContent = `Сегодня ожидается ${pending.length}/${rows.length}`;
+        list.replaceChildren(...pending, ...checked);
+      }
+      refresh();
     }
 
     function radioBbcodeToHtml(text) {
@@ -1769,7 +1693,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     function renderDialog() { desk?.sync(); }
 
     function mountDesk() {
-      const monitor = getOne("dialogPanel"), station = getOne("radioPanel");
+      const table = getOne("table"), monitor = getOne("dialogPanel"), station = getOne("radioPanel");
       const root = document.createElement("div");
       root.id = "echoDesk";
       root.innerHTML = `
@@ -1792,6 +1716,19 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk article{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#659e58 transparent;overscroll-behavior:contain;padding:7px 5px 7px 0}
           #echoDesk .questions button{display:block;width:100%;text-align:left;padding:9px 0}
           #echoDesk .questions button:disabled{text-decoration:line-through}
+          #echoDesk .mail{display:flex;flex-direction:column;flex:1;min-height:0}
+          #echoDesk .mail-count{padding:9px 0;color:#d4ffba}
+          #echoDesk .mail article{padding-top:0;overflow-anchor:none}
+          #echoDesk .courier{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid #426541;font-size:19px}
+          #echoDesk .courier .info{flex:1;min-width:0;overflow-wrap:anywhere;color:#aaa}
+          #echoDesk .courier .name{color:#84e6a6}
+          #echoDesk .courier.checked .info{text-decoration:line-through;opacity:.45}
+          #echoDesk .courier button{padding:5px 8px;border:1px solid #84e6a6;border-radius:4px;background-color:#284632}
+          #echoDesk .decision{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;padding:6px 0 0;text-align:center}
+          #echoDesk .decision .warning{font-size:20px;color:#ffce85;text-wrap:balance}
+          #echoDesk .decision button{width:100%;font-size:21px;padding:7px 4px;border:1px solid #609c58}
+          #echoDesk .decision .decline{color:#ffb29c;border-color:#a96d59}
+          #echoDesk .decision .back{width:auto;padding:3px 16px;font-size:19px}
           #echoDesk .rack{width:454px;height:772px;pointer-events:none;color:#271a08;text-align:center}
           #echoDesk .rack>*{position:absolute}
           #echoDesk .rack button{pointer-events:auto;background-size:100% 100%;image-rendering:pixelated;touch-action:none}
@@ -1804,7 +1741,20 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk .noise-uses{left:312px;top:298px;width:28px}
 
         </style>
-        <section class="crt"><nav></nav><article class="log"></article><article class="questions"></article><footer></footer></section>
+        <section class="crt">
+          <nav></nav>
+          <article class="log"></article>
+          <article class="questions"></article>
+          <div class="mail">
+            <div class="mail-count" role="status"></div>
+            <article aria-label="Список ожидаемых курьеров"></article>
+          </div>
+          <article class="decision" aria-labelledby="decision-title">
+            <div id="decision-title">Примите решение об абоненте:</div>
+            <div class="warning">Внимание! От вашего решения зависят жизни людей</div>
+          </article>
+          <footer></footer>
+        </section>
         <section class="rack">
           <output class="frequency"></output>
           <output class="noise-uses" aria-label="Осталось использований анализатора шума"></output>
@@ -1812,6 +1762,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       const find = s => root.querySelector(s);
       const crt=find(".crt"), rack=find(".rack"), log=find(".log");
       const footer=find("footer"), choices=find(".questions"), freq=find(".frequency"), noiseUses=find(".noise-uses");
+      const mail=find(".mail"), decision=find(".decision");
       const make = (parent,label,action) => {
         const b=document.createElement("button");
         b.type="button"; b.textContent=label;
@@ -1822,11 +1773,20 @@ RAULE ECHO — студенческий игровой проект, созда�
       const nav=["Эфир","Приборы","Ожидаемые"].map((label,i)=>make(find("nav"),label,()=>{
         playClick(); dialogTab=tabs[i]; renderDialog();
       }));
-      const actions=[make(footer,"Вопрос",toggleQuestions),make(footer,"Передать координаты",sendCoords),make(footer,"Отклонить",declineCall)];
+      make(find("nav"),"Памятка",()=>{
+        playClick();
+        openHint();
+      });
+      const ask=make(footer,"Задать вопрос",()=>showRadioPage(dialogTab==="questions"?"radio":"questions"));
+      const decide=make(footer,"Принять решение",()=>showRadioPage("decision"));
+      const transfer=make(decision,"Передать координаты",sendCoords);
+      const decline=make(decision,"Отклонить и заблокировать частоту",declineCall);
+      decline.className="decline";
+      const back=make(decision,"ESC",()=>showRadioPage("radio"));
+      back.className="back";
+      back.title="Вернуться в эфир";
       const rows=questions.map((label,i)=>make(choices,"> "+label,()=>{playClick();askQuestion(i);}));
-      mountMailScroller();
-      crt.insertBefore(mailScroller,footer);
-      mailScroller.style.cssText="flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#659e58 transparent;padding:8px 4px 0 0";
+      mountMailList(find(".mail article"),find(".mail-count"));
       const raisedUntil=[0,0,0];
       function picture(data,label,x,y,w,h,action){
         const b=make(rack,"",action);
@@ -1891,7 +1851,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         if(root.hidden)return;
         place(crt,monitor,331.2,96,537.6,345.6);
         place(rack,station,0,0,station.width,station.height);
-        place(meter,monitor,16,-147,454,86);
+        place(meter,table,13,16,454,86);
         const level=varManager.instVars.Energy;
         if(level!==previousEnergy){
           previousEnergy=level;
@@ -1902,11 +1862,17 @@ RAULE ECHO — студенческий игровой проект, созда�
           });
         }
         const ready=radioClickAllowed(), asking=dialogTab==="questions", radio=dialogTab==="radio";
-        const selected=asking?"radio":dialogTab;
+        const deciding=dialogTab==="decision";
+        const selected=asking||deciding?"radio":dialogTab;
         nav.forEach((b,i)=>b.setAttribute("aria-pressed",String(tabs[i]===selected)));
-        footer.hidden=!(asking||radio); if(actions[0].textContent!==(asking?"Назад":"Вопрос"))actions[0].textContent=asking?"Назад":"Вопрос";
-        actions.forEach(b=>b.disabled=!ready);
-        choices.hidden=!asking;mailScroller.hidden=dialogTab!=="mail";
+        footer.hidden=!(asking||radio);
+        const askLabel=asking?"Назад":"Задать вопрос";
+        if(ask.textContent!==askLabel)ask.textContent=askLabel;
+        ask.disabled=decide.disabled=!ready;
+        transfer.disabled=decline.disabled=!deciding||!ready;
+        choices.hidden=!asking;
+        decision.hidden=!deciding;
+        mail.hidden=dialogTab!=="mail";
         log.hidden=!radio && dialogTab!=="devices";
         rows.forEach((b,i)=>b.disabled=!ready||questionsAsked[i]);
         if(!log.hidden){
@@ -2176,16 +2142,15 @@ RAULE ECHO — студенческий игровой проект, созда�
 
     let messageTimer = null;
 
-    function showShopMessage(text, success = false) {
+    function showShopMessage(text, success = false, durationMs = 1800) {
       playSound(success ? "itemBuy" : "cantBuy");
       if (shopList) { shopList.msg.textContent=text; shopList.msg.className=success?"status ok":"status warn"; }
-      if (!shopMessageText) return;
-      shopMessageText.text = text;
+      if (shopMessageText) shopMessageText.text = text;
       clearTimeout(messageTimer);
       messageTimer = setTimeout(() => {
-        shopMessageText.text = "";
+        if (shopMessageText) shopMessageText.text = "";
         if (shopList) shopList.msg.textContent = "";
-      }, 1800);
+      }, durationMs);
     }
 
     function refreshShopTexts() {
@@ -2246,7 +2211,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     const DESIGN_W = 1920;
     const DESIGN_H = 1080;
 
-    const hudButtons = [hintButton, settingsButton, saveNoticeText].filter(
+    const hudButtons = [settingsButton, saveNoticeText].filter(
       Boolean,
     );
     const followParts = [
@@ -2372,7 +2337,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       useCandleButton,
       useCatFoodButton,
       shopButton,
-      hintButton,
       settingsButton,
       endTempButton,
       dialogTabRadio,
@@ -2460,7 +2424,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       shopCatFoodBuyButton,
       shopCanBuyButton,
       shopCandleBuyButton,
-      hintButton,
       settingsButton,
       endTempButton,
       dialogTabRadio,
@@ -2608,13 +2571,6 @@ RAULE ECHO — студенческий игровой проект, созда�
     setVisible(shopParts, false);
     updateCatUI();
 
-    if (hintButton)
-      hintButton.addEventListener("click", () => {
-        playClick();
-        if (overlay || runtime.globalVars.isTransitioning === 1) return;
-
-        openHint();
-      });
     if (hintCloseButton)
       hintCloseButton.addEventListener("click", () => {
         playClick();
@@ -2633,12 +2589,11 @@ RAULE ECHO — студенческий игровой проект, созда�
       runtime.globalVars.shopOpen !== 1 &&
       !overlay;
 
-    function toggleQuestions() {
-        playClick();
-        if (!radioClickAllowed()) return;
-
-        dialogTab = dialogTab === "questions" ? "radio" : "questions";
-        renderDialog();
+    function showRadioPage(page) {
+      if (page !== "radio" && !radioClickAllowed()) return;
+      playClick();
+      dialogTab = page;
+      renderDialog();
     }
 
     // После решения сначала показываем заранее выбранную реакцию абонента.
@@ -2896,7 +2851,11 @@ RAULE ECHO — студенческий игровой проект, созда�
     function requestCloseShop() {
       if (runtime.globalVars.shopOpen === 0) return;
       if (runtime.globalVars.isTransitioning === 1) return;
-      if (varManager.instVars.Credits > 0 && !shopExitConfirmed) { shopExitConfirmed = true; showShopMessage("Остались талоны! Вернуться в магазин нельзя. Нажмите закрыть ещё раз для выхода."); return; }
+      if (varManager.instVars.Credits > 0 && !shopExitConfirmed) {
+        shopExitConfirmed = true;
+        showShopMessage("Остались талоны! Вернуться в магазин нельзя. Нажмите закрыть ещё раз для выхода.", false, 10_000);
+        return;
+      }
       closeShop();
     }
 
@@ -2976,7 +2935,12 @@ RAULE ECHO — студенческий игровой проект, созда�
         return;
       }
       if (overlay) return;
-      requestCloseShop();
+      if (runtime.globalVars.shopOpen === 1) {
+        requestCloseShop();
+      } else if (dialogTab === "decision" && runtime.globalVars.roomSelect !== 1 &&
+                 runtime.globalVars.isTransitioning !== 1 && !coinBusy && !isGameOver) {
+        showRadioPage("radio");
+      }
     });
 
     // ------------------------------------------------------------------------
@@ -3260,7 +3224,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         activeEffects: { canTicks: Math.max(0, ...cannedActive), candleTicks },
         consumables: { cannedActive: cannedActive.slice(), candleLeft: candleTicks, candleProtected, usedThisCall: { ...usedThisCall } },
         dialog: {
-          tab: dialogTab === "questions" ? "radio" : dialogTab,
+          tab: dialogTab === "questions" || dialogTab === "decision" ? "radio" : dialogTab,
           device: currentDevice,
         },
         questionVersion: 3,
@@ -3759,7 +3723,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       mapModal?.remove(); mapButton?.remove(); coinButton?.remove();
       if (typeof document !== "undefined") document.removeEventListener("keydown",mapEscape);
       unmountHintScroller();
-      unmountMailScroller();
       desk?.remove(); desk=null;
       unmountShopList();
       debugPanel?.remove();
