@@ -480,13 +480,7 @@
 					}
 				}
 			],
-			"subfolders": [
-				{
-					"items": [],
-					"subfolders": [],
-					"name": "peaks"
-				}
-			]
+			"subfolders": []
 		},
 		"music": {
 			"items": [
@@ -614,32 +608,33 @@
 				},
 				{
 					"name": "tik.json",
+					"name": "locations.json",
 					"type": "application/json",
-					"sid": 742075858078981,
+					"sid": 374276114407936,
 					"file-info": {
 						"purpose": "none"
 					}
 				},
 				{
-					"name": "terrain-map.jpg",
-					"type": "image/jpeg",
-					"sid": 817364928501299,
+					"name": "llm-context.md",
+					"type": "text/markdown",
+					"sid": 461010900710017,
 					"file-info": {
 						"purpose": "none"
 					}
 				},
 				{
-					"name": "cargo.json",
+					"name": "location_profiles.json",
 					"type": "application/json",
-					"sid": 455529430738701,
+					"sid": 637298638773067,
 					"file-info": {
 						"purpose": "none"
 					}
 				},
 				{
-					"name": "cargo_dialogues.json",
+					"name": "route_dialogues.json",
 					"type": "application/json",
-					"sid": 329783532103625,
+					"sid": 886106045131783,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -662,88 +657,9 @@
 				},
 				{
 					"name": "dialogue_settings.json",
-					"type": "application/json",
-					"sid": 327319327955454,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "echo_dialogues.json",
-					"type": "application/json",
-					"sid": 822212771998913,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "echo_settings.json",
-					"type": "application/json",
-					"sid": 895036806118105,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "generation.json",
-					"type": "application/json",
-					"sid": 720493251546422,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "greetings.json",
-					"type": "application/json",
-					"sid": 931947756181248,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "location_profiles.json",
-					"type": "application/json",
-					"sid": 151251003919236,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "locations.json",
-					"type": "application/json",
-					"sid": 951327096073005,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "names.json",
-					"type": "application/json",
-					"sid": 772483884605544,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "reactions.json",
-					"type": "application/json",
-					"sid": 614131325847581,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "route_dialogues.json",
-					"type": "application/json",
-					"sid": 340640026193749,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
 					"name": "route_profiles.json",
 					"type": "application/json",
-					"sid": 309980217472950,
+					"sid": 317993762721516,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -751,7 +667,15 @@
 				{
 					"name": "sound_dialogues.json",
 					"type": "application/json",
-					"sid": 143880142483729,
+					"sid": 752513984667038,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "tik.json",
+					"type": "application/json",
+					"sid": 808843883745733,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -759,23 +683,15 @@
 				{
 					"name": "sound_events.json",
 					"type": "application/json",
-					"sid": 484683018379164,
+					"sid": 180194098582509,
 					"file-info": {
 						"purpose": "none"
 					}
 				},
 				{
-					"name": "voice_analysis.json",
+					"name": "echo_dialogues.json",
 					"type": "application/json",
-					"sid": 919014168166389,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "weather_conditions.json",
-					"type": "application/json",
-					"sid": 811859087693592,
+					"sid": 260080033584724,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -783,7 +699,7 @@
 				{
 					"name": "weather_dialogues.json",
 					"type": "application/json",
-					"sid": 234941644068062,
+					"sid": 443778018778786,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -791,7 +707,127 @@
 				{
 					"name": "weather_sound_profiles.json",
 					"type": "application/json",
-					"sid": 620726868423972,
+					"sid": 744858987760760,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "names.json",
+					"type": "application/json",
+					"sid": 142316588698434,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "reactions.json",
+					"type": "application/json",
+					"sid": 757542649238549,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "README.md",
+					"type": "text/markdown",
+					"sid": 905121805010011,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "project.c3proj",
+					"type": "application/octet-stream",
+					"sid": 446263309353528,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "courier_personalities.json",
+					"type": "application/json",
+					"sid": 817716758954550,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "terrain-map.jpg",
+					"type": "image/jpeg",
+					"sid": 670367170181156,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "echo_settings.json",
+					"type": "application/json",
+					"sid": 506183042956793,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "generation.json",
+					"type": "application/json",
+					"sid": 638169505682521,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "greetings.json",
+					"type": "application/json",
+					"sid": 962987314413653,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "cargo.json",
+					"type": "application/json",
+					"sid": 441820310289120,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "cargo_dialogues.json",
+					"type": "application/json",
+					"sid": 469309985971894,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "dialogue_settings.json",
+					"type": "application/json",
+					"sid": 320302918073970,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "echo_progression.json",
+					"type": "application/json",
+					"sid": 661033914946314,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "voice_analysis.json",
+					"type": "application/json",
+					"sid": 449822720085164,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "weather_conditions.json",
+					"type": "application/json",
+					"sid": 838073644496183,
 					"file-info": {
 						"purpose": "none"
 					}

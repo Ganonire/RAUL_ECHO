@@ -3,35 +3,43 @@
   "templates": [
     {
       "id": "route_01",
-      "text": "Приём, на связи {callsign}. Маршрут начинается в районе «{start_location}» и заканчивается в районе «{end_location}»."
+      "text": "Вышел из {start_location_genitive}, сейчас держу курс к {end_location_dative}."
     },
     {
       "id": "route_02",
-      "text": "{callsign} в эфире. Мой маршрут: начальная точка — «{start_location}», конечная точка — «{end_location}»."
+      "text": "Стартовал у {start_location_genitive}. Дальше по старой дороге к {end_location_dative}."
     },
     {
       "id": "route_03",
-      "text": "На связи {callsign}. Я вышел из «{start_location_genitive}» и направляюсь к «{end_location_dative}»."
+      "text": "Между {start_location} и {end_location} иду без остановок. Пока дорога проходимая."
     },
     {
       "id": "route_04",
-      "text": "Говорит {callsign}. Вышел из точки «{start_location}». Следую в точку «{end_location}» без остановок."
+      "text": "Начал путь в районе {start_location_genitive}, конечная точка — {end_location}."
     },
     {
       "id": "route_05",
-      "text": "Приём-приём, это {callsign}. Покинул «{start_location_genitive}», держу курс на «{end_location_dative}»."
+      "text": "От {start_location_genitive} двигаюсь к {end_location_dative}. Объездов не делал."
     },
     {
       "id": "route_06",
-      "text": "{callsign} вышел на связь. Следую по маршруту «{start_location}» - «{end_location}»."
+      "text": "Сначала был {start_location}, теперь направляюсь к {end_location_dative}."
     },
     {
       "id": "route_07",
-      "text": "Маяк, приём. Это {callsign}. Текущий маршрут пролегает от «{start_location_genitive}» к «{end_location_dative}». На пути тихо."
+      "text": "Маршрут простой: {start_location} — {end_location}. Если ничего не перекроют, дойду."
     },
     {
       "id": "route_08",
-      "text": "В эфире {callsign}. Двигаюсь к точке «{end_location_dative}» по старому маршруту. Стартовал в «{start_location}»."
+      "text": "Покинул {start_location}, следую к {end_location_dative}. На дороге пока тихо."
+    },
+    {
+      "id": "route_09",
+      "text": "Я у {start_location_genitive} выехал. До {end_location_dative} должен добраться по основному пути."
+    },
+    {
+      "id": "route_10",
+      "text": "Держу маршрут от {start_location_genitive} к {end_location_dative}. Других точек не было."
     }
   ]
 }

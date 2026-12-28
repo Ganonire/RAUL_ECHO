@@ -3,23 +3,43 @@
   "templates": [
     {
       "id": "cargo_01",
-      "text": "Везу {cargo_accusative}."
+      "text": "Везу {cargo_accusative}. Контейнер закрыт, пломба на месте."
     },
     {
       "id": "cargo_02",
-      "text": "Мой груз - {cargo_nominative}."
+      "text": "Груз — {cargo_nominative}. Проверил перед выездом, ничего не болтается."
     },
     {
       "id": "cargo_03",
-      "text": "Доставляю {cargo_accusative} на точку."
+      "text": "Доставляю {cargo_accusative}. Получатель уже должен ждать."
     },
     {
       "id": "cargo_04",
-      "text": "Транспортирую {cargo_accusative} по маршруту."
+      "text": "У меня {cargo_accusative}. Вес приличный, но крепления держат."
+    },
+    {
+      "id": "cargo_05",
+      "text": "В кузове {cargo_nominative}. Больше ничего, только личная сумка."
     },
     {
       "id": "cargo_06",
-      "text": "Везу {cargo_accusative} в целости и сохранности."
+      "text": "Везу {cargo_accusative}. Не хотелось бы оставлять это посреди дороги."
+    },
+    {
+      "id": "cargo_07",
+      "text": "Груз тот же, что указан в накладной: {cargo_nominative}."
+    },
+    {
+      "id": "cargo_08",
+      "text": "Забрал {cargo_accusative} на пункте снабжения. Упаковка целая."
+    },
+    {
+      "id": "cargo_09",
+      "text": "Тут {cargo_accusative}. Если задержусь, у них запасы закончатся."
+    },
+    {
+      "id": "cargo_10",
+      "text": "Да обычный груз — {cargo_nominative}. Хотя сейчас обычного почти не осталось."
     }
   ]
 }
