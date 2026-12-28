@@ -480,7 +480,13 @@
 					}
 				}
 			],
-			"subfolders": []
+			"subfolders": [
+				{
+					"items": [],
+					"subfolders": [],
+					"name": "peaks"
+				}
+			]
 		},
 		"music": {
 			"items": [
@@ -607,7 +613,6 @@
 					}
 				},
 				{
-					"name": "tik.json",
 					"name": "locations.json",
 					"type": "application/json",
 					"sid": 374276114407936,
@@ -656,7 +661,6 @@
 					}
 				},
 				{
-					"name": "dialogue_settings.json",
 					"name": "route_profiles.json",
 					"type": "application/json",
 					"sid": 317993762721516,
@@ -745,14 +749,6 @@
 					}
 				},
 				{
-					"name": "courier_personalities.json",
-					"type": "application/json",
-					"sid": 817716758954550,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
 					"name": "terrain-map.jpg",
 					"type": "image/jpeg",
 					"sid": 670367170181156,
@@ -804,14 +800,6 @@
 					"name": "dialogue_settings.json",
 					"type": "application/json",
 					"sid": 320302918073970,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "echo_progression.json",
-					"type": "application/json",
-					"sid": 661033914946314,
 					"file-info": {
 						"purpose": "none"
 					}

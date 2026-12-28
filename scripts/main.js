@@ -1335,6 +1335,11 @@ RAULE ECHO — студенческий игровой проект, созда�
       const nextTuned = Math.max(1, Math.min(2000, tuned + delta));
       if (nextTuned === tuned) return;
       tuned = nextTuned;
+      // Старый разговор очищается сразу при первом изменении частоты.
+      if (chatHistory.length > 0) {
+        chatHistory.length = 0;
+        renderDialog();
+      }
       setRadioFrequency();
       if (tuned === Math.round(currentSpeaker.frequency * 10)) {
         radioPhase = "handshake";
@@ -2591,7 +2596,8 @@ RAULE ECHO — студенческий игровой проект, созда�
       finishCatCall();
       updateCatUI();
       updateInventoryUI();
-      setRadioEmpty();
+      // После принятия или отклонения звонка частота остаётся видимой.
+      setRadioFrequency();
 
       try {
         runtime.callFunction("PlayStaticNoise");
