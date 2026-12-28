@@ -12,8 +12,8 @@
 			{
 				"frames": [
 					{
-						"width": 60,
-						"height": 60,
+						"width": 61,
+						"height": 35,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
@@ -26,11 +26,11 @@
 						"tag": ""
 					},
 					{
-						"width": 60,
-						"height": 60,
+						"width": 61,
+						"height": 35,
 						"originX": 0.5,
 						"originY": 0.5,
-						"originalSource": "",
+						"originalSource": "new/no.png",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
@@ -46,7 +46,7 @@
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 5
+				"speed": 0
 			}
 		],
 		"subfolders": []

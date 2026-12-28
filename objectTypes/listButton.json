@@ -12,14 +12,14 @@
 			{
 				"frames": [
 					{
-						"width": 1200,
-						"height": 1200,
+						"width": 84,
+						"height": 40,
 						"originX": 0.5,
 						"originY": 0.5,
-						"originalSource": "",
+						"originalSource": "Checklist-v2-Large.webp",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
-						"fileType": "image/jpeg",
+						"fileType": "image/png",
 						"imageSpriteId": 3012258,
 						"useCollisionPoly": true,
 						"duration": 1,
@@ -32,7 +32,7 @@
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 5
+				"speed": 0
 			}
 		],
 		"subfolders": []

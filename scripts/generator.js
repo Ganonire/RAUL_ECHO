@@ -363,6 +363,41 @@ function pickEchoStoryLine(person, data, previousIds, signalNumber) {
   return pickTemplate(stageFiltered.length ? stageFiltered : templates, previousIds, "echoStory");
 }
 
+
+// Обновляет реплику Эха с учётом информации, которую оно могло услышать по радио.
+// Память передаётся из main.js и сохраняется вместе с текущей сменой.
+export function applyEchoMemory(person, echoMemory, data) {
+  if (!person?.isEcho || !person.dialogue || !echoMemory) return person;
+
+  const heardPhrases = Array.isArray(echoMemory.heardPhrases) ? echoMemory.heardPhrases : [];
+  const knownVoices = Array.isArray(echoMemory.knownVoices) ? echoMemory.knownVoices : [];
+  const knownRoutes = Array.isArray(echoMemory.knownRoutes) ? echoMemory.knownRoutes : [];
+  const receivedCoordinates = Array.isArray(echoMemory.receivedCoordinates) ? echoMemory.receivedCoordinates : [];
+  const flags = [];
+  if (heardPhrases.length) flags.push("echo_heard_phrase");
+  if (knownVoices.length) flags.push("echo_accessed_courier_voice");
+  if (knownRoutes.length) flags.push("echo_accessed_route");
+  if (receivedCoordinates.length) flags.push("echo_received_coordinates");
+
+  person.echoKnowledgeFlags = flags;
+  const lastPhrase = heardPhrases.length ? heardPhrases[heardPhrases.length - 1].text : "";
+  person.echoMemorySnapshot = {
+    heardPhraseCount: heardPhrases.length,
+    knownVoiceCount: knownVoices.length,
+    knownRouteCount: knownRoutes.length,
+    receivedCoordinateCount: receivedCoordinates.length,
+    lastHeardPhrase: lastPhrase,
+  };
+
+  const storyLine = pickEchoStoryLine(person, data, new Map(), person.signalNumber || 1);
+  const values = {
+    callsign: person.facts?.callsign || person.name || "абонент",
+    remembered_phrase: lastPhrase || "твои слова",
+  };
+  person.dialogue.greetings = renderTemplate(storyLine, values);
+  return person;
+}
+
 function buildDialogue(person, data, previousIds, signalNumber) {
   const { facts, claims } = person;
   const cargo = fromId(data.index.cargo, claims.cargoId, "груз");

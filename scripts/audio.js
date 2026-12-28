@@ -128,7 +128,37 @@ export function createAudioManager(runtime) {
   const playFax = () => playSound(rnd(["fax", "fax2", "fax3"]));
 
   // Фон запускается в одном экземпляре; pending блокирует повтор во время загрузки.
-  function startAmbient(track = "main_ambient1") {
+  // Прибой и короткие всплески белого шума. Один буфер на всё меню.
+  let surf = null;
+  let shoreBuffer = null;
+  function startShore(ctx) {
+    if (!ctx.createBuffer || surf) return;
+    if (!shoreBuffer) {
+      const rate = 22050;
+      const buffer = ctx.createBuffer(1, rate*29, rate);
+      const samples = buffer.getChannelData(0);
+      let wash = 0, bass = 0;
+      for (let i=0; i<samples.length; ++i) {
+        const t = i/rate;
+        const white = 2*Math.random()-1;
+        wash += .17*(white-wash);
+        bass += .035*(white-bass);
+        const swell = .5+.5*Math.sin(2*Math.PI*4*t/29 + .57*Math.sin(2*Math.PI*2*t/29));
+        const wave = (.026+.089*swell*swell)*(wash+.72*bass+.09*white);
+        const burst = Math.max(0,1-Math.abs(t-6.4)*14,1-Math.abs(t-6.54)*29,
+          1-Math.abs(t-19.7)*10,1-Math.abs(t-24.8)*22);
+        samples[i] = (wave + .064*burst*white)*Math.min(1,t*3,(29-t)*3);
+      }
+      shoreBuffer=buffer;
+    }
+    surf=ctx.createBufferSource();
+    surf.buffer=shoreBuffer;
+    surf.loop=true;
+    surf.connect(effectsBus);
+    surf.start();
+  }
+
+  function startAmbient(track = "main_ambient1", shore = false) {
     ambientWanted = true;
     if (ambientSource || ambientPending) return;
 
@@ -154,6 +184,7 @@ export function createAudioManager(runtime) {
         source.start();
         ambientSource = source;
         ambientGain = gain;
+        if (shore) startShore(ctx);
       })
       .catch((error) => console.warn("SIDE ECHO: ambient", error))
       .finally(() => {
@@ -162,6 +193,7 @@ export function createAudioManager(runtime) {
   }
 
   function stopAmbient() {
+    if (surf) { surf.stop(); surf.disconnect(); surf=null; }
     ambientWanted = false;
     ambientPending = false;
     audioScene++;

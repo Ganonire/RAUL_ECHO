@@ -12,11 +12,11 @@
 			{
 				"frames": [
 					{
-						"width": 250,
-						"height": 250,
+						"width": 227,
+						"height": 386,
 						"originX": 0.5,
 						"originY": 0.5,
-						"originalSource": "",
+						"originalSource": "Radio-Station-v2.webp",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
@@ -32,7 +32,7 @@
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 5
+				"speed": 0
 			}
 		],
 		"subfolders": []
