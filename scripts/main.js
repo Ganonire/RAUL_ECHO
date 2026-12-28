@@ -1583,10 +1583,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         catFace.animationSpeed = 0;
       }
       if (catFace.animationFrame !== catState) catFace.animationFrame = catState;
-      // Кошка закреплена в первой комнате, не следует за камерой.
-      catFace.x = 1748;
       catFace.width = 305; catFace.height = 228;
-      catFace.y = 750;
       const visible = runtime.globalVars.roomSelect !== 1 && !isGameOver;
       if (catFace.isVisible !== visible) catFace.isVisible = visible;
     }
@@ -1802,15 +1799,19 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk .rack button:active{filter:brightness(.7)}
           #echoDesk .rack button:disabled{opacity:1;filter:saturate(.6)}
           #echoDesk .crt strong{font-weight:normal;color:#d4ffba}
-          #echoDesk .rack span{width:195px;left:92px;line-height:26px;font-size:22px}
-          #echoDesk output{left:116px;top:565px;width:232px;line-height:44px;font-size:31px}
+          #echoDesk .rack output{line-height:44px;font-size:31px}
+          #echoDesk .frequency{left:116px;top:565px;width:232px}
+          #echoDesk .noise-uses{left:312px;top:298px;width:28px}
 
         </style>
         <section class="crt"><nav></nav><article class="log"></article><article class="questions"></article><footer></footer></section>
-        <section class="rack"><output></output></section>`;
+        <section class="rack">
+          <output class="frequency"></output>
+          <output class="noise-uses" aria-label="Осталось использований анализатора шума"></output>
+        </section>`;
       const find = s => root.querySelector(s);
       const crt=find(".crt"), rack=find(".rack"), log=find(".log");
-      const footer=find("footer"), choices=find(".questions"), freq=find("output");
+      const footer=find("footer"), choices=find(".questions"), freq=find(".frequency"), noiseUses=find(".noise-uses");
       const make = (parent,label,action) => {
         const b=document.createElement("button");
         b.type="button"; b.textContent=label;
@@ -1833,15 +1834,15 @@ RAULE ECHO — студенческий игровой проект, созда�
         Object.assign(b.style,{left:x*2+"px",top:y*2+"px",width:w*2+"px",height:h*2+"px",backgroundImage:"url(data:image/webp;base64,"+data+")"});
         return b;
       }
-      const devices=DEVICE_NAMES.map((name,i)=>{
-        const title=document.createElement("span");
-        title.style.top=(152+i*140)+"px";rack.append(title);
-        const b=picture("UklGRgQDAABXRUJQVlA4WAoAAAAwAAAAFgAAGAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIPAAAAAEPMP8REYJNbTuRwl4iIU6ItFhDChIoZ3/tSIjof4jLJCzSph30B33QD/sw8D8f/mEP9qAHfdMWaRJkCFZQOCDSAAAAsAUAnQEqFwAZAD5tLJNGpCIhoTAYCACADYlsAJ0y43UHru9GgKjIpudFujvIwd6s+efkIJ4AAP72i0DQdc4S/S6UEm7ZDUWDuJJxsN4PhcZV+dKoJDyHjdFv/gVPeh6C/SsaS/497Rh7zRy/pqDsCOZRcZ50MZuuEq95s92VwS5OurpYfweQJhG6qjXDdr6NadO33gPs9APGCe9BhXUDFodEGF46nFIVusgF+RPFOv/uxah4+u2fixv/H6xO6VXt3hokfMstixAZt7RGucJWIAAA",name,184,78+70*i,23,25,()=>{
+      // Сверху вниз на панели идут погода, шум и голос. Индексы приборов в сохранениях прежние.
+      const devices=[2,0,1].map((i,row)=>{
+        const name=DEVICE_NAMES[i];
+        const b=picture("UklGRgQDAABXRUJQVlA4WAoAAAAwAAAAFgAAGAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIPAAAAAEPMP8REYJNbTuRwl4iIU6ItFhDChIoZ3/tSIjof4jLJCzSph30B33QD/sw8D8f/mEP9qAHfdMWaRJkCFZQOCDSAAAAsAUAnQEqFwAZAD5tLJNGpCIhoTAYCACADYlsAJ0y43UHru9GgKjIpudFujvIwd6s+efkIJ4AAP72i0DQdc4S/S6UEm7ZDUWDuJJxsN4PhcZV+dKoJDyHjdFv/gVPeh6C/SsaS/497Rh7zRy/pqDsCOZRcZ50MZuuEq95s92VwS5OurpYfweQJhG6qjXDdr6NadO33gPs9APGCe9BhXUDFodEGF46nFIVusgF+RPFOv/uxah4+u2fixv/H6xO6VXt3hokfMstixAZt7RGucJWIAAA",name,184,78+70*row,23,25,()=>{
           if(!radioClickAllowed() || devicesUsed[i] || (!i && noiseRemaining<=0))return;
           raisedUntil[i]=performance.now()+2000;
           b.style.visibility="hidden"; useInstrument(i);
         });
-        return {b,title};
+        return {b,i};
       });
       const arrows=[-1,1].map((delta,i)=>{
         const b=picture(i?"UklGRtQCAABXRUJQVlA4WAoAAAAwAAAAFwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIFAAAAAEPMP8REUIgQKQ7Z0BARP/TaGAAVlA4IMoAAABQBQCdASoYABgAPm0ukkYkIqGhKA1QgA2JYwCdMsdlwAv9J2aQZA/782ZNr3cC47WkoSAA/vby8ah1IaoakoxPKid6d8lZCSEXrT1f313r6/pb+Gv/yg9Rul95a5tPllFQze8B4NF+r+ny+unrDZHzE5ywFaewL5KIk+dwdtIp1Ih8Ro5jaiHnZLNsMo+s+jSJEoX6rzIsZVTbFsRpvSlHn04bpLTyKPl71+Pw+VNVWmxBH2gh8sjLHe9XNloyR6ZmqZNtCjAFxQAA":"UklGRsQCAABXRUJQVlA4WAoAAAAwAAAAFwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIFAAAAAEPMP8REUIgQKQ7Z0BARP/TaGAAVlA4ILoAAAAwBQCdASoYABgAPm0ykkckIyGhKAqogA2JQBYj0I//Apxp2OB9J5JdJTFzKMzyrcMwAAD+9fAtDV7diLcfV7rsBaZ70d87pPP4Dc8B52iw2dVY7044bkdoL1u9pAUA+Sqb7XejZrReP/dydq80l/VOQfD7Gi77Nj3eMgmyVOSfQHIQpxmMKzD+jd0+eAGWmOq09bIBLenAeIvSrmSkXvDumk5IOqK56NPgCFsvr9GgxjDYJHC7EcYpEAA=",i?"Частота выше":"Частота ниже",81+41*i,327,24,24);
@@ -1889,8 +1890,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         root.hidden=!!overlay||isGameOver||coinBusy||v.shopOpen===1||v.isTransitioning===1||v.roomSelect===1;
         if(root.hidden)return;
         place(crt,monitor,331.2,96,537.6,345.6);
-        rack.hidden=listPanel.isVisible;
-        if(!rack.hidden)place(rack,station,0,0,station.width,station.height);
+        place(rack,station,0,0,station.width,station.height);
         place(meter,monitor,16,-147,454,86);
         const level=varManager.instVars.Energy;
         if(level!==previousEnergy){
@@ -1920,12 +1920,12 @@ RAULE ECHO — студенческий игровой проект, созда�
           }
         }
         updateFrequency();
-        arrows.forEach(b=>b.disabled=!canTuneHeldRadio()||rack.hidden);
-        devices.forEach(({b,title},i)=>{
-          b.disabled=!ready||devicesUsed[i]||(!i&&noiseRemaining<=0);
+        const uses=String(noiseRemaining);
+        if(noiseUses.textContent!==uses)noiseUses.textContent=uses;
+        arrows.forEach(b=>b.disabled=!canTuneHeldRadio()||listPanel.isVisible);
+        devices.forEach(({b,i})=>{
+          b.disabled=listPanel.isVisible||!ready||devicesUsed[i]||(!i&&noiseRemaining<=0);
           b.style.visibility=performance.now()<raisedUntil[i]?"hidden":"visible";
-          const label=["Шум ("+noiseRemaining+")","Голос","Погода"][i];
-          if(title.textContent!==label)title.textContent=label;
         });
       }
       return {sync,updateFrequency,remove(){
@@ -2597,7 +2597,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       const canvas = document.querySelector("canvas"); if (!canvas) return;
       const r = canvas.getBoundingClientRect();
       const ready = !overlay && !isGameOver && !coinBusy && runtime.globalVars.shopOpen !== 1 && runtime.globalVars.isTransitioning !== 1;
-      for (const [b,visible,x,y] of [[mapButton,ready && runtime.globalVars.roomSelect !== 1,.862,.188],[coinButton,ready && coinOwned,.597,.112]]) {
+      for (const [b,visible,x,y] of [[mapButton,ready && runtime.globalVars.roomSelect !== 1 && !listPanel.isVisible,.632,.188],[coinButton,ready && coinOwned,.597,.112]]) {
         Object.assign(b.style,{display:visible?"block":"none",left:`${r.left+r.width*x}px`,top:`${r.top+r.height*y}px`,width:`${b===mapButton?r.width*.095:r.width*.15}px`,height:`${b===mapButton?r.width*.095:r.height*.052}px`,fontSize:`${Math.max(12,r.width*.013)}px`});
       }
     }

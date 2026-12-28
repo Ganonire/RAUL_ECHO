@@ -725,7 +725,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1736.5,
+						"x": 1304,
 						"y": 964,
 						"width": 273,
 						"height": 130,
@@ -1595,7 +1595,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1371,
+						"x": 1693,
 						"y": 603,
 						"width": 454,
 						"height": 772,
@@ -2484,7 +2484,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1748,
+						"x": 1304,
 						"y": 750,
 						"width": 305,
 						"height": 228,
@@ -2797,7 +2797,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1280.1,
+						"x": 1220.1,
 						"y": 552.8499999999999,
 						"width": 690.1999999999999,
 						"height": 733.6999999999999,
@@ -2847,7 +2847,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 999,
+						"x": 939,
 						"y": 402.7046125924959,
 						"width": 320,
 						"height": 64,
@@ -2897,7 +2897,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 999,
+						"x": 939,
 						"y": 493.0436377685221,
 						"width": 320,
 						"height": 64,
@@ -2947,7 +2947,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 999,
+						"x": 939,
 						"y": 583.3826629445484,
 						"width": 320,
 						"height": 64,
@@ -2997,7 +2997,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 999,
+						"x": 939,
 						"y": 673.7216881205748,
 						"width": 320,
 						"height": 64,
@@ -3047,7 +3047,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 999,
+						"x": 939,
 						"y": 764.0607132966009,
 						"width": 320,
 						"height": 64,
@@ -3081,7 +3081,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1387.4,
+						"x": 1327.4,
 						"y": 377.4,
 						"width": 176.9,
 						"height": 101.5,
@@ -3115,7 +3115,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1474.4,
+						"x": 1414.4,
 						"y": 377.4,
 						"width": 176.9,
 						"height": 101.5,
@@ -3149,7 +3149,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1465.6999999999998,
+						"x": 1405.7,
 						"y": 461.5,
 						"width": 176.9,
 						"height": 101.5,
@@ -3183,7 +3183,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1549.8,
+						"x": 1489.8,
 						"y": 461.5,
 						"width": 176.9,
 						"height": 101.5,
@@ -3217,7 +3217,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1448.3,
+						"x": 1388.3,
 						"y": 536.9,
 						"width": 176.9,
 						"height": 101.5,
@@ -3251,7 +3251,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1535.3,
+						"x": 1475.3,
 						"y": 536.9,
 						"width": 176.9,
 						"height": 101.5,
@@ -3285,7 +3285,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1448.3,
+						"x": 1388.3,
 						"y": 629.7,
 						"width": 176.9,
 						"height": 101.5,
@@ -3319,7 +3319,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1535.3,
+						"x": 1475.3,
 						"y": 629.7,
 						"width": 176.9,
 						"height": 101.5,
@@ -3353,7 +3353,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1448.3,
+						"x": 1388.3,
 						"y": 748.6,
 						"width": 176.9,
 						"height": 101.5,
@@ -3387,7 +3387,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1535.3,
+						"x": 1475.3,
 						"y": 748.6,
 						"width": 176.9,
 						"height": 101.5,
@@ -3421,7 +3421,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1546.9,
+						"x": 1486.9,
 						"y": 264.3,
 						"width": 72.5,
 						"height": 72.5,
@@ -3471,7 +3471,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 999,
+						"x": 939,
 						"y": 854.3997384726272,
 						"width": 320,
 						"height": 64,
@@ -3505,7 +3505,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1448.3,
+						"x": 1388.3,
 						"y": 841.4,
 						"width": 176.9,
 						"height": 101.5,
@@ -3539,7 +3539,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1535.3,
+						"x": 1475.3,
 						"y": 841.4,
 						"width": 176.9,
 						"height": 101.5,
