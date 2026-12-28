@@ -14,9 +14,9 @@
 						"tooltip": "",
 						"initially-visible": true,
 						"enabled": true,
-						"auto-font-size": true,
+						"auto-font-size": false,
 						"checked": false,
-						"id": "",
+						"id": "menuNewGameButton",
 						"class": ""
 					},
 					"uid": 69,
@@ -27,10 +27,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 670,
-						"y": 414,
-						"width": 580,
-						"height": 79,
+						"x": 760,
+						"y": 438,
+						"width": 400,
+						"height": 46,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -49,9 +49,9 @@
 						"tooltip": "",
 						"initially-visible": true,
 						"enabled": false,
-						"auto-font-size": true,
+						"auto-font-size": false,
 						"checked": false,
-						"id": "",
+						"id": "menuContinueButton",
 						"class": ""
 					},
 					"uid": 70,
@@ -62,10 +62,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 670,
-						"y": 512,
-						"width": 580,
-						"height": 79,
+						"x": 760,
+						"y": 484,
+						"width": 400,
+						"height": 46,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -81,12 +81,12 @@
 					"properties": {
 						"type": "button",
 						"text": "НАСТРОЙКИ",
-						"tooltip": "Настройки игры",
+						"tooltip": "",
 						"initially-visible": true,
 						"enabled": true,
-						"auto-font-size": true,
+						"auto-font-size": false,
 						"checked": false,
-						"id": "",
+						"id": "menuSettingsButton",
 						"class": ""
 					},
 					"uid": 71,
@@ -97,10 +97,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 670,
-						"y": 610,
-						"width": 580,
-						"height": 79,
+						"x": 760,
+						"y": 530,
+						"width": 400,
+						"height": 46,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -116,12 +116,12 @@
 					"properties": {
 						"type": "button",
 						"text": "ЛОР И АВТОРЫ",
-						"tooltip": "Будет доступно позже",
+						"tooltip": "",
 						"initially-visible": true,
 						"enabled": false,
-						"auto-font-size": true,
+						"auto-font-size": false,
 						"checked": false,
-						"id": "",
+						"id": "menuLoreButton",
 						"class": ""
 					},
 					"uid": 72,
@@ -132,10 +132,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 670,
-						"y": 708,
-						"width": 580,
-						"height": 79,
+						"x": 760,
+						"y": 576,
+						"width": 400,
+						"height": 46,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -151,12 +151,12 @@
 					"properties": {
 						"type": "button",
 						"text": "ВЫХОД ИЗ ИГРЫ",
-						"tooltip": "Закрыть игру (в Windows-сборке)",
+						"tooltip": "",
 						"initially-visible": true,
 						"enabled": true,
-						"auto-font-size": true,
+						"auto-font-size": false,
 						"checked": false,
-						"id": "",
+						"id": "menuExitButton",
 						"class": ""
 					},
 					"uid": 159,
@@ -167,10 +167,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 670,
-						"y": 806,
-						"width": 580,
-						"height": 79,
+						"x": 760,
+						"y": 622,
+						"width": 400,
+						"height": 46,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -182,10 +182,10 @@
 					}
 				},
 				{
-					"type": "lighthouse_1920x",
+					"type": "ФонМеню",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Резерв",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -199,8 +199,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 952,
-						"y": 544,
+						"x": 960,
+						"y": 540,
 						"width": 1920,
 						"height": 1080,
 						"originX": 0.5,
@@ -250,10 +250,10 @@
 					}
 				},
 				{
-					"type": "ГлитчанимацияPAULECHO",
+					"type": "ЛоготипМеню",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Резерв",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -267,45 +267,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 971,
-						"y": 341.5,
-						"width": 718,
-						"height": 170,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0,
-						"blendMode": "additive"
-					}
-				},
-				{
-					"type": "ГлитчанимацияPAULECHO",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 31,
-					"sid": 585486720028721,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 971,
-						"y": 339.5,
-						"width": 718,
-						"height": 170,
+						"x": 960,
+						"y": 156,
+						"width": 660,
+						"height": 186,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -337,7 +302,7 @@
 				0.04,
 				1
 			],
-			"isTransparent": false,
+			"isTransparent": true,
 			"sampling": "auto",
 			"parallaxX": 1,
 			"parallaxY": 1,

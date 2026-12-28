@@ -1,7 +1,7 @@
 {
-	"name": "listItem1",
+	"name": "ЛоготипМеню",
 	"plugin-id": "Sprite",
-	"sid": 797788418038315,
+	"sid": 856085700699279,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -12,41 +12,27 @@
 			{
 				"frames": [
 					{
-						"width": 250,
-						"height": 250,
+						"width": 718,
+						"height": 237,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4186162,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 250,
-						"height": 250,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 5617624,
+						"imageSpriteId": 7965993,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 179280682815866,
-				"name": "Animation 1",
+				"sid": 180406960676359,
+				"name": "Резерв",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 5
+				"speed": 0
 			}
 		],
 		"subfolders": []

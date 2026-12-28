@@ -101,7 +101,6 @@
 	"uniqueId": "k5j66o9v8sy",
 	"objectTypes": {
 		"items": [
-			"tiledBackground",
 			"cameraObj",
 			"varManager",
 			"energyText",
@@ -114,9 +113,6 @@
 			"energySegment",
 			"listButton",
 			"listPanel",
-			"listItem1",
-			"listItem2",
-			"listItem3",
 			"Audio",
 			"coffeeButton",
 			"shopPanel",
@@ -137,7 +133,6 @@
 			"dialogTabDevices",
 			"dialogText",
 			"Mouse",
-			"Function_call",
 			"Browser",
 			"FileSystem",
 			"endPanel",
@@ -179,11 +174,9 @@
 			"radioStandbyText",
 			"radioTuneKnob",
 			"MenuBG",
-			"Sprite",
-			"Untitled",
 			"table",
-			"lighthouse_1920x",
-			"ГлитчанимацияPAULECHO",
+			"ФонМеню",
+			"ЛоготипМеню",
 			"LoreBackground",
 			"LoreTitleText",
 			"LoreBackButton",
@@ -192,8 +185,6 @@
 			"Ambientvolume",
 			"MasterVolumeSlider",
 			"AmbientSlider",
-			"Themonitor",
-			"MonitorSprite",
 			"Monitor",
 			"Button"
 		],
@@ -255,6 +246,14 @@
 					"name": "generator.js",
 					"type": "application/javascript",
 					"sid": 994507397641488,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "terminal.js",
+					"type": "application/javascript",
+					"sid": 594723811726042,
 					"script-info": {
 						"purpose": "none"
 					}
@@ -592,6 +591,23 @@
 		"general": {
 			"items": [
 				{
+					"name": "raul-echo.webm",
+					"type": "video/webm",
+					"sid": 513722806139754,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "coast-menu-v2.mp4",
+					"type": "video/mp4",
+					"sid": 615420381764932,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "tik.json",
 					"name": "locations.json",
 					"type": "application/json",
 					"sid": 374276114407936,
@@ -624,6 +640,23 @@
 					}
 				},
 				{
+					"name": "courier_personalities.json",
+					"type": "application/json",
+					"sid": 682735491906254,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "echo_progression.json",
+					"type": "application/json",
+					"sid": 352764198273564,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "dialogue_settings.json",
 					"name": "route_profiles.json",
 					"type": "application/json",
 					"sid": 317993762721516,
