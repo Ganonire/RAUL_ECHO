@@ -131,6 +131,85 @@ RAULE ECHO — студенческий игровой проект, созда�
   ]);
   const styledHtmlButtons = new WeakSet();
 
+  // ==========================================================================
+  // НАСТРОЙКА РАЗМЕРА ШРИФТА КНОПОК
+  // ==========================================================================
+  // 1. Чтобы изменить размер сразу у группы кнопок, поменяй значение пресета:
+  //    tiny — очень мелкий, small — мелкий, medium — обычный,
+  //    large — крупный, xlarge — очень крупный.
+  // 2. Чтобы изменить одну кнопку, найди её имя в BUTTON_FONT_ASSIGNMENTS
+  //    и замени пресет, например: menuNewGameButton: "xlarge".
+  // 3. Можно указать точное CSS-значение вместо пресета: "17px".
+  // 4. Кнопки без индивидуальной записи получают BUTTON_DEFAULT_FONT = "medium".
+  // Визуальный стиль, размеры кнопок и обработчики нажатий здесь не меняются.
+  const BUTTON_FONT_PRESETS = Object.freeze({
+    tiny: "12px",
+    small: "14px",
+    medium: "18px",
+    large: "22px",
+    xlarge: "26px",
+  });
+  const BUTTON_DEFAULT_FONT = "medium";
+
+  const BUTTON_FONT_ASSIGNMENTS = Object.freeze({
+    // Главное меню.
+    menuNewGameButton: "large",
+    menuContinueButton: "large",
+    menuSettingsButton: "large",
+    menuLoreButton: "large",
+    menuExitButton: "large",
+
+    // Настройки, лор и экран итогов.
+    settingsBackButton: "medium",
+    settingsPickSaveFolderButton: "medium",
+    loreBackButton: "medium",
+    endMenuButton: "medium",
+
+    // Радио: длинные подписи лучше держать мелкими, чтобы не обрезались.
+    askButton: "small",
+    transferButton: "small",
+    declineButton: "small",
+
+    // Приборы и кнопки игрового HUD.
+    energyButton: "small",
+    energyButton2: "small",
+    energyButton3: "small",
+    settingsButton: "small",
+    hintButton: "small",
+    hintCloseButton: "small",
+    endTempButton: "small",
+    changeFrameButton: "small",
+    listButton: "small",
+    listCloseButton: "small",
+
+    // Расходники и магазин.
+    coffeeButton: "small",
+    useCanButton: "small",
+    useCandleButton: "small",
+    useCatFoodButton: "small",
+    shopButton: "small",
+    shopCloseButton: "small",
+    shopCoffeeBuyButton: "small",
+    shopCatFoodBuyButton: "small",
+    shopCanBuyButton: "small",
+    shopCandleBuyButton: "small",
+  });
+
+  function getButtonFontSize(name) {
+    const setting = BUTTON_FONT_ASSIGNMENTS[name] ?? BUTTON_DEFAULT_FONT;
+    return BUTTON_FONT_PRESETS[setting] ?? setting;
+  }
+
+  function applyButtonFontPresets() {
+    for (const name of HTML_BUTTON_NAMES) {
+      for (const button of runtime.objects[name]?.getAllInstances() ?? []) {
+        if (typeof button.setCssStyle === "function") {
+          button.setCssStyle("font-size", getButtonFontSize(name));
+        }
+      }
+    }
+  }
+
   function applyHtmlButtonPreset(button) {
     if (!button || typeof button.setCssStyle !== "function" || styledHtmlButtons.has(button)) return;
     styledHtmlButtons.add(button);
@@ -1058,6 +1137,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       return;
     }
     applyHtmlButtonPresets();
+    applyButtonFontPresets();
     preloadSounds();
     if (layout.name === GAME_LAYOUT) startAmbient();
     if (layout.name === MENU_LAYOUT) {
@@ -1143,6 +1223,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     const useCandleButton = inventoryButton("useCandleButton", 722, "Свеча");
     const useCatFoodButton = inventoryButton("useCatFoodButton", 617, "Кошачий корм");
     applyHtmlButtonPresets();
+    applyButtonFontPresets();
 
     const dialogText = getOne("dialogText");
     const dialogTabRadio = getOne("dialogTabRadio");
