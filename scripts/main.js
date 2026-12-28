@@ -200,11 +200,35 @@ RAULE ECHO — студенческий игровой проект, созда�
     return BUTTON_FONT_PRESETS[setting] ?? setting;
   }
 
+  const buttonFontCache = new WeakMap();
+  // Эти кнопки содержат только значок: он должен занимать почти весь квадрат.
+  const ICON_FILL_BUTTONS = new Set(["hintButton", "settingsButton"]);
+
   function applyButtonFontPresets() {
     for (const name of HTML_BUTTON_NAMES) {
       for (const button of runtime.objects[name]?.getAllInstances() ?? []) {
-        if (typeof button.setCssStyle === "function") {
-          button.setCssStyle("font-size", getButtonFontSize(name));
+        if (typeof button.setCssStyle !== "function" || !(button.height > 0)) continue;
+
+        // Пресет задан для исходного размера Construct. Переводим высоту кнопки
+        // в реальные CSS-пиксели, чтобы шрифт масштабировался вместе с кнопкой.
+        let cssScale = 1;
+        try {
+          const [, y1] = button.layer.layerToCssPx(button.x, button.y);
+          const [, y2] = button.layer.layerToCssPx(button.x, button.y + button.height);
+          cssScale = Math.abs(y2 - y1) / button.height;
+        } catch (_) {}
+
+        const baseSize = Number.parseFloat(getButtonFontSize(name));
+        const targetSize = ICON_FILL_BUTTONS.has(name)
+          ? button.height * cssScale * 0.5
+          : baseSize * cssScale;
+        const fontSize = `${Math.max(8, Math.round(targetSize * 10) / 10)}px`;
+        if (buttonFontCache.get(button) === fontSize) continue;
+        buttonFontCache.set(button, fontSize);
+        button.setCssStyle("font-size", fontSize);
+        if (ICON_FILL_BUTTONS.has(name)) {
+          button.setCssStyle("line-height", "1");
+          button.setCssStyle("padding", "0");
         }
       }
     }
@@ -309,6 +333,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       setEffectsVolume,
       EFFECTS_VOLUME_KEY,
     );
+    applyButtonFontPresets();
   });
 
   let queuedStorage = Promise.resolve();
@@ -1770,6 +1795,122 @@ RAULE ECHO — студенческий игровой проект, созда�
       });
     }
 
+    // Прокрутка радиодиалога поверх dialogText. В worker-режиме остаётся
+    // прежний Text с последними репликами.
+    let radioScroller = null;
+    let radioScrollerLayout = "";
+    let radioScrollerSignature = null;
+
+    function radioBbcodeToHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\[color=(#[0-9a-f]{6})\]/gi, '<span style="color:$1">')
+        .replace(/\[\/color\]/gi, "</span>")
+        .replace(/\[b\]/gi, "<strong>")
+        .replace(/\[\/b\]/gi, "</strong>")
+        .replace(/\n/g, "<br>");
+    }
+
+    function updateRadioScrollerContent() {
+      if (!radioScroller) return;
+      const signature = chatHistory.join("\u0000");
+      if (signature === radioScrollerSignature) return;
+      radioScrollerSignature = signature;
+      radioScroller.innerHTML = chatHistory.map((entry) =>
+        `<div style="margin:0 0 1em">${radioBbcodeToHtml(entry)}</div>`,
+      ).join("");
+      radioScroller.scrollTop = radioScroller.scrollHeight;
+    }
+
+    function mountRadioScroller() {
+      if (radioScroller || typeof document === "undefined" || runtime.isInWorker) return;
+      const box = document.createElement("div");
+      box.setAttribute("role", "log");
+      box.setAttribute("aria-label", "История радиодиалога");
+      box.tabIndex = 0;
+      // Явно обрабатываем колесо, как у отдельного прокручиваемого списка.
+      box.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        box.scrollTop += event.deltaY;
+      }, { passive: false });
+      Object.assign(box.style, {
+        position: "fixed",
+        zIndex: "999992",
+        display: "none",
+        pointerEvents: "auto",
+        overflowY: "auto",
+        overflowX: "hidden",
+        boxSizing: "border-box",
+        padding: "0 12px 12px 0",
+        margin: "0",
+        background: "transparent",
+        color: "#d7e8dc",
+        fontFamily: "Arial, sans-serif",
+        lineHeight: "1.25",
+        whiteSpace: "normal",
+        overflowWrap: "break-word",
+        overscrollBehavior: "contain",
+        touchAction: "pan-y",
+        scrollbarWidth: "thin",
+        scrollbarColor: "rgba(132, 230, 166, .8) transparent",
+      });
+      document.body.appendChild(box);
+      radioScroller = box;
+      radioScrollerSignature = null;
+      updateRadioScrollerContent();
+    }
+
+    function unmountRadioScroller() {
+      radioScroller?.remove();
+      radioScroller = null;
+      radioScrollerLayout = "";
+      radioScrollerSignature = null;
+    }
+
+    function syncRadioScroller() {
+      const wanted = dialogTab === "radio" && !!dialogText && !overlay &&
+        !isGameOver && runtime.globalVars.shopOpen !== 1 &&
+        runtime.globalVars.isTransitioning !== 1 && runtime.globalVars.roomSelect !== 1;
+
+      if (!wanted) {
+        if (radioScroller) radioScroller.style.display = "none";
+        radioScrollerLayout = "";
+        return;
+      }
+
+      if (!radioScroller) mountRadioScroller();
+      if (!radioScroller) return;
+
+      const layer = dialogText.layer;
+      const [x1, y1] = layer.layerToCssPx(dialogText.x, dialogText.y);
+      const [x2, y2] = layer.layerToCssPx(
+        dialogText.x + dialogText.width,
+        dialogText.y + dialogText.height,
+      );
+      const width = x2 - x1;
+      const height = y2 - y1;
+      if (!(width > 0 && height > 0)) {
+        radioScroller.style.display = "none";
+        radioScrollerLayout = "";
+        return;
+      }
+
+      const fontSize = Math.max(12, (width / dialogText.width) * 18);
+      const layoutKey = `${x1}:${y1}:${width}:${height}:${fontSize}`;
+      radioScroller.style.display = "block";
+      if (layoutKey !== radioScrollerLayout) {
+        radioScrollerLayout = layoutKey;
+        Object.assign(radioScroller.style, {
+          left: `${x1}px`, top: `${y1}px`,
+          width: `${width}px`, height: `${height}px`,
+          fontSize: `${fontSize}px`,
+        });
+      }
+      updateRadioScrollerContent();
+    }
+
     function renderDialog() {
       const radioMode = dialogTab === "radio";
       const questionsMode = dialogTab === "questions";
@@ -1777,6 +1918,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       const mailMode = dialogTab === "mail";
 
       syncMailScroller();
+      syncRadioScroller();
       if (dialogTabRadio)
         dialogTabRadio.animationFrame = radioMode || questionsMode ? 1 : 0;
       if (dialogTabDevices)
@@ -1797,7 +1939,9 @@ RAULE ECHO — студенческий игровой проект, созда�
         dialogText.isVisible = true;
       }
 
-      if (radioMode) {
+      if (radioMode && radioScroller) {
+        dialogText.isVisible = false;
+      } else if (radioMode) {
         const visibleHistory = chatHistory.slice(-6);
         dialogText.text =
           visibleHistory.length > 0 ? visibleHistory.join("\n\n") : "";
@@ -3518,6 +3662,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     });
 
     onRuntime("tick", syncMailScroller);
+    onRuntime("tick", syncRadioScroller);
     onRuntime("tick", syncShopList);
 
     // Восстанавливаем радио из сохранения либо запускаем поиск для нового вызова.
@@ -3815,6 +3960,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       if (typeof document !== "undefined") document.removeEventListener("keydown",mapEscape);
       unmountHintScroller();
       unmountMailScroller();
+      unmountRadioScroller();
       unmountShopList();
       debugPanel?.remove();
       debugPanel = null;
