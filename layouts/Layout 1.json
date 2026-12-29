@@ -92,8 +92,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 571.1999999999999,
-						"y": 546.6,
+						"x": 417.2,
+						"y": 590.4,
 						"width": 1142.3999999999999,
 						"height": 883.1999999999999,
 						"originX": 0.5,
@@ -759,10 +759,44 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1304,
+						"x": 1188,
 						"y": 904,
 						"width": 273,
 						"height": 130,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "mapButton",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 264,
+					"sid": 759823760714417,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1101.6,
+						"y": 417.6,
+						"width": 537.6,
+						"height": 345.6,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1594,8 +1628,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1693,
-						"y": 603,
+						"x": 1623,
+						"y": 558,
 						"width": 454,
 						"height": 772,
 						"originX": 0.5,
@@ -2449,7 +2483,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 985,
+						"x": 935,
 						"y": 24,
 						"width": 448,
 						"height": 74,
@@ -2483,8 +2517,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1655,
-						"y": 138,
+						"x": 1585,
+						"y": 124,
 						"width": 305,
 						"height": 228,
 						"originX": 0.5,
@@ -2796,7 +2830,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1220.1,
+						"x": 1140.1,
 						"y": 552.8499999999999,
 						"width": 690.1999999999999,
 						"height": 733.6999999999999,
@@ -2846,7 +2880,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 939,
+						"x": 859,
 						"y": 402.7046125924959,
 						"width": 320,
 						"height": 64,
@@ -2896,7 +2930,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 939,
+						"x": 859,
 						"y": 493.0436377685221,
 						"width": 320,
 						"height": 64,
@@ -2946,7 +2980,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 939,
+						"x": 859,
 						"y": 583.3826629445484,
 						"width": 320,
 						"height": 64,
@@ -2996,7 +3030,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 939,
+						"x": 859,
 						"y": 673.7216881205748,
 						"width": 320,
 						"height": 64,
@@ -3046,7 +3080,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 939,
+						"x": 859,
 						"y": 764.0607132966009,
 						"width": 320,
 						"height": 64,
@@ -3080,7 +3114,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1327.4,
+						"x": 1247.4,
 						"y": 377.4,
 						"width": 176.9,
 						"height": 101.5,
@@ -3114,7 +3148,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1414.4,
+						"x": 1334.4,
 						"y": 377.4,
 						"width": 176.9,
 						"height": 101.5,
@@ -3148,7 +3182,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1405.7,
+						"x": 1325.7,
 						"y": 461.5,
 						"width": 176.9,
 						"height": 101.5,
@@ -3182,7 +3216,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1489.8,
+						"x": 1409.8,
 						"y": 461.5,
 						"width": 176.9,
 						"height": 101.5,
@@ -3216,7 +3250,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1388.3,
+						"x": 1308.3,
 						"y": 536.9,
 						"width": 176.9,
 						"height": 101.5,
@@ -3250,7 +3284,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1475.3,
+						"x": 1395.3,
 						"y": 536.9,
 						"width": 176.9,
 						"height": 101.5,
@@ -3284,7 +3318,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1388.3,
+						"x": 1308.3,
 						"y": 629.7,
 						"width": 176.9,
 						"height": 101.5,
@@ -3318,7 +3352,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1475.3,
+						"x": 1395.3,
 						"y": 629.7,
 						"width": 176.9,
 						"height": 101.5,
@@ -3352,7 +3386,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1388.3,
+						"x": 1308.3,
 						"y": 748.6,
 						"width": 176.9,
 						"height": 101.5,
@@ -3386,7 +3420,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1475.3,
+						"x": 1395.3,
 						"y": 748.6,
 						"width": 176.9,
 						"height": 101.5,
@@ -3420,7 +3454,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1486.9,
+						"x": 1406.9,
 						"y": 264.3,
 						"width": 72.5,
 						"height": 72.5,
@@ -3470,7 +3504,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 939,
+						"x": 859,
 						"y": 854.3997384726272,
 						"width": 320,
 						"height": 64,
@@ -3504,7 +3538,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1388.3,
+						"x": 1308.3,
 						"y": 841.4,
 						"width": 176.9,
 						"height": 101.5,
@@ -3538,7 +3572,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1475.3,
+						"x": 1395.3,
 						"y": 841.4,
 						"width": 176.9,
 						"height": 101.5,
