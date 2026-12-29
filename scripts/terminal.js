@@ -206,7 +206,7 @@ function createSettingsPanel(options, close) {
   return panel;
 }
 
-export function mountTerminal(buttons) {
+export function mountTerminal(buttons, screen = null) {
   if (typeof document === "undefined") return null;
   const canvas = document.querySelector("canvas");
   if (!canvas) return null;
@@ -217,7 +217,9 @@ export function mountTerminal(buttons) {
 
   // Экран в кадре Coast-Menu-v2. Координаты отсчитываются от canvas без чёрных полей.
   const glass = document.createElement("div");
+  glass.className = "echo-terminal";
   let panel = null;
+  let closePanel = null;
   let closed = false;
   Object.assign(glass.style, {
     position: "fixed", zIndex: "999990", pointerEvents: "none", borderRadius: "8% / 6%",
@@ -228,8 +230,16 @@ export function mountTerminal(buttons) {
       radial-gradient(ellipse, #76f96021, #40cb4710 60%, transparent 76%)`;
   }
   drawScreen();
-  document.body.appendChild(glass);
+  (screen || document.body).appendChild(glass);
   function fit() {
+    if (screen) {
+      // Экран компьютера уже масштабируется вместе со спрайтом на столе.
+      Object.assign(glass.style, {
+        position: "absolute", width: "448px", height: "312px",
+        left: "50%", top: "50%", transform: "translate(-50%, -50%)",
+      });
+      return;
+    }
     const r = canvas.getBoundingClientRect();
     const sx = r.width / 1920, sy = r.height / 1080;
     if (panel) panel.style.transform = `scale(${sx}, ${sy})`;
@@ -256,10 +266,11 @@ export function mountTerminal(buttons) {
     item.focus({ preventScroll: true });
     selected.classList.add("echo-selected");
   }
-  function openSettings(options) {
+  function openSettings(options, onClose) {
     if (closed || panel) return;
     clearSelection();
     panel = createSettingsPanel(options, closeSettings);
+    closePanel = closeSettings;
     for (const id of ids) buttons[id].isVisible = false;
     glass.appendChild(panel);
     drawScreen();
@@ -272,6 +283,11 @@ export function mountTerminal(buttons) {
       clearSelection();
       panel.remove();
       panel = null;
+      closePanel = null;
+      if (screen) {
+        onClose?.();
+        return;
+      }
       drawScreen();
       for (const id of ids) buttons[id].isVisible = true;
       if (document.body.classList.contains("echo-menu-keyboard")) {
@@ -291,7 +307,8 @@ export function mountTerminal(buttons) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (panel && event.key === "Escape") {
       event.preventDefault();
-      panel.querySelector("button:last-child").click();
+      if (screen) event.stopPropagation();
+      closePanel();
       return;
     }
     if (!["Tab", "ArrowUp", "ArrowDown"].includes(event.key)) return;
@@ -308,7 +325,7 @@ export function mountTerminal(buttons) {
     const next = current < 0 ? (step > 0 ? 0 : items.length - 1) : (current + step + items.length) % items.length;
     select(items[next]);
   }
-  window.addEventListener("keydown", navigate);
+  window.addEventListener("keydown", navigate, !!screen);
   window.addEventListener("pointermove", usePointer);
   window.addEventListener("pointerdown", usePointer);
   function destroy() {
@@ -316,11 +333,11 @@ export function mountTerminal(buttons) {
     usePointer();
     window.removeEventListener("pointerdown", usePointer);
     window.removeEventListener("pointermove", usePointer);
-    window.removeEventListener("keydown", navigate);
+    window.removeEventListener("keydown", navigate, !!screen);
     window.removeEventListener("resize", fit);
     observer.disconnect();
     glass.remove();
     style.remove();
   }
-  return { openSettings, destroy };
+  return { openSettings, closeSettings: () => closePanel?.(), destroy };
 }

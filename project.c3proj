@@ -175,6 +175,7 @@
 			"radioTuneKnob",
 			"MenuBG",
 			"table",
+			"secondRoom",
 			"ФонМеню",
 			"ЛоготипМеню",
 			"LoreBackground",
@@ -816,6 +817,14 @@
 					"name": "weather_conditions.json",
 					"type": "application/json",
 					"sid": 838073644496183,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "settings-released.png",
+					"type": "image/png",
+					"sid": 405782110996514,
 					"file-info": {
 						"purpose": "none"
 					}

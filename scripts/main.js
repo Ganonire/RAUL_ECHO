@@ -841,6 +841,33 @@ RAULE ECHO — студенческий игровой проект, созда�
     return dispose;
   }
 
+  function terminalSettings(refreshCheckpoint) {
+    return {
+      playClick,
+      music: getMusicVolume(),
+      effects: getEffectsVolume(),
+      changeVolume(channel, value) {
+        const music = channel === "music";
+        (music ? setMusicVolume : setEffectsVolume)(value);
+        const key = music ? MUSIC_VOLUME_KEY : EFFECTS_VOLUME_KEY;
+        void runtime.storage.setItem(key, String(value)).catch(error => {
+          console.warn("SIDE ECHO: не удалось сохранить громкость", error);
+        });
+      },
+      canPickFolder: !hasDesktopDocuments() && supportsPreviewDocuments(),
+      async folderStatus() {
+        if (hasDesktopDocuments()) return "ДОКУМЕНТЫ";
+        if (!supportsPreviewDocuments()) return "НЕДОСТУПНА";
+        return getNativeSaveTag() || await hasDocumentsPermission("readwrite")
+          ? "ПОДКЛЮЧЕНА" : "ВЫБРАТЬ";
+      },
+      async pickFolder() {
+        await requestDocumentsFromClick({ forcePicker: true });
+        if (runtime.layout.name === MENU_LAYOUT) await refreshCheckpoint?.();
+      },
+    };
+  }
+
   async function initStartMenu() {
     const get = (name) => runtime.objects[name]?.getFirstInstance() ?? null;
     const newButton = get("menuNewGameButton");
@@ -903,30 +930,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
       await volumeReady;
       if (opening || runtime.layout.name !== MENU_LAYOUT) return;
-      terminal.openSettings({
-        playClick,
-        music: getMusicVolume(),
-        effects: getEffectsVolume(),
-        changeVolume(channel, value) {
-          const music = channel === "music";
-          (music ? setMusicVolume : setEffectsVolume)(value);
-          const key = music ? MUSIC_VOLUME_KEY : EFFECTS_VOLUME_KEY;
-          void runtime.storage.setItem(key, String(value)).catch(error => {
-            console.warn("SIDE ECHO: не удалось сохранить громкость", error);
-          });
-        },
-        canPickFolder: !hasDesktopDocuments() && supportsPreviewDocuments(),
-        async folderStatus() {
-          if (hasDesktopDocuments()) return "ДОКУМЕНТЫ";
-          if (!supportsPreviewDocuments()) return "НЕДОСТУПНА";
-          return getNativeSaveTag() || await hasDocumentsPermission("readwrite")
-            ? "ПОДКЛЮЧЕНА" : "ВЫБРАТЬ";
-        },
-        async pickFolder() {
-          await requestDocumentsFromClick({ forcePicker: true });
-          if (runtime.layout.name === MENU_LAYOUT) await refreshCheckpoint();
-        },
-      });
+      terminal.openSettings(terminalSettings(refreshCheckpoint));
     });
 
     newButton?.addEventListener("click", () => {
@@ -1716,9 +1720,16 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk[hidden],#echoDesk [hidden]{display:none!important}
           #echoDesk *{box-sizing:border-box}
           #echoDesk>section{position:fixed;transform-origin:0 0;z-index:999980}
-          #echoDesk button{font:inherit;text-transform:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
-          #echoDesk button:disabled{opacity:.48;cursor:default}
-          #echoDesk button:enabled:is(:hover,:focus-visible){color:#edffd3;background-color:#afff9425;text-decoration:underline}
+          #echoDesk button:not(.row){font:inherit;text-transform:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+          #echoDesk button:not(.row):disabled{opacity:.48;cursor:default}
+          #echoDesk button:not(.row):enabled:is(:hover,:focus-visible){color:#edffd3;background-color:#afff9425;text-decoration:underline}
+          #echoDesk .crt.settings-open > :not(.echo-terminal){visibility:hidden;pointer-events:none}
+          #echoDesk .computer-controls{width:238px;height:184px;pointer-events:none}
+          #echoDesk .computer-controls .settings-key{position:absolute;left:112px;top:102px;width:62px;height:11px;pointer-events:auto}
+          #echoDesk .computer-controls .settings-key::after{content:"";position:absolute;left:51px;top:1px;width:10px;height:8px;background:var(--key-image,none) center/100% 100% no-repeat;image-rendering:pixelated}
+          #echoDesk .computer-controls .settings-key:enabled:is(:hover,:focus-visible){background-color:#ffb24020;outline:1px solid #ffc45d99}
+          #echoDesk .settings-key:hover::after{filter:brightness(1.3)}
+          #echoDesk .settings-key:is(:active,[aria-expanded=true])::after{visibility:hidden}
           #echoDesk .crt{width:560px;height:360px;padding:24px 23px 23px;display:flex;flex-direction:column;overflow:hidden;border-radius:35px;background:radial-gradient(ellipse,#0c2412,#010703 86%);text-shadow:0 0 6px #9aff8155}
           #echoDesk .crt:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 3px,#0002 3px 4px)}
           #echoDesk nav,#echoDesk footer{display:flex;justify-content:space-between;font-size:21px;line-height:38px;border-bottom:1px solid #609c58}
@@ -1768,12 +1779,52 @@ RAULE ECHO — студенческий игровой проект, созда�
           </article>
           <footer></footer>
         </section>
+        <section class="computer-controls">
+          <button type="button" class="settings-key" aria-label="Настройки" aria-expanded="false"></button>
+        </section>
         <section class="rack">
           <output class="frequency"></output>
           <output class="noise-uses" aria-label="Осталось использований анализатора шума"></output>
         </section>`;
       const find = s => root.querySelector(s);
       const crt=find(".crt"), rack=find(".rack"), log=find(".log");
+      const computerControls=find(".computer-controls"), settingsKey=find(".settings-key");
+      let terminal = null;
+      void runtime.assets.getProjectFileUrl("settings-released.png").then(url => {
+        settingsKey.style.setProperty("--key-image", 'url("' + url + '")');
+      }).catch(error => console.warn("SIDE ECHO: текстура кнопки настроек", error));
+
+      function closeDeskSettings() {
+        terminal?.destroy();
+        terminal = null;
+        crt.classList.remove("settings-open");
+        rack.inert = false;
+        settingsKey.setAttribute("aria-expanded", "false");
+        closeOverlay("settings", []);
+        syncWallButtons();
+        sync();
+        settingsKey.focus({preventScroll:true});
+      }
+
+      settingsKey.addEventListener("click", async () => {
+        if (terminal) {
+          terminal.closeSettings();
+          return;
+        }
+        await volumeReady;
+        if (!root.isConnected || root.hidden || isGameOver || coinBusy || leavingToMenu ||
+            runtime.globalVars.roomSelect === 1 || runtime.globalVars.shopOpen === 1 ||
+            !openOverlay("settings", [])) return;
+        stopRadioHold();
+        playClick();
+        crt.classList.add("settings-open");
+        rack.inert = true;
+        settingsKey.setAttribute("aria-expanded", "true");
+        syncWallButtons();
+        terminal = mountTerminal({}, crt);
+        if (!terminal) return closeDeskSettings();
+        terminal.openSettings(terminalSettings(), closeDeskSettings);
+      });
       const footer=find("footer"), choices=find(".questions"), freq=find(".frequency"), noiseUses=find(".noise-uses");
       const mail=find(".mail"), decision=find(".decision");
       const make = (parent,label,action) => {
@@ -1860,9 +1911,10 @@ RAULE ECHO — студенческий игровой проект, созда�
       function sync(){
         for(const obj of legacy) if(obj.isVisible)obj.isVisible=false;
         const v=runtime.globalVars;
-        root.hidden=!!overlay||isGameOver||coinBusy||v.shopOpen===1||v.isTransitioning===1||v.roomSelect===1;
+        root.hidden=(!!overlay && overlay!=="settings")||isGameOver||coinBusy||v.shopOpen===1||v.isTransitioning===1||v.roomSelect===1;
         if(root.hidden)return;
         place(crt,monitor,331.2,96,537.6,345.6);
+        place(computerControls,monitor,0,0,monitor.width,monitor.height);
         place(rack,station,0,0,station.width,station.height);
         place(meter,table,13,16,454,86);
         const level=varManager.instVars.Energy;
@@ -1908,7 +1960,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         });
       }
       return {sync,updateFrequency,remove(){
-
+        terminal?.destroy();
         root.remove();
       }};
     }

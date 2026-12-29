@@ -24,17 +24,51 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 960.9207713231596,
-						"y": 536.5096812497943,
-						"width": 1916.2349598335963,
-						"height": 1069.4624309355045,
+						"x": 960,
+						"y": 540,
+						"width": 1920,
+						"height": 1080,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							0.5
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "secondRoom",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 263,
+					"sid": 668950810209361,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2880,
+						"y": 540,
+						"width": 1920,
+						"height": 1080,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
 						],
 						"z": 0,
 						"angle": 0
@@ -915,8 +949,8 @@
 					"type": "settingsButton",
 					"properties": {
 						"type": "button",
-						"text": "⚙️",
-						"tooltip": "",
+						"text": "⌂",
+						"tooltip": "Сохранить смену и выйти в главное меню",
 						"initially-visible": true,
 						"enabled": true,
 						"auto-font-size": true,

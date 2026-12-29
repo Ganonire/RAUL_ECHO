@@ -12,11 +12,11 @@
 			{
 				"frames": [
 					{
-						"width": 214,
-						"height": 119,
+						"width": 490,
+						"height": 269,
 						"originX": 0.5,
 						"originY": 0.5,
-						"originalSource": "",
+						"originalSource": "Raul-Echo-Desk.png",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
