@@ -201,6 +201,16 @@ RAULE ECHO — студенческий игровой проект, созда�
 
   const buttonFontCache = new WeakMap();
   const ICON_FILL_BUTTONS = new Set(["settingsButton"]);
+  // Фиксированные размеры оставшихся HUD-кнопок: внешний вид не зависит
+  // от предыдущих CSS-значений, масштаба Preview или кэша Construct.
+  const FIXED_REMAINING_BUTTON_FONTS = Object.freeze({
+    coffeeButton: "18px",
+    useCanButton: "18px",
+    useCandleButton: "18px",
+    useCatFoodButton: "18px",
+    settingsButton: "30px",
+    changeFrameButton: "16px",
+  });
 
   function applyButtonFontPresets() {
     for (const name of HTML_BUTTON_NAMES) {
@@ -216,10 +226,13 @@ RAULE ECHO — студенческий игровой проект, созда�
           cssScale = Math.abs(y2 - y1) / button.height;
         } catch (_) {}
 
-        const baseSize = Number.parseFloat(getButtonFontSize(name));
-        const targetSize = ICON_FILL_BUTTONS.has(name)
-          ? button.height * cssScale * 0.5
-          : baseSize * cssScale;
+        const fixedFont = FIXED_REMAINING_BUTTON_FONTS[name];
+        const baseSize = Number.parseFloat(fixedFont ?? getButtonFontSize(name));
+        const targetSize = fixedFont
+          ? baseSize
+          : ICON_FILL_BUTTONS.has(name)
+            ? button.height * cssScale * 0.5
+            : baseSize * cssScale;
         const fontSize = `${Math.max(8, Math.round(targetSize * 10) / 10)}px`;
         if (buttonFontCache.get(button) === fontSize) continue;
         buttonFontCache.set(button, fontSize);
@@ -1567,7 +1580,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         useCatFoodButton.text = catState === 2 ? "Кошка шипит"
           : catState === 1 || catTargetCall === target ? "Кошка накормлена"
           : target <= catCooldownThrough ? "Кошка отдыхает" : `Покормить кошку (${varManager.instVars.CatFood})`;
-        useCatFoodButton.isEnabled = canFeedCat();
+        useCatFoodButton.isEnabled = varManager.instVars.CatFood > 0;
         useCatFoodButton.isVisible = varManager.instVars.CatFood > 0 && runtime.globalVars.roomSelect === 1 && !overlay && runtime.globalVars.shopOpen !== 1;
       }
     }
@@ -2828,7 +2841,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         useCatFoodButton.width = coffeeButton.width;
         useCatFoodButton.height = coffeeButton.height;
         useCatFoodButton.isVisible = varManager.instVars.CatFood > 0 && runtime.globalVars.roomSelect === 1 && !turning && !overlay && !isGameOver && runtime.globalVars.shopOpen !== 1;
-        useCatFoodButton.isEnabled = canFeedCat();
+        useCatFoodButton.isEnabled = varManager.instVars.CatFood > 0;
       }
       if (catFace) updateCatUI();
       if (listPanel?.isVisible) renderListChecks();
@@ -3007,6 +3020,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     if (useCatFoodButton) {
       useCatFoodButton.addEventListener("click", () => {
         if (runtime.globalVars.roomSelect !== 1 || runtime.globalVars.isTransitioning === 1) return;
+        if (!canUseBetweenSignals()) return;
         if (!canFeedCat()) return;
         varManager.instVars.CatFood -= 1;
         catState = 1;
