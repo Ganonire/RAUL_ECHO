@@ -568,13 +568,13 @@
 					"type": "changeFrameButton",
 					"properties": {
 						"type": "button",
-						"text": "<<->>",
+						"text": "Повернуться",
 						"tooltip": "",
 						"initially-visible": true,
 						"enabled": true,
-						"auto-font-size": true,
+						"auto-font-size": false,
 						"checked": false,
-						"id": "",
+						"id": "echoRoomTurn",
 						"class": ""
 					},
 					"uid": 90,
@@ -595,10 +595,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 8,
-						"y": 255,
-						"width": 72,
-						"height": 572,
+						"x": 0,
+						"y": 240,
+						"width": 88,
+						"height": 600,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -2864,10 +2864,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1140.1,
-						"y": 552.8499999999999,
-						"width": 690.1999999999999,
-						"height": 733.6999999999999,
+						"x": 1140.5,
+						"y": 553,
+						"width": 465,
+						"height": 620,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3488,10 +3488,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1406.9,
-						"y": 264.3,
-						"width": 72.5,
-						"height": 72.5,
+						"x": 1355,
+						"y": 261,
+						"width": 36,
+						"height": 36,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
