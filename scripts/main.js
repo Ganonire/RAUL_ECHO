@@ -1055,7 +1055,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     parent.appendChild(el);
     return el;
   }
-  function screen(title,code,close,action,onLore=null) {
+  function screen(title,code,close,action) {
     const root=part("section",document.body,"mayakScreen");
     root.setAttribute("role","dialog");
     root.setAttribute("aria-label",title);
@@ -1078,6 +1078,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       .mayakScreen button{cursor:pointer;border:none;background:transparent;color:inherit;font:inherit;text-transform:inherit;text-align:left;padding:9px 14px}
       .mayakScreen button:hover,.mayakScreen button:focus-visible,.mayakScreen button[aria-current=true]{outline:0;background:#94f37c26;color:#ecffdb;box-shadow:inset 4px 0 #acff8d}
       .mayakScreen .exit{white-space:nowrap;margin-left:auto;color:#d4ffbe;font-size:24px}
+      .mayakScreen .exit + .exit{margin-left:0}
       .mayakScreen .body{display:grid;min-height:0;grid-template-columns:422px 1fr;gap:36px}
       .mayakScreen nav{display:flex;flex-direction:column;gap:7px;border-right:1px solid #4d7846;padding:6px 25px 0 0;font-size:23px}
       .mayakScreen nav button{min-height:57px}
@@ -1092,6 +1093,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       .mayakScreen .cost{color:#ffda87;white-space:nowrap;font-size:23px}
       .mayakScreen .desc{font-size:21px;line-height:1.24;color:#a6cf9e;margin:7px 0;min-height:53px}
       .mayakScreen .buy{font-size:22px;padding:4px 10px;color:#baff98;border:1px solid #669a58}
+      .mayakScreen .buy:disabled{opacity:.55;cursor:default;background:transparent;box-shadow:none}
       .mayakScreen .status{font-size:20px;line-height:1.2}
       .mayakScreen .status.warn{color:#ffc177}
       .mayakScreen .status.ok{color:#cdffb9}
@@ -1104,10 +1106,10 @@ RAULE ECHO — студенческий игровой проект, созда�
     const msg=part("div",foot,"status");
     const exit=part("button",foot,"exit","> "+close+"  ESC");
     exit.onclick=action;
-    if(onLore){
-      const loreButton=part("button",foot,"archive","> Лор и авторы");
-      foot.insertBefore(loreButton,exit);
-      loreButton.onclick=onLore;
+    function addFooterButton(label,handler,cls="exit"){
+      const button=part("button",foot,cls,"> "+label);
+      foot.insertBefore(button,exit);
+      button.onclick=handler;
     }
     const canvas=document.querySelector("canvas");
     function fit(){
@@ -1118,11 +1120,12 @@ RAULE ECHO — студенческий игровой проект, созда�
     fit();window.addEventListener("resize",fit);
     const observer=typeof ResizeObserver==="function"?new ResizeObserver(fit):null;
     observer?.observe(canvas);
-    return {root,body,msg,badge,remove(){observer?.disconnect();window.removeEventListener("resize",fit);root.remove();}};
+    return {root,body,msg,badge,addFooterButton,remove(){observer?.disconnect();window.removeEventListener("resize",fit);root.remove();}};
   }
 
   function reader(lore,exit,{closeLabel=lore?"В меню":"Закрыть",onLore=null}={}){
-    const panel=screen(lore?"Лор и авторы":"Памятка оператора",lore?"Архив":"Справка",closeLabel,exit,onLore);
+    const panel=screen(lore?"Лор и авторы":"Памятка оператора",lore?"Архив":"Справка",closeLabel,exit);
+    if(onLore)panel.addFooterButton("Лор и авторы",onLore,"archive");
     const nav=part("nav",panel.body,""),page=part("article",panel.body,"");
     page.tabIndex=0;
     const sections=[];
@@ -1370,6 +1373,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     const CATFOOD_MAX = 3;
     const CANDLE_PRICE = 2;
     const CANDLE_MAX = 2;
+    const COIN_PRICE = 8;
     const MODULE_PRICE = 2, MODULE_MAX = 2;
     let modulesBought = Math.max(0, Math.min(2, restoredSave?.inventory?.modulesBought ?? 0));
     // Старые сохранения уже содержат заряды купленных модулей.
@@ -2372,41 +2376,44 @@ RAULE ECHO — студенческий игровой проект, созда�
 
     // DOM-каталог товаров создаётся только в браузере и размещается поверх панели.
     let shopList = null;
-    function shopItems() {
-      return [
-        { title: `Кофе (цена: ${COFFEE_PRICE})`, desc: "Восстанавливает энергию.",
-          label: coffeeInStock ? "Куплено" : "Купить", buy: buyCoffee },
-        { title: `Кошачий корм (цена: ${CATFOOD_PRICE})`, desc: "Помогает обнаруживать ошибки Эха.",
-          label: `Купить (${CATFOOD_MAX - varManager.instVars.CatFood} шт.)`, buy: buyCatFood },
-        { title: `Консервы (цена: ${CAN_PRICE})`, desc: "Постепенно восстанавливают энергию.",
-          label: `Купить (${CAN_MAX - cansInStock} шт.)`, buy: buyCanned },
-        { title: `Свеча (цена: ${CANDLE_PRICE})`, desc: "Восстанавливает энергию и защищает от темноты.",
-          label: `Купить (${CANDLE_MAX - candlesInStock} шт.)`, buy: buyCandle },
-        { title: "Монета смерти (цена: 8)", desc: "Случайный предмет с непредсказуемым исходом.", label: coinPurchased ? "Куплено" : "Купить", buy: buyCoin },
-        { title: `Дополнительный модуль анализатора шума (цена: ${MODULE_PRICE})`, desc: "Установите в задней комнате. Даёт 2 запуска анализатора.", label: `Купить (${MODULE_MAX - modulesBought} шт.)`, buy: buyModule },
-      ];
-    }
+    const shopItems = [
+      { title: "Кофе", desc: "Восстанавливает энергию.", art: 0,
+        price: COFFEE_PRICE, max: COFFEE_MAX, bought: () => +coffeeInStock, buy: buyCoffee },
+      { title: "Кошачий корм", desc: "Помогает обнаруживать ошибки Эха.", art: 1,
+        price: CATFOOD_PRICE, max: CATFOOD_MAX, bought: () => varManager.instVars.CatFood, buy: buyCatFood },
+      { title: "Консервы", desc: "Постепенно восстанавливают энергию.", art: 2,
+        price: CAN_PRICE, max: CAN_MAX, bought: () => cansInStock, buy: buyCanned },
+      { title: "Свеча", desc: "Восстанавливает энергию и защищает от темноты.", art: 3,
+        price: CANDLE_PRICE, max: CANDLE_MAX, bought: () => candlesInStock, buy: buyCandle },
+      { title: "Монета смерти", desc: "Случайный предмет с непредсказуемым исходом.", art: 5,
+        price: COIN_PRICE, max: 1, bought: () => +coinPurchased, buy: buyCoin },
+      { title: "Модуль анализатора шума", desc: "Установите в задней комнате. Даёт 2 запуска анализатора.", art: 4,
+        price: MODULE_PRICE, max: MODULE_MAX, bought: () => modulesBought, buy: buyModule },
+    ];
     function refreshShopList(){
       if(!shopList)return;
       shopList.badge.textContent="Талоны  "+varManager.instVars.Credits;
-      const stock=[+!coffeeInStock,CATFOOD_MAX-varManager.instVars.CatFood,CAN_MAX-cansInStock,CANDLE_MAX-candlesInStock,+!coinPurchased,MODULE_MAX-modulesBought];
       shopList.rows.forEach((b,i)=>{
-        b.textContent=stock[i]>0?"> Купить  /  Осталось "+stock[i]:"Распродано";
-        b.style.opacity=stock[i]>0?"1":".55";
+        const item = shopItems[i];
+        const count = item.bought();
+        b.textContent = `Куплено ${count}/${item.max}`;
+        b.disabled = count >= item.max;
+        b.setAttribute("aria-label", `${item.title}. ${b.textContent}`);
       });
     }
     function mountShopList(){
       shopList=screen("Магазин","Снабжение","Закрыть",()=>{playClick();requestCloseShop();});
+      if (isTutorialPhase) shopList.addFooterButton("Назад", backToMemo);
       shopList.body.className="goods";
       shopList.msg.setAttribute("role","status");
       shopList.msg.textContent="Поставка один раз за смену";
-      shopList.rows=shopItems().map((it,i)=>{
+      shopList.rows=shopItems.map(it=>{
         const card=part("div",shopList.body,"item");
-        icon(part("div",card,"art"),[0,1,2,3,5,4][i]);
+        icon(part("div",card,"art"),it.art);
         const details=part("div",card,"details");
         const title=part("div",details,"name");
-        part("span",title,"",i===5?"Модуль анализатора шума":it.title.split(" (")[0]);
-        part("span",title,"cost",[COFFEE_PRICE,CATFOOD_PRICE,CAN_PRICE,CANDLE_PRICE,8,MODULE_PRICE][i]+" ТАЛ.");
+        part("span",title,"",it.title);
+        part("span",title,"cost",it.price+" ТАЛ.");
         part("div",details,"desc",it.desc);
         const b=part("button",details,"buy");
         b.onclick=()=>{shopExitConfirmed=false;it.buy();};
@@ -2672,8 +2679,9 @@ RAULE ECHO — студенческий игровой проект, созда�
       syncShopList();
     }
 
-    function closeShop() {
-      if (runtime.globalVars.shopOpen === 0) return;
+    function hideShop() {
+      clearTimeout(messageTimer);
+      shopExitConfirmed = false;
       runtime.globalVars.shopOpen = 0;
       setVisible(shopParts, false);
       syncShopList();
@@ -2685,8 +2693,23 @@ RAULE ECHO — студенческий игровой проект, созда�
       updateInventoryUI();
 
       updateCatUI();
+    }
 
-      if (firstCallSoundPending && !isTutorialPhase && !overlay) {
+    // Возврат в памятку не завершает закупку и не запускает первый вызов.
+    function backToMemo() {
+      if (!isTutorialPhase || runtime.globalVars.shopOpen !== 1 ||
+          runtime.globalVars.isTransitioning === 1 || overlay) return;
+      playClick();
+      hideShop();
+      openHint();
+    }
+
+    function closeShop() {
+      if (runtime.globalVars.shopOpen === 0) return;
+      hideShop();
+      isTutorialPhase = false;
+
+      if (firstCallSoundPending && !overlay) {
         setRadioEmpty();
         updateInventoryUI();
         firstCallSoundPending = false;
@@ -2761,7 +2784,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       unmountHintScroller();
       closeOverlay("hint", hintParts);
       if (isTutorialPhase && !isShopDisabled) {
-        isTutorialPhase = false;
         openShop();
       }
     };
@@ -3132,8 +3154,8 @@ RAULE ECHO — студенческий игровой проект, созда�
       shopExitConfirmed = false;
       if (runtime.globalVars.shopOpen !== 1 || coinBusy) return;
       if (coinPurchased) { showShopMessage("Монета уже приобретена"); return; }
-      if (varManager.instVars.Credits < 8) { showShopMessage("Не хватает талонов"); return; }
-      varManager.instVars.Credits -= 8; coinPurchased = true; coinOwned = true;
+      if (varManager.instVars.Credits < COIN_PRICE) { showShopMessage("Не хватает талонов"); return; }
+      varManager.instVars.Credits -= COIN_PRICE; coinPurchased = true; coinOwned = true;
       updateCreditsUI(); showShopMessage("Монета смерти куплена", true); refreshShopTexts();
       void saveCheckpoint("purchase");
     }
