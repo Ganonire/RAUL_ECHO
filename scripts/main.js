@@ -1,18 +1,12 @@
 // ============================================================================
 // SIDE ECHO — основной игровой сценарий
-// Правила кошки и диалогов; формат сохранений совместим с предыдущей версией.
 // ============================================================================
-
 import { noop, randomInt, rnd, setVisible } from "./utils.js";
 import { END_TEXT, END_FIELD_DEFS, HINT_MEMO_TEXT } from "./content.js";
 import { generateShiftPersons, loadGeneratorData, applyEchoMemory } from "./generator.js";
 import { createAudioManager } from "./audio.js";
 import { mountTerminal } from "./terminal.js";
-
-runOnStartup((runtime) => {
-  // --------------------------------------------------------------------------
-  // Константы проекта и общее состояние
-  // --------------------------------------------------------------------------
+runOnStartup((runtime) => {  // Константы проекта и общее состояние
   const LEGACY_SAVE_KEY = "side-echo-checkpoint-v1";
   const SAVE_KEY = "side-echo-checkpoint-json-v2";
   const SAVE_FILENAME = "savegame.json";
@@ -242,7 +236,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
     }
   }
-
   function applyHtmlButtonPreset(button) {
     if (!button || typeof button.setCssStyle !== "function" || styledHtmlButtons.has(button)) return;
     styledHtmlButtons.add(button);
@@ -265,7 +258,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       button.setCssStyle(property, value);
     }
   }
-
   function applyHtmlButtonPresets() {
     for (const name of HTML_BUTTON_NAMES) {
       for (const button of runtime.objects[name]?.getAllInstances() ?? []) {
@@ -273,8 +265,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
     }
   }
-
-
   // --------------------------------------------------------------------------
   // Аудиосистема: кэширование, одноразовые звуки и фоновое сопровождение
   // --------------------------------------------------------------------------
@@ -291,10 +281,8 @@ RAULE ECHO — студенческий игровой проект, созда�
     getMusicVolume,
     getEffectsVolume,
   } = createAudioManager(runtime);
-
   const MUSIC_VOLUME_KEY = "side-echo-music-volume";
   const EFFECTS_VOLUME_KEY = "side-echo-effects-volume";
-
   // Восстанавливаем громкость из прошлого запуска.
   const volumeReady = Promise.all([
     runtime.storage.getItem(MUSIC_VOLUME_KEY),
@@ -312,17 +300,13 @@ RAULE ECHO — студенческий игровой проект, созда�
   // срабатывает не во всех режимах Construct 3.
   let lastMusicSliderValue = null;
   let lastEffectsSliderValue = null;
-
   function pollVolumeSlider(sliderName, lastValue, applyVolume, storageKey) {
     const slider = runtime.objects[sliderName]?.getFirstInstance();
     if (!slider) return null;
-
     const rawValue = Number(slider.value);
     if (!Number.isFinite(rawValue)) return lastValue;
-
     const sliderValue = Math.max(0, Math.min(100, rawValue));
     if (lastValue !== null && sliderValue === lastValue) return lastValue;
-
     const volume = sliderValue / 100;
     applyVolume(volume);
     void runtime.storage.setItem(storageKey, String(volume));
@@ -356,7 +340,6 @@ RAULE ECHO — студенческий игровой проект, созда�
   let menuBackgroundMode = 0;
   // Статистика, которую игра передаёт на отдельный layout конца смены.
   let endScreenStats = null;
-
   // --------------------------------------------------------------------------
   // Общие элементы настроек и загрузка конфигурации
   // --------------------------------------------------------------------------
@@ -387,11 +370,9 @@ RAULE ECHO — студенческий игровой проект, созда�
       setVisible(parts, false);
       afterClose();
     }
-
     back?.addEventListener("click", () => { playClick(); close(); });
     return { open, close };
   }
-
   // Promise кэшируется, поэтому tik.json запрашивается только один раз за запуск.
   function loadGameConfig() {
     if (!configPromise) {
@@ -679,7 +660,6 @@ RAULE ECHO — студенческий игровой проект, созда�
     await runtime.storage.removeItem(SAVE_KEY);
     await runtime.storage.removeItem(LEGACY_SAVE_KEY);
   }
-
   // --------------------------------------------------------------------------
   // Общие элементы настроек
   // --------------------------------------------------------------------------
