@@ -1598,7 +1598,6 @@ RAULE ECHO — студенческий игровой проект, созда�
         catFace.animationSpeed = 0;
       }
       if (catFace.animationFrame !== catState) catFace.animationFrame = catState;
-      catFace.width = 305; catFace.height = 228;
       const visible = runtime.globalVars.roomSelect !== 1 && !isGameOver;
       if (catFace.isVisible !== visible) catFace.isVisible = visible;
     }
