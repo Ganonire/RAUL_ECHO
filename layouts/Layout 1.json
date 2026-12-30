@@ -399,9 +399,9 @@
 					"locked": false,
 					"world": {
 						"x": 2892.8,
-						"y": 771.68,
-						"width": 129.72,
-						"height": 150.39999999999998,
+						"y": 756.88,
+						"width": 105,
+						"height": 192,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -433,9 +433,9 @@
 					"locked": false,
 					"world": {
 						"x": 2896.0,
-						"y": 773.5999999999999,
-						"width": 129.72,
-						"height": 150.39999999999998,
+						"y": 758.8,
+						"width": 105,
+						"height": 192,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -467,9 +467,9 @@
 					"locked": false,
 					"world": {
 						"x": 2898,
-						"y": 774.8,
-						"width": 129.72,
-						"height": 150.39999999999998,
+						"y": 760,
+						"width": 105,
+						"height": 192,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1215,9 +1215,9 @@
 					"locked": false,
 					"world": {
 						"x": 2888,
-						"y": 768.8,
-						"width": 129.72,
-						"height": 150.39999999999998,
+						"y": 754,
+						"width": 105,
+						"height": 192,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

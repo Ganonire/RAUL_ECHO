@@ -54,11 +54,11 @@
 						"tag": ""
 					},
 					{
-						"width": 69,
-						"height": 80,
+						"width": 147,
+						"height": 269,
 						"originX": 0.5,
 						"originY": 0.5,
-						"originalSource": "",
+						"originalSource": "Candle01.png",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
