@@ -2551,10 +2551,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1585,
-						"y": 124,
-						"width": 305,
-						"height": 228,
+						"x": 1596.5,
+						"y": 145,
+						"width": 347.9901842200007,
+						"height": 178.1574128494089,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
