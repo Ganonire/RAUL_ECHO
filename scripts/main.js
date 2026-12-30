@@ -1017,7 +1017,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     parent.appendChild(el);
     return el;
   }
-  function screen(title,code,close,action) {
+  function screen(title,code,close,action,onLore=null) {
     const root=part("section",document.body,"mayakScreen");
     root.setAttribute("role","dialog");
     root.setAttribute("aria-label",title);
@@ -1066,6 +1066,11 @@ RAULE ECHO — студенческий игровой проект, созда�
     const msg=part("div",foot,"status");
     const exit=part("button",foot,"exit","> "+close+"  ESC");
     exit.onclick=action;
+    if(onLore){
+      const loreButton=part("button",foot,"archive","> Лор и авторы");
+      foot.insertBefore(loreButton,exit);
+      loreButton.onclick=onLore;
+    }
     const canvas=document.querySelector("canvas");
     function fit(){
       const r=canvas.getBoundingClientRect();
@@ -1078,8 +1083,8 @@ RAULE ECHO — студенческий игровой проект, созда�
     return {root,body,msg,badge,remove(){observer?.disconnect();window.removeEventListener("resize",fit);root.remove();}};
   }
 
-  function reader(lore,exit){
-    const panel=screen(lore?"Лор и авторы":"Памятка оператора",lore?"Архив":"Справка",lore?"В меню":"Закрыть",exit);
+  function reader(lore,exit,{closeLabel=lore?"В меню":"Закрыть",onLore=null}={}){
+    const panel=screen(lore?"Лор и авторы":"Памятка оператора",lore?"Архив":"Справка",closeLabel,exit,onLore);
     const nav=part("nav",panel.body,""),page=part("article",panel.body,"");
     page.tabIndex=0;
     const sections=[];
@@ -1759,6 +1764,9 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk[hidden],#echoDesk [hidden],#echoDesk.rear>:not(.power),#echoDesk.turning>:not(.candle-flame){display:none!important}
           #echoDesk .candle-flame{position:fixed;z-index:999980;transform:translate(-50%,-50%);margin:0;
             pointer-events:none;mix-blend-mode:screen;image-rendering:pixelated}
+          #echoDesk .cat-contrast{position:fixed;z-index:999970;transform-origin:0 0;margin:0;
+            pointer-events:none;mix-blend-mode:screen;border-radius:50%;filter:blur(3px);
+            background:radial-gradient(ellipse,rgba(190,205,177,.19) 0%,rgba(135,163,142,.11) 42%,rgba(105,135,119,.04) 60%,transparent 74%)}
           #echoDesk *{box-sizing:border-box}
           #echoDesk>section,#echoDesk>.desk-icon{position:fixed;transform-origin:0 0;z-index:999980}
           #echoDesk button:not(.row){font:inherit;text-transform:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
@@ -1955,6 +1963,11 @@ RAULE ECHO — студенческий игровой проект, созда�
         Object.assign(bar.style,{height:"29px",flex:"1"});
         return bar;
       });
+      // Мягкий локальный свет отделяет тёмную кошку от фона, не меняя её спрайты.
+      const catContrast=part("div",root,"cat-contrast");
+      catContrast.setAttribute("aria-hidden","true");
+      catContrast.style.width="369px";
+      catContrast.style.height="276px";
       const flame = part("canvas", root, "candle-flame");
       flame.width = flame.height = 112;
       const flameCtx = flame.getContext("2d");
@@ -2016,6 +2029,8 @@ RAULE ECHO — студенческий игровой проект, созда�
         const turning=v.isTransitioning===1;
         root.classList.toggle("turning",turning);
         if(!rear)syncFlame(turning);
+        catContrast.hidden=!catFace?.isVisible||listPanel.isVisible;
+        if(!catContrast.hidden)place(catContrast,catFace,-32,-24,catFace.width+64,catFace.height+48);
         if(turning)return;
         place(meter,rear?secondRoom:table,13,16,454,86);
         const level=varManager.instVars.Energy;
@@ -2358,9 +2373,22 @@ RAULE ECHO — студенческий игровой проект, созда�
     if (hintTextObject) hintTextObject.text = HINT_MEMO_TEXT;
 
     let dismissMemo=null;
+    let memoView="hint";
     function mountHintScroller(){
+      unmountHintScroller();
+      memoView="hint";
       setVisible(hintParts,false);
-      dismissMemo=reader(false,()=>{playClick();closeHint();});
+      dismissMemo=reader(false,()=>{playClick();closeHint();},{
+        onLore:()=>{playClick();mountLoreFromHint();},
+      });
+    }
+    function mountLoreFromHint(){
+      if(overlay!=="hint")return;
+      unmountHintScroller();
+      memoView="lore";
+      dismissMemo=reader(true,()=>{playClick();mountHintScroller();},{
+        closeLabel:"Назад в памятку",
+      });
     }
     function unmountHintScroller(){dismissMemo?.();dismissMemo=null;}
 
@@ -3099,7 +3127,8 @@ RAULE ECHO — студенческий игровой проект, созда�
     onRuntime("keydown", (e) => {
       if (e.key !== "Escape") return;
       if (overlay === "hint") {
-        closeHint();
+        if(memoView==="lore")mountHintScroller();
+        else closeHint();
         return;
       }
       if (overlay) return;
