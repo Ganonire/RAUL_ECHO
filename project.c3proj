@@ -275,6 +275,14 @@
 					"script-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "screens.js",
+					"type": "application/javascript",
+					"sid": 673819502316049,
+					"script-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
@@ -853,6 +861,70 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "RAUL-ECHO-Intro.webm",
+					"type": "video/webm",
+					"sid": 745823130495621,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start01.png",
+					"type": "image/png",
+					"sid": 745823130495622,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start02.png",
+					"type": "image/png",
+					"sid": 745823130495623,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start03.png",
+					"type": "image/png",
+					"sid": 745823130495624,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start04.png",
+					"type": "image/png",
+					"sid": 745823130495625,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start05.png",
+					"type": "image/png",
+					"sid": 745823130495626,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start06.png",
+					"type": "image/png",
+					"sid": 745823130495627,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start07.png",
+					"type": "image/png",
+					"sid": 745823130495628,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
@@ -902,9 +974,9 @@
 			0
 		],
 		"splashColor": [
-			1,
-			1,
-			1,
+			0,
+			0,
+			0,
 			0
 		],
 		"useThemeColor": false,

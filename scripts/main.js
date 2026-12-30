@@ -6,6 +6,7 @@ import { END_TEXT, END_FIELD_DEFS, HINT_MEMO_TEXT } from "./content.js";
 import { generateShiftPersons, loadGeneratorData, applyEchoMemory } from "./generator.js";
 import { createAudioManager } from "./audio.js";
 import { mountTerminal } from "./terminal.js";
+import { installIntro, preparePicture, showPicture } from "./screens.js";
 runOnStartup((runtime) => {  // Константы проекта и общее состояние
   const LEGACY_SAVE_KEY = "side-echo-checkpoint-v1";
   const SAVE_KEY = "side-echo-checkpoint-json-v2";
@@ -270,6 +271,8 @@ RAULE ECHO — студенческий игровой проект, созда�
   // --------------------------------------------------------------------------
   const {
     playSound,
+    playLogoSweep,
+    startRadioHiss,
     playClick,
     playWriteList,
     playFax,
@@ -331,6 +334,12 @@ RAULE ECHO — студенческий игровой проект, созда�
 
   let queuedStorage = Promise.resolve();
   let loadForNextGame = null;
+  let revealGame = null;
+  let introPending = true;
+  installIntro(runtime, MENU_LAYOUT, (isMenu) => {
+    introPending = false;
+    if (isMenu) startAmbient("menu_theme", true);
+  });
   let cleanup = noop;
   let configPromise = null;
   let projectRootHandle = null;
@@ -759,8 +768,8 @@ RAULE ECHO — студенческий игровой проект, созда�
       if (closed) return;
       const t = info?.mediaTime ?? video.currentTime;
       if (t < last - 1) last = 0;
-      if (last < 6.5 && t >= 6.5 && t < 212/30 && !document.hidden && !video.paused)
-        playSound("glitch", 0.52);
+      if (!introPending && last < 6.5 && t >= 6.5 && t < 212/30 && !document.hidden && !video.paused)
+        playLogoSweep(212/30 - t);
       last = t;
       handle = byFrame ? video.requestVideoFrameCallback(frame) : requestAnimationFrame(frame);
     }
@@ -894,6 +903,8 @@ RAULE ECHO — студенческий игровой проект, созда�
 
     let checkpoint = null;
     let opening = false;
+    const pictureReady = preparePicture(runtime);
+    let picture;
 
     if (continueButton) continueButton.isEnabled = false;
     if (settingsButton) settingsButton.isEnabled = true;
@@ -909,6 +920,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       menuExitButton: exitButton,
     });
     cleanup = () => {
+      opening = true;
       terminal?.destroy();
       stopLogo();
       stopVideo();
@@ -921,7 +933,8 @@ RAULE ECHO — студенческий игровой проект, созда�
         checkpoint = null;
         console.warn("SIDE ECHO: не удалось прочитать сохранение", e);
       }
-      if (continueButton) continueButton.isEnabled = !!checkpoint;
+      picture = await pictureReady;
+      if (continueButton && !opening) continueButton.isEnabled = !!checkpoint;
     }
 
     settingsButton?.addEventListener("click", async () => {
@@ -967,26 +980,26 @@ RAULE ECHO — студенческий игровой проект, созда�
       });
     });
 
-    continueButton?.addEventListener("click", () => {
-        playClick();
+    continueButton?.addEventListener("click", async () => {
       if (opening || !continueButton.isEnabled) return;
       opening = true;
-      if (newButton) newButton.isEnabled = false;
-      continueButton.isEnabled = false;
-      void storageOperation(readCheckpoint)
-        .then((saved) => {
-          if (!saved) throw new Error("Файл сохранения не найден");
-          loadForNextGame = saved;
-          menuBackgroundMode = 0;
-          endScreenStats = null;
-          runtime.goToLayout(GAME_LAYOUT);
-        })
-        .catch(async (e) => {
-          saveFolderProblem = e?.message || String(e);
-          opening = false;
-          if (newButton) newButton.isEnabled = true;
-          await refreshCheckpoint();
-        });
+      playClick();
+      const saved = storageOperation(readCheckpoint);
+      revealGame = await showPicture(picture, startRadioHiss);
+      try {
+        loadForNextGame = await saved;
+        if (!loadForNextGame) throw new Error("Файл сохранения не найден");
+        menuBackgroundMode = 0;
+        endScreenStats = null;
+        runtime.goToLayout(GAME_LAYOUT);
+      } catch (e) {
+        saveFolderProblem = e?.message || String(e);
+        loadForNextGame = null;
+        await revealGame();
+        revealGame = null;
+        opening = false;
+        await refreshCheckpoint();
+      }
     });
 
     loreButton?.addEventListener("click", () => {
@@ -1208,10 +1221,15 @@ RAULE ECHO — студенческий игровой проект, созда�
     applyHtmlButtonPresets();
     applyButtonFontPresets();
     preloadSounds();
-    if (layout.name === GAME_LAYOUT) startAmbient();
+    if (layout.name === GAME_LAYOUT && !revealGame) startAmbient();
     if (layout.name === MENU_LAYOUT) {
-      startAmbient("menu_theme", true);
+      if (!introPending) startAmbient("menu_theme", true);
       await initStartMenu();
+      // Если данные смены не загрузились, открываем меню под той же заставкой.
+      if (revealGame) {
+        void revealGame(runtime);
+        revealGame = null;
+      }
       return;
     }
     if (layout.name === LORE_LAYOUT) {
@@ -1238,10 +1256,18 @@ RAULE ECHO — студенческий игровой проект, созда�
     const getOne = (name) => runtime.objects[name]?.getFirstInstance() ?? null;
     const getAll = (name) => runtime.objects[name]?.getAllInstances() ?? [];
 
-    const [config, generatorData] = await Promise.all([
-      loadGameConfig(),
-      loadGeneratorData(runtime),
-    ]);
+    let config, generatorData;
+    try {
+      [config, generatorData] = await Promise.all([
+        loadGameConfig(),
+        loadGeneratorData(runtime),
+      ]);
+    } catch (error) {
+      if (!revealGame) throw error;
+      console.error("SIDE ECHO: ошибка загрузки смены", error);
+      runtime.goToLayout(MENU_LAYOUT);
+      return;
+    }
     const varManager = runtime.objects.varManager.getFirstInstance();
 
     // Новая игра получает стартовые значения; продолжение восстанавливает только
@@ -1852,7 +1878,10 @@ RAULE ECHO — студенческий игровой проект, созда�
       const crt=find(".crt"), rack=find(".rack"), log=find(".log");
       const computerControls=find(".computer-controls"), settingsKey=find(".settings-key");
       let terminal = null;
-      void runtime.assets.getProjectFileUrl("settings-released.png").then(url => {
+      const ready = runtime.assets.getProjectFileUrl("settings-released.png").then(async url => {
+        const key = new Image();
+        key.src = url;
+        await key.decode();
         settingsKey.style.setProperty("--key-image", 'url("' + url + '")');
       }).catch(error => console.warn("SIDE ECHO: текстура кнопки настроек", error));
 
@@ -2145,7 +2174,7 @@ RAULE ECHO — студенческий игровой проект, созда�
           b.style.visibility=performance.now()<raisedUntil[i]?"hidden":"visible";
         });
       }
-      return {sync,syncSupplies,updateFrequency,remove(){
+      return {ready,sync,syncSupplies,updateFrequency,remove(){
         terminal?.destroy();
         root.remove();
       }};
@@ -4004,5 +4033,14 @@ RAULE ECHO — студенческий игровой проект, созда�
       clearTimeout(handshakeTimer);
       if (globalThis.sideEcho?.onNewCall) delete globalThis.sideEcho;
     };
+
+    if (revealGame) {
+      const reveal = revealGame;
+      revealGame = null;
+      await desk.ready;
+      void reveal(runtime).then(() => {
+        if (runtime.layout.name === GAME_LAYOUT) startAmbient();
+      });
+    }
   });
 });

@@ -3,11 +3,11 @@
 // Отдельные каналы громкости для музыки и звуковых эффектов.
 // ============================================================================
 
-import { randomInt, rnd } from "./utils.js";
+import { noop, randomInt, rnd } from "./utils.js";
 
 export function createAudioManager(runtime) {
   const soundNames = [
-    "menu_theme", "main_ambient1", "glitch",
+    "menu_theme", "main_ambient1",
     "writeList1", "writeList2", "writeList3",
     "fax", "fax2", "fax3",
     "openList", "closeList", "device",
@@ -110,12 +110,7 @@ export function createAudioManager(runtime) {
         source.connect(gain);
         gain.connect(effectsBus);
 
-        if (name === "glitch") {
-          if (ctx.state !== "running") { source.disconnect(); gain.disconnect(); return; }
-          logoSound = source;
-        }
         source.onended = () => {
-          if (logoSound === source) logoSound = null;
           source.disconnect();
           gain.disconnect();
           if (scene === audioScene) onEnd?.();
@@ -133,7 +128,101 @@ export function createAudioManager(runtime) {
   const playWriteList = () => playSound("writeList" + (1 + randomInt(3)));
   const playFax = () => playSound(rnd(["fax", "fax2", "fax3"]));
 
-  // Фон запускается в одном экземпляре; pending блокирует повтор во время загрузки.
+  // Общий монофонический шум. Для логотипа смягчаем верхние частоты,
+  // для радиоприёмника оставляем более узкую полосу.
+  let noiseBuffer = null;
+  function createStatic(ctx, type, frequency) {
+    if (!noiseBuffer) {
+      noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+      const samples = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = noiseBuffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.value = frequency;
+    filter.Q.value = type === "lowpass" ? -3 : 0.8;
+    const level = ctx.createGain();
+    source.connect(filter).connect(level);
+    return { source, level };
+  }
+
+  function playLogoSweep(duration) {
+    const audio = ensureAudioBuses();
+    const ctx = audio.audioContext;
+    if (audio.isSilent || ctx.state !== "running" || duration < 0.1) return;
+    const { source, level } = createStatic(ctx, "lowpass", 7600);
+    const pan = ctx.createStereoPanner();
+    level.connect(pan).connect(effectsBus);
+    const sweepGain = 0.057; // Близко к громкости menu_theme при равных положениях ползунков.
+    const start = ctx.currentTime;
+    const end = start + duration;
+    pan.pan.setValueAtTime(-0.95, start);
+    pan.pan.linearRampToValueAtTime(0.95, end);
+    level.gain.setValueAtTime(0, start);
+    level.gain.linearRampToValueAtTime(sweepGain, start + duration * 0.09);
+    level.gain.setValueAtTime(sweepGain, start + duration * 0.84);
+    level.gain.linearRampToValueAtTime(0, end);
+    logoSound = source;
+    source.onended = () => {
+      if (logoSound === source) logoSound = null;
+      pan.disconnect();
+    };
+    source.start(start);
+    source.stop(end);
+  }
+
+  // Заставка переживает смену layout, поэтому останавливает свой шум сама.
+  function startRadioHiss(fadeSeconds) {
+    const audio = ensureAudioBuses();
+    if (audio.isSilent) return noop;
+    const ctx = audio.audioContext;
+    const { source, level } = createStatic(ctx, "bandpass", 2300);
+    source.loop = true;
+    level.connect(effectsBus);
+    const start = ctx.currentTime;
+    level.gain.setValueAtTime(0, start);
+    level.gain.linearRampToValueAtTime(0.052, start + fadeSeconds);
+    source.onended = () => level.disconnect();
+    source.start(start);
+    return () => {
+      const now = ctx.currentTime;
+      level.gain.setValueAtTime(0.052, now);
+      level.gain.linearRampToValueAtTime(0, now + fadeSeconds);
+      source.stop(now + fadeSeconds);
+    };
+  }
+
+  // Прибой из старого меню без отдельных всплесков глича. Четыре волны за цикл.
+  let shoreBuffer = null;
+  let surf = null;
+  function startShore(ctx) {
+    if (surf) return;
+    if (!shoreBuffer) {
+      const rate = 22050;
+      const duration = 29;
+      shoreBuffer = ctx.createBuffer(1, rate * duration, rate);
+      const samples = shoreBuffer.getChannelData(0);
+      let wash = 0, bass = 0;
+      for (let i = 0; i < samples.length; i++) {
+        const t = i / rate;
+        const white = 2 * Math.random() - 1;
+        wash += 0.17 * (white - wash);
+        bass += 0.035 * (white - bass);
+        const phase = 2 * Math.PI * t / duration;
+        const swell = 0.5 + 0.5 * Math.sin(4 * phase + 0.57 * Math.sin(2 * phase));
+        const wave = (0.026 + 0.089 * swell * swell) * (wash + 0.72 * bass + 0.09 * white);
+        samples[i] = 0.85 * wave * Math.min(1, t * 3, (duration - t) * 3);
+      }
+    }
+    surf = ctx.createBufferSource();
+    surf.buffer = shoreBuffer;
+    surf.loop = true;
+    surf.connect(effectsBus);
+    surf.start();
+  }
+
   // 23 минуты шума читаются как поток. Буфер всего файла не создаём.
   let stopNoise = noopNoise;
   function noopNoise() {}
@@ -176,13 +265,13 @@ export function createAudioManager(runtime) {
     }).catch(err => console.warn("SIDE ECHO: шум меню", err));
   }
 
-  function startAmbient(track = "main_ambient1", withNoise = false) {
+  function startAmbient(track = "main_ambient1", withMenuEffects = false) {
     ambientWanted = true;
     if (ambientSource || ambientPending) return;
 
     ambientPending = true;
     const scene = audioScene;
-    if (withNoise) {
+    if (withMenuEffects) {
       try { startNoise(); } catch (error) { console.warn("SIDE ECHO: шум меню", error); }
     }
 
@@ -205,7 +294,7 @@ export function createAudioManager(runtime) {
         source.start();
         ambientSource = source;
         ambientGain = gain;
-
+        if (withMenuEffects) startShore(ctx);
       })
       .catch((error) => console.warn("SIDE ECHO: ambient", error))
       .finally(() => {
@@ -215,6 +304,11 @@ export function createAudioManager(runtime) {
 
   function stopAmbient() {
     stopNoise();
+    if (surf) {
+      surf.stop();
+      surf.disconnect();
+      surf = null;
+    }
     if (logoSound) { logoSound.stop(); logoSound = null; }
     ambientWanted = false;
     ambientPending = false;
@@ -243,6 +337,8 @@ export function createAudioManager(runtime) {
 
   return {
     playSound,
+    playLogoSweep,
+    startRadioHiss,
     playClick,
     playWriteList,
     playFax,
