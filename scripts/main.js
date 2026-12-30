@@ -1789,7 +1789,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       root.innerHTML = `
         <style>
           @font-face{font-family:Mayak;src:url(data:font/ttf;base64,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MxUzNTMVBTUzFTM1MxUFNTMVMTUzFTE1MxUxNTMVMTUzFQU1MxUhNTMVyGRkZP5wZMhk/nBkyGT+cGTIZP5wZMhk/gxkZGRkZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAASAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcAABE1MxUxNTMVMTUzFTE1MxUxNTMVBTUzFQc1MxUHNTMVMTUzFTE1MxUxNTMVBTUzFQc1MxUHNTMVMTUzFTE1MxUxNTMVMTUzFWRkZGRk/gxkZGRkZGRkZP5wZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAFQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AQwBHAEsATwBTAAARNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMTUzFTE1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxVkZGRkZP4MZGRkZGT+DGRkZGRk/nBkZGT+cGRkZGRk/gxkZGRkZP4MZGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADgAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwAAEzUzFTE1MxUxNTMVBTUzFSE1MxUHNTMVBTUzFTE1MxUVNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxVkZGRk/nBkASxkZGT+1GRkZP4MZAEsZP5wZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkABEAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMAABE1MxUhNTMVBTUzFSE1MxUFNTMVMzUzFTE1MxUFNTMVMzUzFTM1MxUFNTMVMTUzFTM1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MZAEsZP4MZMhkZP4MZGRkZGT+DGRkyGT+DGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRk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ADMANwA7AD8AABE1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUxNTMVMTUzFTE1MxUHNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxVkASxk/gxkASxk/gxkASxk/nBkZGRkZGT+DGQBLGT+cGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAA0AAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzAAARNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUHNTMVBzUzFTM1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MZAEsZP5wZGRkyGTIZGRk/nBkASxk/gxkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAAFAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AQwBHAEsATwAAETUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTE1MxUxNTMVMzUzFQU1MxUzNTMVMzUzFQU1MxUzNTMVMzUzFQU1MxUxNTMVMTUzFTM1MxVkASxk/gxkASxk/gxkASxk/gxkZGRkZP4MZGRkZGT+DGRkZGRk/gxkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAPAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAABE1MxUHNTMVBzUzFQc1MxUxNTMVMTUzFTE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTE1MxUxNTMVMTUzFWRkZGRkZGRkZGT+cGQBLGT+DGQBLGT+DGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAASAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcAABM1MxUxNTMVMTUzFTE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTE1MxUxNTMVMTUzFQU1MxUzNTMVBTUzFTM1MxUFNTMVITUzFWRkZGRk/gxkASxk/gxkASxk/nBkZGRk/tRkZGT+cGTIZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAARAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAAATNTMVBzUzFTE1MxUxNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTE1MxUxNTMVBzUzFchkyGRkZP5wZGRkZGT+DGRkZGRk/gxkZGRkZP5wZGRkyGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABE1MxUxNTMVMTUzFTE1MxUVNTMVBzUzFQU1MxUxNTMVMTUzFTE1MxUHNTMVBzUzFQU1MxUxNTMVMTUzFTE1MxVkZGRkZGRk/nBkZGRkZGRkZP4MZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABQAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMARwBLAE8AABE1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTE1MxUxNTMVMzUzFQU1MxUzNTMVMzUzFQU1MxUzNTMVMzUzFQU1MxUzNTMVZMhk/nBkZGRkZP4MZGRkZGT+DGRkZGRk/gxkZGRkZP4MZGRkZGT+DGTIZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUxNTMVMTUzFTE1MxUHNTMVBzUzFQc1MxVkASxk/gxkASxk/gxkASxk/nBkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAPAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAABE1MxUxNTMVMzUzFQU1MxUxNTMVMzUzFQc1MxUHNTMVBzUzFQc1MxUzNTMVMTUzFQU1MxUzNTMVMTUzFWRkyGT+DGRkyGTIZMhkyGTIZMhkZP4MZMhkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAJAAAAZAH0AlgAAwAHAAsADwATABcAGwAfACMAABM1MxUHNTMVBzUzFTE1MxUxNTMVMTUzFTE1MxUFNTMVFTUzFchkyGTIZGRkZGT+cGRkAfRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAkAAABkAfQCWAADAAcACwAPABMAFwAbAB8AIwAAEzUzFRU1MxUFNTMVMTUzFTE1MxUxNTMVMTUzFQc1MxUHNTMVyGRk/nBkZGRkZMhkyGQB9GRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AAATNTMVMTUzFTE1MxUxNTMVBTUzFQc1MxUVNTMVMTUzFTE1MxUVNTMVBzUzFQU1MxUxNTMVMTUzFTE1MxVkZGRkZP4MZGRkZGRkZGRk/gxkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABM1MxUxNTMVMTUzFTE1MxUFNTMVBzUzFQc1MxUHNTMVBzUzFRU1MxUxNTMVMTUzFTE1MxVkZGRkZP4MZGRkZGRkZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABQAAASwB9AGQAAMABwALAA8AEwAAETUzFTE1MxUxNTMVMTUzFTE1MxVkZGRkZAEsZGRkZGRkZGRkZAAABwAAAAABkAK8AAMABwALAA8AEwAXABsAABE1MxUVNTMVFTUzFRU1MxUHNTMVBzUzFQc1MxVkZGRkyGTIZMhkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZAALAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAAATNTMVBzUzFTE1MxUxNTMVBTUzFTM1MxUzNTMVBTUzFQc1MxUHNTMVBzUzFchkyGRkZP5wZGRkZGT+1GRkZGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAEzUzFQc1MxUHNTMVBzUzFQU1MxUzNTMVMzUzFQU1MxUxNTMVMTUzFQc1MxXIZGRkZGRkZP7UZGRkZGT+cGRkZMhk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AAIABwAFAAMAAQQJAAEACgAMAAMAAQQJAAIADgAWTWF5YWtSZWd1bGFyAE0AYQB5AGEAawBSAGUAZwB1AGwAYQByAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABXAAABAgEDAQQBBQEGAQcBCAEJAQoBCwEMAQ0BDgEPARABEQESARMBFAEVARYBFwEYARkBGgEbARwBHQEeAR8BIAEhASIBIwEkASUBJgEnASgBKQEqASsBLAEtAS4BLwEwATEBMgEzATQBNQE2ATcBOAE5AToBOwE8AT0BPgE/AUABQQFCAUMBRAFFAUYBRwFIAUkBSgFLAUwBTQFOAU8BUAFRAVIBUwFUAVUBVgFXBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwNDEwBXUwNDExBXUwNDEyBXUwNDEzBXUwNDE0BXUwNDE1BXUwNDE2BXUwNDE3BXUwNDE4BXUwNDE5BXUwNDFBBXUwNDFCBXUwNDFDBXUwNDFEBXUwNDFFBXUwNDFGBXUwNDIwBXUwNDIxBXUwNDIyBXUwNDIzBXUwNDI1BXUwNDJCBXUwNDJDBXUwNDJGBXUwNDI0BXUwNDJEBXUwNDJFBXUwNDI3BXUwMDI1BXUyMTkwBXUyMTkyBXUwMDUzBXUwMDQzBXUwMDJEBXUwMDNFBXUyMTkxBXUyMTkzBXUwMDIwBXUwMDQ1BXUwMDRFBXUwMDU0BXUwMDUyBXUwNDAxBXUwNDJBBXUwMDJFBXUwMDJDBXUwMDNBBXUwMDNCBXUwMDIxBXUwMDNGBXUwMDI4BXUwMDI5BXUwMDJGBXUwMDJCBXUwMDIyBXUwMEFCBXUwMEJCBXUyMDI2BXUwMDdDBXUyMTE2BXUwMDVBBXUwMEIwBXUyMDE0BXUyMDEzBXUyMDExBXUyMDFDBXUyMDFEBXUyMDFFBXUwMDREBXUwMDQ4BXUwMDU4BXUwMDQxBXUwMDQyBXUwMDRGBXUwMDUwBXUwMDRC)}
-          #echoRoomTurn{appearance:none;padding:0;border:0;border-radius:0;color:transparent;font-size:0;
+          #echoRoomTurn{appearance:none;padding:0;border:0;border-radius:0;color:transparent;font-size:0;z-index:999983;
             background:transparent center/68% auto no-repeat;cursor:pointer;touch-action:manipulation;
             transition:background-color .15s,box-shadow .15s,filter .15s}
           #echoRoomTurn:enabled:is(:hover,:focus-visible){background-color:rgba(255,255,255,.32);
@@ -1820,22 +1820,27 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk button:not(.row){font:inherit;text-transform:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
           #echoDesk button:not(.row):disabled{opacity:.48;cursor:default}
           #echoDesk button:not(.row,.desk-icon):enabled:is(:hover,:focus-visible){color:#edffd3;background-color:#afff9425;text-decoration:underline}
-          #echoDesk .supply-name{position:absolute;bottom:calc(100% + 13px);left:50%;transform:translateX(-50%);
+          #echoDesk .key-hint{position:absolute;bottom:calc(100% + 13px);left:50%;transform:translateX(-50%);
             background:#130f08ed;color:#ffe09a;border:2px solid #b99254;font:22px/1.3 Mayak,monospace;
             white-space:nowrap;pointer-events:none;padding:6px 12px;visibility:hidden}
           #echoDesk .supply:is(:hover,:focus-visible){z-index:999982}
-          #echoDesk .supply:is(:hover,:focus-visible) .supply-name{visibility:visible}
+          #echoDesk button:enabled:is(:hover,:focus-visible) .key-hint{visibility:visible}
           #echoDesk .desk-icon:focus-visible{outline:none}
           #echoDesk .desk-icon svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#ffe09a;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 2px #402100)}
           #echoDesk .desk-icon:is(:hover,:focus-visible) svg{opacity:1}
           #echoDesk .crt.settings-open > :not(.echo-terminal){visibility:hidden;pointer-events:none}
-          #echoDesk .computer-controls{width:238px;height:184px;pointer-events:none}
-          #echoDesk .computer-controls .settings-key{position:absolute;left:112px;top:102px;width:62px;height:11px;pointer-events:auto}
-          #echoDesk .computer-controls .settings-key::after{content:"";position:absolute;left:51px;top:1px;width:10px;height:8px;background:var(--key-image,none) center/100% 100% no-repeat;image-rendering:pixelated}
+          #echoDesk .computer-controls{width:1426px;height:1103px;pointer-events:none}
+          #echoDesk .computer-controls .settings-key{position:absolute;left:686px;top:610px;width:362px;height:56px;pointer-events:auto}
+          #echoDesk .computer-controls .settings-key::after{content:"";position:absolute;left:300px;top:8px;width:50px;height:41px;background:var(--key-image,none) center/100% 100% no-repeat;image-rendering:pixelated}
           #echoDesk .computer-controls .settings-key:enabled:is(:hover,:focus-visible){background-color:#ffb24020;outline:1px solid #ffc45d99}
           #echoDesk .settings-key:hover::after{filter:brightness(1.3)}
           #echoDesk .settings-key:is(:active,[aria-expanded=true])::after{visibility:hidden}
-          #echoDesk .crt{width:560px;height:360px;padding:24px 23px 23px;display:flex;flex-direction:column;overflow:hidden;border-radius:35px;background:radial-gradient(ellipse,#0c2412,#010703 86%);text-shadow:0 0 6px #9aff8155}
+          #echoDesk .computer-controls .power-key{position:absolute;left:1054px;top:607px;width:62px;height:60px;border-radius:50%;pointer-events:auto}
+          #echoDesk .power-key .key-hint{left:auto;right:0;transform:none}
+          #echoDesk .computer-controls .power-key:enabled:is(:hover,:focus-visible){background-color:#ffb24020;outline:2px solid #ffda92;box-shadow:0 0 12px #ffae46aa}
+          #echoDesk .computer-controls .power-key:active{background-color:#24130066}
+          #echoDesk .crt{width:804px;height:538px;padding:30px 44px;display:flex;flex-direction:column;overflow:hidden;border-radius:84px;background:radial-gradient(ellipse,#0c2412,#010703 86%);text-shadow:0 0 6px #9aff8155}
+          #echoDesk .log,#echoDesk .mail-count,#echoDesk .courier .info,#echoDesk #decision-title{font-size:120%}
           #echoDesk .crt:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 3px,#0002 3px 4px)}
           #echoDesk nav,#echoDesk footer{display:flex;justify-content:space-between;font-size:21px;line-height:38px;border-bottom:1px solid #609c58}
           #echoDesk footer{border:0;border-top:1px solid #609c58}
@@ -1843,7 +1848,7 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk [aria-pressed=true]{background:#afff9424;color:#edffd3}
           #echoDesk [aria-pressed=true]:before{content:"> "}
           #echoDesk article{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#659e58 transparent;overscroll-behavior:contain;padding:7px 5px 7px 0}
-          #echoDesk .questions button{display:block;width:100%;text-align:left;padding:9px 0}
+          #echoDesk .questions button{display:block;width:509px;max-width:100%;text-align:left;padding:9px 0}
           #echoDesk .questions button:disabled{text-decoration:line-through}
           #echoDesk .mail{display:flex;flex-direction:column;flex:1;min-height:0}
           #echoDesk .mail-count{padding:9px 0;color:#d4ffba}
@@ -1854,8 +1859,8 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk .courier.checked .info{text-decoration:line-through;opacity:.45}
           #echoDesk .courier button{padding:5px 8px;border:1px solid #84e6a6;border-radius:4px;background-color:#284632}
           #echoDesk .decision{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;padding:6px 0 0;text-align:center}
-          #echoDesk .decision .warning{font-size:20px;color:#ffce85;text-wrap:balance}
-          #echoDesk .decision button{width:100%;font-size:21px;padding:7px 4px;border:1px solid #609c58}
+          #echoDesk .decision .warning{font-size:24px;color:#ffce85;text-wrap:balance}
+          #echoDesk .decision button{width:514px;max-width:100%;font-size:21px;padding:7px 4px;border:1px solid #609c58}
           #echoDesk .decision .decline{color:#ffb29c;border-color:#a96d59}
           #echoDesk .decision .back{width:auto;padding:3px 16px;font-size:19px}
           #echoDesk .rack{width:454px;height:772px;pointer-events:none;color:#271a08;text-align:center}
@@ -1886,6 +1891,9 @@ RAULE ECHO — студенческий игровой проект, созда�
         </section>
         <section class="computer-controls">
           <button type="button" class="settings-key" aria-label="Настройки" aria-expanded="false"></button>
+          <button type="button" class="power-key" aria-label="Выйти в главное меню">
+            <span class="key-hint">Выйти в главное меню</span>
+          </button>
         </section>
         <section class="rack">
           <output class="frequency"></output>
@@ -1894,6 +1902,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       const find = s => root.querySelector(s);
       const crt=find(".crt"), rack=find(".rack"), log=find(".log");
       const computerControls=find(".computer-controls"), settingsKey=find(".settings-key");
+      const powerKey=find(".power-key");
       let terminal = null;
       const ready = runtime.assets.getProjectFileUrl("settings-released.png").then(async url => {
         const key = new Image();
@@ -1913,6 +1922,12 @@ RAULE ECHO — студенческий игровой проект, созда�
         sync();
         settingsKey.focus({preventScroll:true});
       }
+
+      powerKey.addEventListener("click", () => {
+        if (root.hidden || runtime.globalVars.roomSelect === 1 || leavingToMenu) return;
+        if (terminal) closeDeskSettings();
+        void saveAndReturnToMenu();
+      });
 
       settingsKey.addEventListener("click", async () => {
         if (terminal) {
@@ -1952,6 +1967,14 @@ RAULE ECHO — студенческий игровой проект, созда�
         key.style.width = Math.round(sprite.width) + "px";
         key.style.height = Math.round(sprite.height) + "px";
         key.innerHTML = outline;
+        if (sprite === mapButton && changeFrameButton) {
+          // Стрелка Construct и карта могут находиться в разных контейнерах DOM.
+          // Пропускаем нажатия в левом нижнем углу карты к стрелке под ней.
+          const x = table.x - table.width * table.originX + changeFrameButton.width - (sprite.x - sprite.width * sprite.originX);
+          const y = table.y - changeFrameButton.height / 2 - (sprite.y - sprite.height * sprite.originY);
+          if (x > 0 && y < sprite.height)
+            key.style.clipPath = `polygon(0 0,100% 0,100% 100%,${x}px 100%,${x}px ${y}px,0 ${y}px)`;
+        }
         return () => {
           key.hidden = !!overlay || listPanel.isVisible || !sprite.isVisible;
           if (!key.hidden) place(key, sprite, 0, 0, sprite.width, sprite.height);
@@ -1980,7 +2003,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         key.style.width=Math.round(sprite.width)+"px";
         key.style.height=Math.round(sprite.height)+"px";
         key.innerHTML=silhouettes[type];
-        const caption=part("span",key,"supply-name");
+        const caption=part("span",key,"key-hint");
         key.hidden=true;
         return {key,sprite,label,count,caption,lastCount:-1};
       });
@@ -2099,7 +2122,9 @@ RAULE ECHO — студенческий игровой проект, созда�
         if (notice.hidden) return;
         const remaining = noticeUntil - performance.now();
         if (remaining <= 0) { notice.hidden = true; return; }
-        place(notice, runtime.globalVars.roomSelect === 1 ? secondRoom : table, 510, 20, 900, 120);
+        // На столе верх экрана занят вкладками, поэтому сообщение выводим под монитором.
+        const rear = runtime.globalVars.roomSelect === 1;
+        place(notice, rear ? secondRoom : table, rear ? 510 : 480, rear ? 20 : 742, 900, 120);
         notice.style.opacity = Math.min(1, remaining / 350);
         timeBar.style.transform = "scaleX(" + remaining / noticeDuration + ")";
       }
@@ -2186,7 +2211,9 @@ RAULE ECHO — студенческий игровой проект, созда�
         }
         syncSupplies();
         if(rear)return;
-        place(crt,monitor,331.2,96,537.6,345.6);
+        if(powerKey.disabled!==leavingToMenu)powerKey.disabled=leavingToMenu;
+        // Стекло нового CRT начинается в (355, 69). Масштаб кнопок прежний — 0,96.
+        place(crt,monitor,355,69,804*.96,538*.96);
         place(computerControls,monitor,0,0,monitor.width,monitor.height);
         place(rack,station,0,0,station.width,station.height);
         placeMap();
@@ -2861,13 +2888,15 @@ RAULE ECHO — студенческий игровой проект, созда�
       if (listPanel.isVisible || overlay || isGameOver || coinBusy || runtime.globalVars.shopOpen === 1 || runtime.globalVars.isTransitioning === 1) return;
       playClick(); overlay = "map";
       const modal = document.createElement("div"); mapModal = modal;
-      Object.assign(modal.style,{position:"fixed",inset:"0",zIndex:"1000000",background:"rgba(0,0,0,.94)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"8px",padding:"12px",boxSizing:"border-box"});
+      Object.assign(modal.style,{position:"fixed",inset:"0",zIndex:"1000000",background:"rgba(0,0,0,.94)"});
       modal.setAttribute("role","dialog"); modal.setAttribute("aria-modal","true"); modal.setAttribute("aria-label","Карта местности");
-      const close = document.createElement("button"); close.textContent = "Закрыть карту ×";
-      Object.assign(close.style,{background:"#273a32",color:"white",border:"1px solid #82988a",padding:"8px 20px",cursor:"pointer",font:"16px Arial"});
+      const close = document.createElement("button"); close.textContent = "×";
+      close.setAttribute("aria-label","Закрыть карту");
+      close.title = "Закрыть карту (Esc)";
+      Object.assign(close.style,{position:"absolute",top:"12px",right:"12px",width:"44px",height:"44px",background:"#261808",color:"#ffe1a3",border:"2px solid #b99254",cursor:"pointer",font:"bold 30px/1 monospace"});
       close.onclick = () => { playClick(); closeMap(); };
       const img = document.createElement("img"); img.alt = "Карта местности Р-42-7";
-      Object.assign(img.style,{maxWidth:"100%",maxHeight:"calc(100% - 48px)",minHeight:"0",objectFit:"contain"});
+      Object.assign(img.style,{display:"block",width:"100%",height:"100%",objectFit:"contain"});
       modal.append(close,img); document.body.appendChild(modal); close.focus();
       Promise.resolve(runtime.assets.getProjectFileUrl("terrain-map.jpg")).then(url=>{if(mapModal===modal) img.src=url;}).catch(()=>{img.alt="Не удалось загрузить карту";});
     }
@@ -3026,33 +3055,29 @@ RAULE ECHO — студенческий игровой проект, созда�
     }
 
     let leavingToMenu = false;
-    if (settingsButton)
-      settingsButton.addEventListener("click", async () => {
-        playClick();
-        if (
-          leavingToMenu ||
-          overlay ||
-          runtime.globalVars.isTransitioning === 1
-        )
-          return;
-        leavingToMenu = true;
-        settingsButton.isEnabled = false;
-
-        let saved = await saveCheckpoint("settings");
-        if (!saved) {
-          try {
-            await requestDocumentsFromClick({ forcePicker: true });
-            saved = await saveCheckpoint("settings");
-          } catch (e) {}
-        }
-        if (saved) {
-          menuBackgroundMode = 1;
-          goToStartMenu();
-        } else {
-          leavingToMenu = false;
-          settingsButton.isEnabled = true;
-        }
-      });
+    async function saveAndReturnToMenu() {
+      const v = runtime.globalVars;
+      if (leavingToMenu || overlay || isGameOver || coinBusy || v.shopOpen === 1 || v.isTransitioning === 1) return;
+      leavingToMenu = true;
+      if (settingsButton) settingsButton.isEnabled = false;
+      stopRadioHold();
+      playClick();
+      let saved = await saveCheckpoint("settings");
+      if (!saved) {
+        try {
+          await requestDocumentsFromClick({ forcePicker: true });
+          saved = await saveCheckpoint("settings");
+        } catch (e) {}
+      }
+      if (saved) {
+        menuBackgroundMode = 1;
+        goToStartMenu();
+      } else {
+        leavingToMenu = false;
+        if (settingsButton) settingsButton.isEnabled = true;
+      }
+    }
+    settingsButton?.addEventListener("click", saveAndReturnToMenu);
 
     if (endTempButton)
       endTempButton.addEventListener("click", () => {

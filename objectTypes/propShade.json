@@ -110,11 +110,11 @@
 						"tag": ""
 					},
 					{
-						"width": 238,
-						"height": 184,
+						"width": 1426,
+						"height": 1103,
 						"originX": 0.5,
 						"originY": 0.5,
-						"originalSource": "",
+						"originalSource": "Raul-Echo-CRT-Large.png",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",

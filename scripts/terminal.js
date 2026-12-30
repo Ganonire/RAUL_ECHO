@@ -82,21 +82,21 @@ function buttonStyle(id, label) {
     }`;
 }
 
-function bezelImage(settings = false) {
+function bezelImage(settings = false, textScale = 1) {
   const ink = "#8fda7c";
   const bars = [5, 9, 13, 17, 21].map((h,i) =>
     `<rect x="${382 + i*9}" y="${28-h}" width="6" height="${h}" fill="${ink}"/>`
   ).join("");
   return svgImage(448, 312,
-    pixels(settings ? "НАСТРОЙКИ" : "МАЯК-11", 24, 7, 3, ink) + bars +
+    pixels(settings ? "НАСТРОЙКИ" : "МАЯК-11", 24, 7, 3 * textScale, ink) + bars +
     '<path d="M24 35H424M24 273H424" stroke="#74bd66" stroke-width="2" opacity=".65"/>' +
-    pixels(settings ? "←→ ЗВУК" : "↑↓ ВЫБОР", 24, 284, 2.5, ink) +
-    pixels(settings ? "ESC НАЗАД" : "ENTER ВВОД", settings ? 291 : 276, 284, 2.5, ink));
+    pixels(settings ? "←→ ЗВУК" : "↑↓ ВЫБОР", 24, 284, 2.5 * textScale, ink) +
+    pixels(settings ? "ESC НАЗАД" : "ENTER ВВОД", 426 - (settings ? 135 : 150) * textScale, 284, 2.5 * textScale, ink));
 }
 
 // Панель масштабируется вместе с экраном. Ползунки остаются нативными
 // для перетаскивания, касаний и точной регулировки с клавиатуры.
-function createSettingsPanel(options, close) {
+function createSettingsPanel(options, close, textScale) {
   const panel = document.createElement("section");
   panel.className = "echo-options";
   panel.setAttribute("aria-label", "Настройки");
@@ -138,8 +138,8 @@ function createSettingsPanel(options, close) {
       el.setAttribute("aria-label", label);
     }
     panel.appendChild(el);
-    const size = slider || height < 46 ? 3 : 4;
-    const y = slider ? 8 : 7;
+    const size = slider ? 3 * textScale : height < 46 ? 3 : 4;
+    const y = slider ? 32 - 8 * size : 7;
     const text = pixels(label, 52, y, size, ink);
     const mark = pixels(">", 12, y, size, "#edffd3") +
       `<rect x="52" y="${y + 8*size}" width="${(label.length*6-1)*size}" height="2" fill="#edffd3"/>`;
@@ -168,7 +168,7 @@ function createSettingsPanel(options, close) {
       const track = '<path d="M52 50H388" stroke="#26472b" stroke-width="16" stroke-dasharray="11 3"/>';
       const level = `<path d="M52 50h${width}" stroke="#98ed80" stroke-width="16" stroke-dasharray="11 3"/>
         <rect x="${50+width}" y="39" width="4" height="22" fill="#e1ffc4"/>`;
-      draw(pixels(percent, 391 - percent.length * 18, 8, 3, ink) + track + level);
+      draw(pixels(percent, 391 - percent.length * 18 * textScale, 32 - 24 * textScale, 3 * textScale, ink) + track + level);
     }
     input.addEventListener("input", () => {
       options.changeVolume(channel, Number(input.value) / 100);
@@ -198,7 +198,7 @@ function createSettingsPanel(options, close) {
     }
     if (version !== request) return;
     folder.el.setAttribute("aria-label", "Папка сохранений — " + status);
-    folder.draw(pixels(status, 391 - status.length * 18, 7, 3, "#8fda7c"));
+    folder.draw(pixels(status, 391 - status.length * 18 * textScale, 7, 3 * textScale, "#8fda7c"));
   }
   folder.el.addEventListener("click", () => updateFolder(true));
   void updateFolder(false);
@@ -218,6 +218,8 @@ export function mountTerminal(buttons, screen = null) {
   // Экран в кадре Coast-Menu-v2. Координаты отсчитываются от canvas без чёрных полей.
   const glass = document.createElement("div");
   glass.className = "echo-terminal";
+  // Относительный размер подписей настроек на игровом мониторе.
+  const textScale = screen ? 1.2 : 1;
   let panel = null;
   let closePanel = null;
   let closed = false;
@@ -226,17 +228,19 @@ export function mountTerminal(buttons, screen = null) {
   });
   function drawScreen() {
     glass.style.background = `linear-gradient(#0000 0 75%, #0002 75% 100%) 0 0 / 100% calc(100% / 78),
-      ${bezelImage(!!panel)} center / 100% 100% no-repeat,
+      ${bezelImage(!!panel, textScale)} center / 100% 100% no-repeat,
       radial-gradient(ellipse, #76f96021, #40cb4710 60%, transparent 76%)`;
   }
   drawScreen();
   (screen || document.body).appendChild(glass);
   function fit() {
     if (screen) {
-      // Экран компьютера уже масштабируется вместе со спрайтом на столе.
+      // Берём локальный размер стекла до масштабирования стола. Подписи, шкалы
+      // и области нажатия растягиваются вместе, оставляя отступ у скруглений.
+      const scale = Math.min(screen.clientWidth / 448, screen.clientHeight / 312) * .94;
       Object.assign(glass.style, {
         position: "absolute", width: "448px", height: "312px",
-        left: "50%", top: "50%", transform: "translate(-50%, -50%)",
+        left: "50%", top: "50%", transform: `translate(-50%, -50%) scale(${scale})`,
       });
       return;
     }
@@ -250,7 +254,7 @@ export function mountTerminal(buttons, screen = null) {
   }
   fit();
   const observer = new ResizeObserver(fit);
-  observer.observe(canvas);
+  observer.observe(screen || canvas);
   window.addEventListener("resize", fit);
 
   // Если мышь осталась на строке, при навигации стрелками курсор всё равно один.
@@ -269,7 +273,7 @@ export function mountTerminal(buttons, screen = null) {
   function openSettings(options, onClose) {
     if (closed || panel) return;
     clearSelection();
-    panel = createSettingsPanel(options, closeSettings);
+    panel = createSettingsPanel(options, closeSettings, textScale);
     closePanel = closeSettings;
     for (const id of ids) buttons[id].isVisible = false;
     glass.appendChild(panel);
