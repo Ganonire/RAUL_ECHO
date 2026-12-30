@@ -75,6 +75,1230 @@
 					}
 				},
 				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1506,
+					"sid": 578162340210032,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3336.8,
+						"y": 756.88,
+						"width": 123.95,
+						"height": 148.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1507,
+					"sid": 578162340210033,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3340.0,
+						"y": 758.8,
+						"width": 123.95,
+						"height": 148.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1508,
+					"sid": 578162340210034,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3342,
+						"y": 760.0,
+						"width": 123.95,
+						"height": 148.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 1,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1509,
+					"sid": 578162340210035,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2247.8,
+						"y": 912.68,
+						"width": 120.25,
+						"height": 118.4,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 1,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1510,
+					"sid": 578162340210036,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2251.0,
+						"y": 914.5999999999999,
+						"width": 120.25,
+						"height": 118.4,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 1,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1511,
+					"sid": 578162340210037,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2253,
+						"y": 915.8,
+						"width": 120.25,
+						"height": 118.4,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 2,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1512,
+					"sid": 578162340210038,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2458.8,
+						"y": 758.46,
+						"width": 129.22,
+						"height": 112.84,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 2,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1513,
+					"sid": 578162340210039,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2462.0,
+						"y": 760.38,
+						"width": 129.22,
+						"height": 112.84,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 2,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1514,
+					"sid": 578162340210040,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2464,
+						"y": 761.58,
+						"width": 129.22,
+						"height": 112.84,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 3,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1515,
+					"sid": 578162340210041,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2892.8,
+						"y": 771.68,
+						"width": 129.72,
+						"height": 150.39999999999998,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 3,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1516,
+					"sid": 578162340210042,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2896.0,
+						"y": 773.5999999999999,
+						"width": 129.72,
+						"height": 150.39999999999998,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 3,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1517,
+					"sid": 578162340210043,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2898,
+						"y": 774.8,
+						"width": 129.72,
+						"height": 150.39999999999998,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 4,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1518,
+					"sid": 578162340210044,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2619.8,
+						"y": 776.92,
+						"width": 142.4,
+						"height": 113.92,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 4,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1519,
+					"sid": 578162340210045,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2623.0,
+						"y": 778.8399999999999,
+						"width": 142.4,
+						"height": 113.92,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 4,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1520,
+					"sid": 578162340210046,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2625,
+						"y": 780.04,
+						"width": 142.4,
+						"height": 113.92,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 5,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1521,
+					"sid": 578162340210047,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2756.8,
+						"y": 793.33,
+						"width": 82.8,
+						"height": 85.1,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 5,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1522,
+					"sid": 578162340210048,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2760.0,
+						"y": 795.25,
+						"width": 82.8,
+						"height": 85.1,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 5,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1523,
+					"sid": 578162340210049,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2762,
+						"y": 796.45,
+						"width": 82.8,
+						"height": 85.1,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 6,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1524,
+					"sid": 578162340210050,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1636.44,
+						"y": 565.68,
+						"width": 454,
+						"height": 772,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 6,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1525,
+					"sid": 578162340210051,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1645.4,
+						"y": 570.8,
+						"width": 454,
+						"height": 772,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 6,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1526,
+					"sid": 578162340210052,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1651,
+						"y": 574,
+						"width": 454,
+						"height": 772,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 7,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1527,
+					"sid": 578162340210053,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 427.28,
+						"y": 596.16,
+						"width": 1142.3999999999999,
+						"height": 883.1999999999999,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 7,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1528,
+					"sid": 578162340210054,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 434.0,
+						"y": 600.0,
+						"width": 1142.3999999999999,
+						"height": 883.1999999999999,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 7,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1529,
+					"sid": 578162340210055,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 438.2,
+						"y": 602.4,
+						"width": 1142.3999999999999,
+						"height": 883.1999999999999,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 8,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1530,
+					"sid": 578162340210056,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1107.36,
+						"y": 422.40000000000003,
+						"width": 537.6,
+						"height": 345.6,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 8,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1531,
+					"sid": 578162340210057,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1111.1999999999998,
+						"y": 425.6,
+						"width": 537.6,
+						"height": 345.6,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 8,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1532,
+					"sid": 578162340210058,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1113.6,
+						"y": 427.6,
+						"width": 537.6,
+						"height": 345.6,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 9,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1533,
+					"sid": 578162340210059,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1191.36,
+						"y": 906.88,
+						"width": 273,
+						"height": 130,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.32
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 9,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1534,
+					"sid": 578162340210060,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1193.6,
+						"y": 908.8,
+						"width": 273,
+						"height": 130,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.24
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "propShade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 9,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1535,
+					"sid": 578162340210061,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1195,
+						"y": 910,
+						"width": 273,
+						"height": 130,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.035,
+							0.023,
+							0.012,
+							0.16
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "supplyCoffee",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1500,
+					"sid": 578162340210014,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3332,
+						"y": 754.0,
+						"width": 123.95,
+						"height": 148.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "supplyFood",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1501,
+					"sid": 578162340210017,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2243,
+						"y": 909.8,
+						"width": 120.25,
+						"height": 118.4,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "supplyCan",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1502,
+					"sid": 578162340210020,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2454,
+						"y": 755.58,
+						"width": 129.22,
+						"height": 112.84,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "supplyCandle",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1503,
+					"sid": 578162340210023,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2888,
+						"y": 768.8,
+						"width": 129.72,
+						"height": 150.39999999999998,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "supplyModule",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1504,
+					"sid": 578162340210026,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2615,
+						"y": 774.04,
+						"width": 142.4,
+						"height": 113.92,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "supplyCoin",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1505,
+					"sid": 578162340210029,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2752,
+						"y": 790.45,
+						"width": 82.8,
+						"height": 85.1,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "dialogPanel",
 					"properties": {
 						"initially-visible": true,

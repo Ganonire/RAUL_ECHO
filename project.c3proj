@@ -189,7 +189,14 @@
 			"MasterVolumeSlider",
 			"AmbientSlider",
 			"Monitor",
-			"Button"
+			"Button",
+			"supplyCoffee",
+			"supplyFood",
+			"supplyCan",
+			"supplyCandle",
+			"supplyModule",
+			"supplyCoin",
+			"propShade"
 		],
 		"subfolders": []
 	},
@@ -481,6 +488,14 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "glitch.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 578162340210011,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": [
@@ -521,6 +536,14 @@
 					"name": "menu_theme.wav",
 					"type": "audio/wav",
 					"sid": 932433432868832,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "noise.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 578162340210010,
 					"file-info": {
 						"purpose": "none"
 					}

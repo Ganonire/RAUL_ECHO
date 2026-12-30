@@ -7,7 +7,7 @@ import { randomInt, rnd } from "./utils.js";
 
 export function createAudioManager(runtime) {
   const soundNames = [
-    "menu_theme", "main_ambient1",
+    "menu_theme", "main_ambient1", "glitch",
     "writeList1", "writeList2", "writeList3",
     "fax", "fax2", "fax3",
     "openList", "closeList", "device",
@@ -21,6 +21,7 @@ export function createAudioManager(runtime) {
 
   let audioScene = 0;
   let ambientSource = null;
+  let logoSound = null;
   let ambientGain = null;
   let ambientWanted = false;
   let ambientPending = false;
@@ -109,7 +110,12 @@ export function createAudioManager(runtime) {
         source.connect(gain);
         gain.connect(effectsBus);
 
+        if (name === "glitch") {
+          if (ctx.state !== "running") { source.disconnect(); gain.disconnect(); return; }
+          logoSound = source;
+        }
         source.onended = () => {
+          if (logoSound === source) logoSound = null;
           source.disconnect();
           gain.disconnect();
           if (scene === audioScene) onEnd?.();
@@ -128,42 +134,57 @@ export function createAudioManager(runtime) {
   const playFax = () => playSound(rnd(["fax", "fax2", "fax3"]));
 
   // Фон запускается в одном экземпляре; pending блокирует повтор во время загрузки.
-  // Прибой и короткие всплески белого шума. Один буфер на всё меню.
-  let surf = null;
-  let shoreBuffer = null;
-  function startShore(ctx) {
-    if (!ctx.createBuffer || surf) return;
-    if (!shoreBuffer) {
-      const rate = 22050;
-      const buffer = ctx.createBuffer(1, rate*29, rate);
-      const samples = buffer.getChannelData(0);
-      let wash = 0, bass = 0;
-      for (let i=0; i<samples.length; ++i) {
-        const t = i/rate;
-        const white = 2*Math.random()-1;
-        wash += .17*(white-wash);
-        bass += .035*(white-bass);
-        const swell = .5+.5*Math.sin(2*Math.PI*4*t/29 + .57*Math.sin(2*Math.PI*2*t/29));
-        const wave = (.026+.089*swell*swell)*(wash+.72*bass+.09*white);
-        const burst = Math.max(0,1-Math.abs(t-6.4)*14,1-Math.abs(t-6.54)*29,
-          1-Math.abs(t-19.7)*10,1-Math.abs(t-24.8)*22);
-        samples[i] = (wave + .064*burst*white)*Math.min(1,t*3,(29-t)*3);
-      }
-      shoreBuffer=buffer;
+  // 23 минуты шума читаются как поток. Буфер всего файла не создаём.
+  let stopNoise = noopNoise;
+  function noopNoise() {}
+  function startNoise() {
+    stopNoise();
+    const ctx = ensureAudioBuses().audioContext;
+    const player = document.createElement("audio");
+    player.loop = true;
+    player.preload = "auto";
+    const node = ctx.createMediaElementSource(player);
+    const level = ctx.createGain();
+    level.gain.value = 0.095;
+    node.connect(level);
+    level.connect(effectsBus);
+    let disposed = false;
+    const events = ["pointerdown","keydown"];
+    const detach = () => events.forEach(name => window.removeEventListener(name, resume, true));
+    function resume() {
+      if (disposed || !player.src) return;
+      player.play().then(detach).catch(err => {
+        if (!disposed && err.name !== "NotAllowedError")
+          console.warn("SIDE ECHO: шум меню", err);
+      });
     }
-    surf=ctx.createBufferSource();
-    surf.buffer=shoreBuffer;
-    surf.loop=true;
-    surf.connect(effectsBus);
-    surf.start();
+    events.forEach(name => window.addEventListener(name, resume, true));
+    stopNoise = () => {
+      disposed = true;
+      detach();
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      node.disconnect();
+      level.disconnect();
+      stopNoise = noopNoise;
+    };
+    Promise.resolve(runtime.assets.getMediaFileUrl("noise.webm")).then(url => {
+      if (disposed) return;
+      player.src = url;
+      resume();
+    }).catch(err => console.warn("SIDE ECHO: шум меню", err));
   }
 
-  function startAmbient(track = "main_ambient1", shore = false) {
+  function startAmbient(track = "main_ambient1", withNoise = false) {
     ambientWanted = true;
     if (ambientSource || ambientPending) return;
 
     ambientPending = true;
     const scene = audioScene;
+    if (withNoise) {
+      try { startNoise(); } catch (error) { console.warn("SIDE ECHO: шум меню", error); }
+    }
 
     void getSound(track)
       .then((buffer) => {
@@ -184,7 +205,7 @@ export function createAudioManager(runtime) {
         source.start();
         ambientSource = source;
         ambientGain = gain;
-        if (shore) startShore(ctx);
+
       })
       .catch((error) => console.warn("SIDE ECHO: ambient", error))
       .finally(() => {
@@ -193,7 +214,8 @@ export function createAudioManager(runtime) {
   }
 
   function stopAmbient() {
-    if (surf) { surf.stop(); surf.disconnect(); surf=null; }
+    stopNoise();
+    if (logoSound) { logoSound.stop(); logoSound = null; }
     ambientWanted = false;
     ambientPending = false;
     audioScene++;
