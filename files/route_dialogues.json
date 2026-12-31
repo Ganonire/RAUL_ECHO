@@ -3,7 +3,7 @@
   "templates": [
     {
       "id": "route_01",
-      "text": "Выехал {start_location_prepositional}, держу курс к {end_location_dative}."
+      "text": "Выехал из района {start_location_genitive}, держу курс к {end_location_dative}."
     },
     {
       "id": "route_02",

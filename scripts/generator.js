@@ -78,6 +78,7 @@ function prepareData(files) {
     locations: indexById(locations, "locations.locations"),
     weather: indexById(weather, "weather.weather_conditions"),
     sounds: indexById(sounds, "soundEvents.sound_events"),
+    voices: indexById(files.voiceAnalysis.templates, "voiceAnalysis.templates"),
     locationProfiles: new Map(locationProfiles.map((profile) => [profile.location_id, profile])),
   };
 
@@ -345,19 +346,11 @@ function applyEchoError(field, claims, data) {
     ).id;
   } else if (field === "sound_claims") {
     const ids = data.soundEvents.sound_events.map((sound) => sound.id);
-    claims.soundIds = sampleUnique(ids, Math.min(Math.max(2, claims.soundIds.length), ids.length));
+    const altered = sampleUnique(ids, Math.min(Math.max(2, claims.soundIds.length), ids.length));
+    if (altered.length === claims.soundIds.length && altered.every(id => claims.soundIds.includes(id))) return false;
+    claims.soundIds = altered;
   }
   return JSON.stringify(claims) !== before;
-}
-
-function pickProfileTemplate(profile, category, previousIds) {
-  const lines = profile?.[category];
-  if (!Array.isArray(lines) || lines.length === 0) return null;
-  const templates = lines.map((text, index) => ({
-    id: `${profile.id}_${category}_${index}`,
-    text,
-  }));
-  return pickTemplate(templates, previousIds, `personality_${profile.id}_${category}`);
 }
 
 // Уникальность проверяется по готовому тексту после подстановки фактов,
@@ -397,8 +390,9 @@ function pickUniquePhrase(templates, values, usedPhrases, uniquenessKey, previou
       rendered = `${renderTemplate(selected, values)}${options[suffixIndex++]}`;
     }
     // Последняя страховка: уникальный нейтральный номер внутри текущей смены.
+    let number = used.size + 1;
     while (used.has(rendered)) {
-      rendered = `${renderTemplate(selected, values)} Ещё раз уточняю: ${used.size + 1}.`;
+      rendered = `${renderTemplate(selected, values)} Ещё раз уточняю: ${number++}.`;
     }
   }
 
@@ -432,7 +426,7 @@ function getEchoStage(signalNumber, data) {
     data.echoProgression.stages[data.echoProgression.stages.length - 1];
 }
 
-function pickEchoStoryLine(person, data, previousIds, signalNumber) {
+function pickEchoStoryLine(person, data, previousIds, signalNumber, usedGreetings, values) {
   const stage = getEchoStage(signalNumber, data);
   const flags = new Set(person.echoKnowledgeFlags || []);
   const templates = data.echoDialogues.templates.filter((template) => {
@@ -454,13 +448,17 @@ function pickEchoStoryLine(person, data, previousIds, signalNumber) {
   const stageFiltered = templates.filter((template) =>
     stageNumbers.some((number) => number >= (template.stage_min ?? 1) && number <= (template.stage_max ?? 10))
   );
-  return pickTemplate(stageFiltered.length ? stageFiltered : templates, previousIds, "echoStory");
+  const eligible = stageFiltered.length ? stageFiltered : templates;
+  const fresh = usedGreetings?.size
+    ? eligible.filter(line => !usedGreetings.has(renderTemplate(line, values)))
+    : eligible;
+  return pickTemplate(fresh.length ? fresh : eligible, previousIds, "echoStory");
 }
 
 
 // Обновляет реплику Эха с учётом информации, которую оно могло услышать по радио.
 // Память передаётся из main.js и сохраняется вместе с текущей сменой.
-export function applyEchoMemory(person, echoMemory, data) {
+export function applyEchoMemory(person, echoMemory, data, previousPersons = []) {
   if (!person?.isEcho || !person.dialogue || !echoMemory) return person;
 
   const heardPhrases = Array.isArray(echoMemory.heardPhrases) ? echoMemory.heardPhrases : [];
@@ -483,17 +481,18 @@ export function applyEchoMemory(person, echoMemory, data) {
     lastHeardPhrase: lastPhrase,
   };
 
-  const storyLine = pickEchoStoryLine(person, data, new Map(), person.signalNumber || 1);
   const values = {
-    callsign: person.facts?.callsign || person.name || "абонент",
+    callsign: person.echo_value?.name || person.facts?.callsign || person.name || "абонент",
     remembered_phrase: lastPhrase || "твои слова",
   };
+  const usedGreetings = new Set(previousPersons.map(p => p.dialogue?.greetings));
+  const storyLine = pickEchoStoryLine(person, data, new Map(), person.signalNumber || 1, usedGreetings, values);
   person.dialogue.greetings = renderTemplate(storyLine, values);
   return person;
 }
 
 function buildDialogue(person, data, previousIds, signalNumber, usedPhrases) {
-  const { facts, claims } = person;
+  const { claims } = person;
   const cargo = fromId(data.index.cargo, claims.cargoId, "груз");
   const start = fromId(data.index.locations, claims.startLocationId, "локация");
   const end = fromId(data.index.locations, claims.endLocationId, "локация");
@@ -509,11 +508,12 @@ function buildDialogue(person, data, previousIds, signalNumber, usedPhrases) {
     start_location_prepositional: start.forms.prepositional,
     start_location_accusative: start.forms.accusative || start.forms.nominative,
     end_location_dative: end.forms.dative,
+    end_location_genitive: end.forms.genitive,
     sound_list: soundNames(claims.soundIds, data).join(", "),
   };
   const personality = data.personalityIndex.get(person.personalityId);
 
-  function phrase(category, baseTemplates, key) {
+  function phrase(category, baseTemplates) {
     const profileLines = personality?.[category];
     const templates = Array.isArray(profileLines) && profileLines.length > 0
       ? profileLines.map((text, index) => ({
@@ -530,11 +530,11 @@ function buildDialogue(person, data, previousIds, signalNumber, usedPhrases) {
   }
 
   const dialogue = {
-    greetings: phrase("greetings", data.greetings.templates, "greetings"),
-    cargo: phrase("cargo", data.cargoDialogues.templates, "cargo"),
-    weather: phrase("weather", data.weatherDialogues.templates, "weather"),
-    route: phrase("route", data.routeDialogues.templates, "route"),
-    sound: phrase("sound", data.soundDialogues.templates, "sound"),
+    greetings: person.isEcho ? "" : phrase("greetings", data.greetings.templates),
+    cargo: phrase("cargo", data.cargoDialogues.templates),
+    weather: phrase("weather", data.weatherDialogues.templates),
+    route: phrase("route", data.routeDialogues.templates),
+    sound: phrase("sound", data.soundDialogues.templates),
   };
 
   if (person.isEcho) {
@@ -602,7 +602,8 @@ function finalizePerson(base, isEcho, data, previousIds, signalNumber, personali
     soundIds: facts.routePoints.end.expectedSoundIds.slice(),
     callsignId: facts.callsignId,
   };
-  claims.voiceAnalysisId = rnd(data.voiceAnalysis.templates).id;
+  facts.voiceAnalysisId = rnd(data.voiceAnalysis.templates).id;
+  claims.voiceAnalysisId = facts.voiceAnalysisId;
   const person = { facts, fax, claims, isEcho, mistakes: [], generationVersion: 4, signalNumber };
   person.personalityId = assignPersonality(data.index.names.get(facts.callsignId), data, personalityByCallsign);
   person.echoKnowledgeFlags = [];
@@ -625,7 +626,10 @@ function finalizePerson(base, isEcho, data, previousIds, signalNumber, personali
   person.reactions = buildReactions(
     isEcho, data, previousIds, person.personalityId, usedPhrases,
   );
-  person.voiceAnalysis = fromId(new Map(data.voiceAnalysis.templates.map((item) => [item.id, item])), claims.voiceAnalysisId, "анализ голоса").text;
+  person.voiceAnalysis = fromId(data.index.voices, claims.voiceAnalysisId, "анализ голоса").text;
+  if (claims.voiceAnalysisId !== facts.voiceAnalysisId) {
+    person.voiceAnalysis += " Интонация не совпадает с голосовым профилем.";
+  }
 
   const analyzerPoint = data.generation.sound_analyzer.route_point || "end";
   const point = facts.routePoints[analyzerPoint];
@@ -668,7 +672,7 @@ function finalizePerson(base, isEcho, data, previousIds, signalNumber, personali
     other_sounds: person.analyzerResult.background.join(", ") || "Не обнаружено",
   };
   person.echo_value = isEcho ? {
-    name: facts.callsign,
+    name: fromId(data.index.names, claims.callsignId, "позывной").text,
     frequency: claims.frequencyMhz,
     cargo: claimCargo.forms.nominative,
     route: { start: claimStart.name, end: claimEnd.name },

@@ -21,7 +21,7 @@
       ],
       "route": [
         "От {start_location_genitive} к {end_location_dative}. Пока иду без остановок.",
-        "Вышел из {start_location_genitive}, держу курс к {end_location_dative}. Если связь пропадёт, продолжу путь."
+        "Минул {start_location_accusative}, держу курс к {end_location_dative}. Если связь пропадёт, продолжу путь."
       ],
       "sound": [
         "На фоне слышно {sound_list}. Дальше не разбирал — дорога требует внимания.",
@@ -93,7 +93,7 @@
       ],
       "route": [
         "Иду от {start_location_genitive} к {end_location_dative}. Маршрут обычный.",
-        "Выехал из {start_location_genitive}, направляюсь к {end_location_dative}. Дальше без вопросов?"
+        "Оставил позади {start_location_accusative}, направляюсь к {end_location_dative}. Дальше без вопросов?"
       ],
       "sound": [
         "На фоне слышно {sound_list}. Дальше не разбирал — дорога требует внимания.",
@@ -130,7 +130,7 @@
       "route": [
         "Иду от {start_location_genitive} к {end_location_dative}. Навигатор, как всегда, молчит.",
         "Держу путь от {start_location_genitive} к {end_location_dative}. Хоть бы указатели ещё стояли.",
-        "Выехал {start_location_prepositional}, направляюсь к {end_location_dative}. Пока без приключений."
+        "Стартовал {start_location_prepositional}, направляюсь к {end_location_dative}. Пока без приключений."
       ],
       "sound": [
         "Слышу {sound_list}. Почти музыка, если не прислушиваться.",
@@ -164,7 +164,7 @@
         "Везу {cargo_accusative}. Устал, но груз закреплён."
       ],
       "route": [
-        "Выехал из {start_location_genitive}. Теперь держу путь к {end_location_dative}... кажется, так.",
+        "Позади уже {start_location}. Теперь держу путь к {end_location_dative}... кажется, так.",
         "От {start_location_genitive} направляюсь к {end_location_dative}. Пока не сбился."
       ],
       "sound": [

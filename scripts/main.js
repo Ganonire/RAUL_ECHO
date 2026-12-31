@@ -6,10 +6,11 @@ import { END_TEXT, END_FIELD_DEFS, HINT_MEMO_TEXT } from "./content.js";
 import { generateShiftPersons, loadGeneratorData, applyEchoMemory } from "./generator.js";
 import { createAudioManager } from "./audio.js";
 import { mountTerminal } from "./terminal.js";
-import { installIntro, preparePicture, showPicture } from "./screens.js";
+import { installIntro, preparePicture, showPicture, showPrologue, showBadEnding, showShiftEnding, showCoinEnding } from "./screens.js";
 runOnStartup((runtime) => {  // Константы проекта и общее состояние
   const LEGACY_SAVE_KEY = "side-echo-checkpoint-v1";
   const SAVE_KEY = "side-echo-checkpoint-json-v2";
+  const FINISHED_SAVE_KEY = "side-echo-finished-checkpoint";
   const SAVE_FILENAME = "savegame.json";
 
   const DOCUMENTS_TAG = "<documents>";
@@ -334,6 +335,8 @@ RAULE ECHO — студенческий игровой проект, созда�
 
   let queuedStorage = Promise.resolve();
   let loadForNextGame = null;
+  let continueLocked = false;
+  let activeCheckpointId = null;
   let revealGame = null;
   let introPending = true;
   installIntro(runtime, MENU_LAYOUT, (isMenu) => {
@@ -616,6 +619,20 @@ RAULE ECHO — студенческий игровой проект, созда�
     }
   }
 
+  function checkpointId(save) {
+    return save?.savedAt ? `${save.savedAt}/${save.revision}` : null;
+  }
+
+  async function readResumableCheckpoint() {
+    if (continueLocked) return null;
+    const saved = await readCheckpoint();
+    const id = checkpointId(saved);
+    if (!id) return saved;
+    // Если файл завершённой смены остался на диске, не загружаем его и после перезапуска.
+    const finishedId = await runtime.storage.getItem(FINISHED_SAVE_KEY).catch(() => null);
+    return finishedId === id ? null : saved;
+  }
+
   // После записи файл перечитывается: это подтверждает доступность сохранения.
   async function writeCheckpoint(data) {
     const contents = JSON.stringify(data, null, 2) + "\n";
@@ -642,7 +659,10 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
     }
     const savedOnDisk = await readCheckpoint();
-    if (!savedOnDisk) throw new Error("Файл не сохранился");
+    if (checkpointId(savedOnDisk) !== checkpointId(data))
+      throw new Error("Файл не сохранился");
+    activeCheckpointId = checkpointId(data);
+    continueLocked = false;
     try {
       await runtime.storage.setItem(SAVE_KEY, contents);
     } catch (e) {}
@@ -928,7 +948,7 @@ RAULE ECHO — студенческий игровой проект, созда�
 
     async function refreshCheckpoint() {
       try {
-        checkpoint = await readCheckpoint();
+        checkpoint = await storageOperation(readResumableCheckpoint);
       } catch (e) {
         checkpoint = null;
         console.warn("SIDE ECHO: не удалось прочитать сохранение", e);
@@ -950,9 +970,9 @@ RAULE ECHO — студенческий игровой проект, созда�
     });
 
     newButton?.addEventListener("click", () => {
-        playClick();
       if (opening) return;
       opening = true;
+      playClick();
       if (newButton) newButton.isEnabled = false;
       if (continueButton) continueButton.isEnabled = false;
       newGameSaveWarning = "";
@@ -971,20 +991,30 @@ RAULE ECHO — студенческий игровой проект, созда�
         loadForNextGame = null;
         menuBackgroundMode = 0;
         endScreenStats = null;
+        // У логотипа свой зацикленный звуковой эффект, независимый от музыки.
+        stopLogo();
+        stopVideo();
+        stopAmbient();
+        revealGame = await showPrologue(runtime, startRadioHiss);
         runtime.goToLayout(GAME_LAYOUT);
-      })().catch((e) => {
+      })().catch(async (e) => {
         console.error("SIDE ECHO: ошибка запуска новой игры", e);
+        const reveal = revealGame;
+        revealGame = null;
+        if (reveal) await reveal();
+        startAmbient("menu_theme", true);
         opening = false;
         if (newButton) newButton.isEnabled = true;
+        await refreshCheckpoint();
         if (titleText) titleText.text = "НЕ УДАЛОСЬ ЗАПУСТИТЬ ИГРУ";
       });
     });
 
     continueButton?.addEventListener("click", async () => {
-      if (opening || !continueButton.isEnabled) return;
+      if (opening || continueLocked || !checkpoint || !continueButton.isEnabled) return;
       opening = true;
       playClick();
-      const saved = storageOperation(readCheckpoint);
+      const saved = storageOperation(readResumableCheckpoint);
       revealGame = await showPicture(picture, startRadioHiss);
       try {
         loadForNextGame = await saved;
@@ -1179,6 +1209,44 @@ RAULE ECHO — студенческий игровой проект, созда�
     const get = (name) => runtime.objects[name]?.getFirstInstance() ?? null;
     const titleText = get("endTitleText");
     const stats = endScreenStats || INITIAL_VARIABLES;
+    const endMenuButton = get("endMenuButton");
+
+    async function returnToMenu() {
+      playClick();
+      try {
+        await storageOperation(async () => {
+          // Дожидаемся последнего автосохранения. Предпросмотр блокирует
+          // кнопку до новой смены, но не удаляет реальное сохранение.
+          continueLocked = true;
+          loadForNextGame = null;
+          if (stats.preview) return;
+          if (activeCheckpointId) {
+            try { await runtime.storage.setItem(FINISHED_SAVE_KEY, activeCheckpointId); }
+            catch (error) { console.warn("SIDE ECHO: не удалось отметить конец смены", error); }
+          }
+          await deleteCheckpoint();
+        });
+      } catch (error) {
+        console.warn("SIDE ECHO: не удалось очистить сохранение после смены", error);
+      }
+      endScreenStats = null;
+      runtime.goToLayout(MENU_LAYOUT);
+    }
+
+    if (stats.coinSide || stats.Status === "Смерть" || stats.completedShift) {
+      // Прячем стандартные итоги до первого кадра. Экран остаётся закрытым
+      // при выходе из отчёта, пока главное меню не успеет отрисоваться.
+      if (endMenuButton) endMenuButton.isVisible = false;
+      let reveal;
+      if (stats.coinSide) reveal = await showCoinEnding(runtime, stats.coinSide, startRadioHiss);
+      else if (stats.completedShift) reveal = await showShiftEnding(runtime, startRadioHiss, stats);
+      else reveal = await showBadEnding(runtime, startRadioHiss);
+      if (reveal) {
+        revealGame = reveal;
+        await returnToMenu();
+        return;
+      }
+    }
 
     if (titleText) { titleText.isVisible = true; titleText.text = END_TEXT.title + "\n" + (stats.Status || "Провал"); }
     const panel = get("endPanel"); if (panel) panel.isVisible = true;
@@ -1188,18 +1256,19 @@ RAULE ECHO — студенческий игровой проект, созда�
       if (obj && stats.Status === "Смерть") obj.isVisible = false;
     }
 
-    if (stats.Status === "Смерть") { const msg = get("endEnergyText"); if (msg) { msg.isVisible = true; msg.x = 200; msg.y = 350; msg.width = 1200; msg.height = 420; msg.text = "Вы переутомились и заснули прямо на рабочем месте. Пока вы спали ваше сознание было беззащитно и Эхо поработило ваш разум через наушники, теперь вы его часть..."; } }
-    if (stats.CoinSecret) {
-      for (const [name] of END_FIELD_DEFS) { const obj = get(name); if (obj) obj.isVisible = false; }
-      const msg = get("endEnergyText"); if (msg) { msg.isVisible = true; msg.x = 200; msg.y = 350; msg.width = 1200; msg.height = 420; msg.text = "Монета смерти: открыта секретная концовка."; }
+    if (stats.Status === "Смерть") {
+      const msg = get("endEnergyText");
+      if (msg) {
+        Object.assign(msg, { isVisible: true, x: 200, y: 350, width: 1200, height: 420,
+          text: "Рауль заснул за пультом. Эхо подчинило его разум. Прежняя личность не обнаружена." });
+      }
     }
-    const endMenuButton = get("endMenuButton"); if (endMenuButton) endMenuButton.isVisible = true;
-    endMenuButton?.addEventListener("click", async () => {
-        playClick();
-      await storageOperation(deleteCheckpoint);
-      endScreenStats = null;
-      runtime.goToLayout(MENU_LAYOUT);
-    });
+    if (stats.coinSide) {
+      for (const [name] of END_FIELD_DEFS) { const obj = get(name); if (obj) obj.isVisible = false; }
+      if (titleText) titleText.text = stats.coinSide === "eye" ? "Монета помогает вам пробудиться" : "Удача не на вашей стороне";
+    }
+    if (endMenuButton) endMenuButton.isVisible = true;
+    endMenuButton?.addEventListener("click", returnToMenu);
   }
 
   // --------------------------------------------------------------------------
@@ -1228,7 +1297,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     if (layout.name === MENU_LAYOUT) {
       if (!introPending) startAmbient("menu_theme", true);
       await initStartMenu();
-      // Если данные смены не загрузились, открываем меню под той же заставкой.
+      // Возврат из эпилога или после ошибки загрузки смены.
       if (revealGame) {
         void revealGame(runtime);
         revealGame = null;
@@ -1245,10 +1314,12 @@ RAULE ECHO — студенческий игровой проект, созда�
       return;
     }
     if (layout.name === END_LAYOUT) {
-      await initEndScreen();
+      // Не задерживаем запуск layout на всё время чтения эпилога.
+      void initEndScreen();
       return;
     }
     const restoredSave = loadForNextGame;
+    activeCheckpointId = checkpointId(restoredSave);
     loadForNextGame = null;
     const runtimeListeners = [];
     const onRuntime = (name, cb) => {
@@ -1428,7 +1499,13 @@ RAULE ECHO — студенческий игровой проект, созда�
     let coffeeInStock = restoredSave?.inventory?.coffeeInStock ?? false;
     let coinOwned = restoredSave?.inventory?.coinOwned === true;
     let coinPurchased = coinOwned || restoredSave?.inventory?.coinPurchased === true;
-    let coinBusy = false;
+    const savedSide = restoredSave?.inventory?.coinSide;
+    let coinSide = savedSide === "eye" || savedSide === "skull" ? savedSide : null;
+    function rollCoin() {
+      // Один бросок на смену. При продолжении после последнего ответа сохраняем исход.
+      coinSide ??= Math.random() < 0.5 ? "skull" : "eye";
+      return coinSide;
+    }
     let cansInStock = restoredSave?.inventory?.cansInStock ?? restoredSave?.inventory?.cannedStock ?? 0;
     let candlesInStock = restoredSave?.inventory?.candlesInStock ?? restoredSave?.inventory?.candleStock ?? 0;
 
@@ -1691,7 +1768,9 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
     }
 
-    if (currentPerson?.isEcho) applyEchoMemory(currentPerson, echoMemory, generatorData);
+    if (currentPerson?.isEcho && !currentPerson.echoMemorySnapshot) {
+      applyEchoMemory(currentPerson, echoMemory, generatorData, shiftPersons.slice(0, callNumber - 1));
+    }
 
     function mountMailList(list, count) {
       const rows = waitOrder.map(personIdx => {
@@ -1828,7 +1907,15 @@ RAULE ECHO — студенческий игровой проект, созда�
           #echoDesk .desk-icon:focus-visible{outline:none}
           #echoDesk .desk-icon svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#ffe09a;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 2px #402100)}
           #echoDesk .desk-icon:is(:hover,:focus-visible) svg{opacity:1}
-          #echoDesk .crt.settings-open > :not(.echo-terminal){visibility:hidden;pointer-events:none}
+          #echoDesk .crt.settings-open > :not(.echo-terminal,.exit-confirm),
+          #echoDesk .crt.exit-open > :not(.exit-confirm){visibility:hidden;pointer-events:none}
+          #echoDesk .exit-confirm{position:absolute;inset:54px 60px;display:flex;flex-direction:column;
+            align-items:center;justify-content:center;text-align:center;border-block:2px solid #609c58}
+          #echoDesk .exit-confirm .exit-title{font-size:35px;color:#d4ffba}
+          #echoDesk .exit-confirm .exit-note{font-size:24px;margin:18px 0 42px;color:#ffce85}
+          #echoDesk .exit-confirm .exit-actions{display:flex;gap:32px}
+          #echoDesk .exit-confirm button{width:176px;padding:12px 0;border:2px solid #609c58;font-size:26px}
+          #echoDesk .exit-confirm button:focus{outline:2px solid #afff94;outline-offset:4px;background-color:#afff9424}
           #echoDesk .computer-controls{width:1426px;height:1103px;pointer-events:none}
           #echoDesk .computer-controls .settings-key{position:absolute;left:686px;top:610px;width:362px;height:56px;pointer-events:auto}
           #echoDesk .computer-controls .settings-key::after{content:"";position:absolute;left:300px;top:8px;width:50px;height:41px;background:var(--key-image,none) center/100% 100% no-repeat;image-rendering:pixelated}
@@ -1888,10 +1975,18 @@ RAULE ECHO — студенческий игровой проект, созда�
             <div class="warning">Внимание! От вашего решения зависят жизни людей</div>
           </article>
           <footer></footer>
+          <div class="exit-confirm" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-note" hidden>
+            <div class="exit-title" id="exit-title">Выйти в главное меню?</div>
+            <div class="exit-note" id="exit-note">Прогресс смены будет сохранён.</div>
+            <div class="exit-actions">
+              <button type="button" class="exit-yes">Да</button>
+              <button type="button" class="exit-no">Нет</button>
+            </div>
+          </div>
         </section>
         <section class="computer-controls">
           <button type="button" class="settings-key" aria-label="Настройки" aria-expanded="false"></button>
-          <button type="button" class="power-key" aria-label="Выйти в главное меню">
+          <button type="button" class="power-key" aria-label="Выйти в главное меню" aria-haspopup="dialog">
             <span class="key-hint">Выйти в главное меню</span>
           </button>
         </section>
@@ -1923,11 +2018,56 @@ RAULE ECHO — студенческий игровой проект, созда�
         settingsKey.focus({preventScroll:true});
       }
 
+      const exitConfirm=find(".exit-confirm"), exitYes=find(".exit-yes"), exitNo=find(".exit-no");
       powerKey.addEventListener("click", () => {
-        if (root.hidden || runtime.globalVars.roomSelect === 1 || leavingToMenu) return;
-        if (terminal) closeDeskSettings();
-        void saveAndReturnToMenu();
+        const v=runtime.globalVars;
+        if (root.hidden || v.roomSelect===1 || v.isTransitioning===1 || leavingToMenu || !exitConfirm.hidden) return;
+        // Настройки уже скрыли кнопки Construct. Сохраняем их состояние до отмены.
+        if (terminal) overlay="exit";
+        else if (!openOverlay("exit", [])) return;
+        stopRadioHold();
+        playClick();
+        rack.inert=computerControls.inert=true;
+        crt.classList.add("exit-open");
+        exitConfirm.hidden=false;
+        sync();
+        exitNo.focus({preventScroll:true});
       });
+
+      function cancelExit() {
+        if (exitConfirm.hidden || leavingToMenu) return;
+        playClick();
+        exitConfirm.hidden=true;
+        crt.classList.remove("exit-open");
+        computerControls.inert=false;
+        rack.inert=!!terminal;
+        if (terminal) overlay="settings";
+        else closeOverlay("exit", []);
+        sync();
+        powerKey.focus({preventScroll:true});
+      }
+      exitNo.addEventListener("click", cancelExit);
+      exitYes.addEventListener("click", async () => {
+        if (exitConfirm.hidden || leavingToMenu) return;
+        exitYes.disabled=exitNo.disabled=true;
+        await saveAndReturnToMenu();
+        if (!leavingToMenu) {
+          exitYes.disabled=exitNo.disabled=false;
+          exitNo.focus({preventScroll:true});
+        }
+      });
+      function exitKeys(e) {
+        if (exitConfirm.hidden) return;
+        e.stopImmediatePropagation();
+        if (e.key==="Escape") {
+          e.preventDefault();
+          cancelExit();
+        } else if (e.key==="Tab" || e.key.startsWith("Arrow")) {
+          e.preventDefault();
+          (document.activeElement===exitNo ? exitYes : exitNo).focus({preventScroll:true});
+        }
+      }
+      window.addEventListener("keydown",exitKeys,true);
 
       settingsKey.addEventListener("click", async () => {
         if (terminal) {
@@ -1935,7 +2075,7 @@ RAULE ECHO — студенческий игровой проект, созда�
           return;
         }
         await volumeReady;
-        if (!root.isConnected || root.hidden || isGameOver || coinBusy || leavingToMenu ||
+        if (!root.isConnected || root.hidden || isGameOver || leavingToMenu ||
             runtime.globalVars.roomSelect === 1 || runtime.globalVars.shopOpen === 1 ||
             !openOverlay("settings", [])) return;
         stopRadioHold();
@@ -1982,20 +2122,19 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
       // Вторая комната. Кнопки повторяют границы спрайтов на слое Game.
       // Очертания получены из альфа-канала соответствующих кадров.
-      const silhouettes = {"supplyCoffee": "<svg viewBox=\"0 0 67 80\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M21,6 22,6 22,7 23,7 23,8 24,8 24,9 25,9 25,10 26,10 26,14 25,14 25,15 24,15 24,16 22,16 22,17 21,17 21,19 20,19 20,20 21,20 21,21 32,21 32,22 33,22 33,21 34,21 34,17 35,17 35,16 36,16 36,15 37,15 37,14 38,14 38,13 39,13 39,12 40,12 40,9 41,9 41,10 42,10 42,11 43,11 43,14 42,14 42,15 41,15 41,16 40,16 40,17 38,17 38,18 37,18 37,22 42,22 42,23 45,23 45,24 47,24 47,25 49,25 49,26 50,26 50,27 51,27 51,28 52,28 52,30 53,30 53,34 61,34 61,35 62,35 62,36 64,36 64,37 65,37 65,39 66,39 66,42 67,42 67,56 66,56 66,60 65,60 65,62 64,62 64,64 63,64 63,65 62,65 62,66 60,66 60,67 57,67 57,68 52,68 52,69 51,69 51,71 50,71 50,73 49,73 49,74 48,74 48,75 47,75 47,76 46,76 46,77 44,77 44,78 42,78 42,79 38,79 38,80 16,80 16,79 12,79 12,78 10,78 10,77 8,77 8,76 6,76 6,75 5,75 5,73 4,73 4,72 3,72 3,70 2,70 2,37 1,37 1,36 0,36 0,31 1,31 1,29 2,29 2,28 3,28 3,27 4,27 4,26 5,26 5,25 7,25 7,24 9,24 9,23 12,23 12,22 17,22 17,21 18,21 18,20 17,20 17,16 18,16 18,14 20,14 20,13 22,13 22,12 23,12 23,11 22,11 22,10 21,10 21,9 20,9 20,8 21,8 21,6Z\"/></svg>", "supplyFood": "<svg viewBox=\"0 0 65 64\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M25,0 42,0 42,1 49,1 49,2 53,2 53,3 56,3 56,4 58,4 58,5 60,5 60,6 61,6 61,7 63,7 63,9 64,9 64,10 65,10 65,18 64,18 64,48 65,48 65,54 64,54 64,55 63,55 63,56 62,56 62,57 61,57 61,58 59,58 59,59 57,59 57,60 55,60 55,61 52,61 52,62 46,62 46,63 38,63 38,64 34,64 34,63 18,63 18,62 13,62 13,61 10,61 10,60 7,60 7,59 5,59 5,58 3,58 3,57 2,57 2,56 1,56 1,55 0,55 0,48 1,48 1,18 0,18 0,10 1,10 1,9 2,9 2,8 3,8 3,7 5,7 5,6 7,6 7,5 9,5 9,4 11,4 11,3 15,3 15,2 18,2 18,1 25,1 25,0Z\"/></svg>", "supplyCan": "<svg viewBox=\"0 0 71 62\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M29,0 46,0 46,1 54,1 54,2 58,2 58,3 61,3 61,4 63,4 63,5 65,5 65,6 67,6 67,7 68,7 68,9 69,9 69,10 70,10 70,11 71,11 71,19 70,19 70,45 71,45 71,52 70,52 70,54 68,54 68,55 67,55 67,56 66,56 66,57 64,57 64,58 61,58 61,59 59,59 59,60 54,60 54,61 46,61 46,62 23,62 23,61 14,61 14,60 11,60 11,59 8,59 8,58 6,58 6,57 4,57 4,56 3,56 3,55 2,55 2,54 1,54 1,52 0,52 0,47 1,47 1,18 0,18 0,12 1,12 1,11 2,11 2,9 3,9 3,8 5,8 5,7 6,7 6,6 8,6 8,5 10,5 10,4 13,4 13,3 16,3 16,2 22,2 22,1 29,1 29,0Z\"/></svg>", "supplyCandle": "<svg viewBox=\"0 0 147 269\" aria-hidden=\"true\"><path stroke-width=\"4\" d=\"M54,8 57,8 59,12 64,10 77,11 78,43 82,74 88,70 100,69 111,72 121,71 135,75 143,83 142,89 125,90 121,98 116,102 122,181 125,194 125,221 128,230 127,238 122,244 109,251 92,257 73,260 35,258 25,253 22,249 23,227 19,194 16,133 15,121 11,114 20,104 34,99 45,98 43,49 39,47 39,18 48,12 55,12Z\"/></svg>", "supplyModule": "<svg viewBox=\"0 0 80 64\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M7,0 25,0 25,1 26,1 26,2 33,2 33,1 34,1 34,0 53,0 53,1 63,1 63,0 74,0 74,1 76,1 76,2 77,2 77,3 78,3 78,4 79,4 79,7 80,7 80,25 79,25 79,38 80,38 80,61 79,61 79,62 78,62 78,63 77,63 77,64 66,64 66,63 60,63 60,64 43,64 43,63 23,63 23,64 4,64 4,63 3,63 3,62 2,62 2,61 1,61 1,57 0,57 0,38 1,38 1,30 0,30 0,9 1,9 1,6 2,6 2,4 3,4 3,3 5,3 5,2 6,2 6,1 7,1 7,0Z\"/></svg>", "supplyCoin": "<svg viewBox=\"0 0 72 74\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M30,0 44,0 44,1 47,1 47,2 50,2 50,3 52,3 52,4 54,4 54,5 55,5 55,6 57,6 57,7 58,7 58,8 59,8 59,9 60,9 60,10 61,10 61,11 62,11 62,12 63,12 63,13 64,13 64,14 65,14 65,16 66,16 66,17 67,17 67,19 68,19 68,20 69,20 69,23 70,23 70,26 71,26 71,30 72,30 72,44 71,44 71,48 70,48 70,51 69,51 69,54 68,54 68,56 67,56 67,57 66,57 66,59 65,59 65,60 64,60 64,61 63,61 63,62 62,62 62,63 61,63 61,64 60,64 60,65 59,65 59,66 58,66 58,67 57,67 57,68 55,68 55,69 53,69 53,70 51,70 51,71 49,71 49,72 45,72 45,73 40,73 40,74 33,74 33,73 28,73 28,72 24,72 24,71 21,71 21,70 20,70 20,69 18,69 18,68 16,68 16,67 15,67 15,66 13,66 13,65 12,65 12,64 11,64 11,63 10,63 10,62 9,62 9,61 8,61 8,60 7,60 7,58 6,58 6,57 5,57 5,55 4,55 4,53 3,53 3,51 2,51 2,48 1,48 1,44 0,44 0,31 1,31 1,27 2,27 2,24 3,24 3,22 4,22 4,20 5,20 5,18 6,18 6,16 7,16 7,15 8,15 8,14 9,14 9,13 10,13 10,11 11,11 11,10 12,10 12,9 14,9 14,8 15,8 15,7 16,7 16,6 18,6 18,5 19,5 19,4 21,4 21,3 24,3 24,2 26,2 26,1 30,1 30,0Z\"/></svg>"};
+      const silhouettes = {"supplyCoffee":"<svg viewBox=\"0 0 67 80\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M21,6 22,6 22,7 23,7 23,8 24,8 24,9 25,9 25,10 26,10 26,14 25,14 25,15 24,15 24,16 22,16 22,17 21,17 21,19 20,19 20,20 21,20 21,21 32,21 32,22 33,22 33,21 34,21 34,17 35,17 35,16 36,16 36,15 37,15 37,14 38,14 38,13 39,13 39,12 40,12 40,9 41,9 41,10 42,10 42,11 43,11 43,14 42,14 42,15 41,15 41,16 40,16 40,17 38,17 38,18 37,18 37,22 42,22 42,23 45,23 45,24 47,24 47,25 49,25 49,26 50,26 50,27 51,27 51,28 52,28 52,30 53,30 53,34 61,34 61,35 62,35 62,36 64,36 64,37 65,37 65,39 66,39 66,42 67,42 67,56 66,56 66,60 65,60 65,62 64,62 64,64 63,64 63,65 62,65 62,66 60,66 60,67 57,67 57,68 52,68 52,69 51,69 51,71 50,71 50,73 49,73 49,74 48,74 48,75 47,75 47,76 46,76 46,77 44,77 44,78 42,78 42,79 38,79 38,80 16,80 16,79 12,79 12,78 10,78 10,77 8,77 8,76 6,76 6,75 5,75 5,73 4,73 4,72 3,72 3,70 2,70 2,37 1,37 1,36 0,36 0,31 1,31 1,29 2,29 2,28 3,28 3,27 4,27 4,26 5,26 5,25 7,25 7,24 9,24 9,23 12,23 12,22 17,22 17,21 18,21 18,20 17,20 17,16 18,16 18,14 20,14 20,13 22,13 22,12 23,12 23,11 22,11 22,10 21,10 21,9 20,9 20,8 21,8 21,6Z\"/></svg>","supplyFood":"<svg viewBox=\"0 0 65 64\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M25,0 42,0 42,1 49,1 49,2 53,2 53,3 56,3 56,4 58,4 58,5 60,5 60,6 61,6 61,7 63,7 63,9 64,9 64,10 65,10 65,18 64,18 64,48 65,48 65,54 64,54 64,55 63,55 63,56 62,56 62,57 61,57 61,58 59,58 59,59 57,59 57,60 55,60 55,61 52,61 52,62 46,62 46,63 38,63 38,64 34,64 34,63 18,63 18,62 13,62 13,61 10,61 10,60 7,60 7,59 5,59 5,58 3,58 3,57 2,57 2,56 1,56 1,55 0,55 0,48 1,48 1,18 0,18 0,10 1,10 1,9 2,9 2,8 3,8 3,7 5,7 5,6 7,6 7,5 9,5 9,4 11,4 11,3 15,3 15,2 18,2 18,1 25,1 25,0Z\"/></svg>","supplyCan":"<svg viewBox=\"0 0 71 62\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M29,0 46,0 46,1 54,1 54,2 58,2 58,3 61,3 61,4 63,4 63,5 65,5 65,6 67,6 67,7 68,7 68,9 69,9 69,10 70,10 70,11 71,11 71,19 70,19 70,45 71,45 71,52 70,52 70,54 68,54 68,55 67,55 67,56 66,56 66,57 64,57 64,58 61,58 61,59 59,59 59,60 54,60 54,61 46,61 46,62 23,62 23,61 14,61 14,60 11,60 11,59 8,59 8,58 6,58 6,57 4,57 4,56 3,56 3,55 2,55 2,54 1,54 1,52 0,52 0,47 1,47 1,18 0,18 0,12 1,12 1,11 2,11 2,9 3,9 3,8 5,8 5,7 6,7 6,6 8,6 8,5 10,5 10,4 13,4 13,3 16,3 16,2 22,2 22,1 29,1 29,0Z\"/></svg>","supplyCandle":"<svg viewBox=\"0 0 147 269\" aria-hidden=\"true\"><path stroke-width=\"4\" d=\"M54,8 57,8 59,12 64,10 77,11 78,43 82,74 88,70 100,69 111,72 121,71 135,75 143,83 142,89 125,90 121,98 116,102 122,181 125,194 125,221 128,230 127,238 122,244 109,251 92,257 73,260 35,258 25,253 22,249 23,227 19,194 16,133 15,121 11,114 20,104 34,99 45,98 43,49 39,47 39,18 48,12 55,12Z\"/></svg>","supplyModule":"<svg viewBox=\"0 0 80 64\" aria-hidden=\"true\"><path stroke-width=\"1.7\" d=\"M7,0 25,0 25,1 26,1 26,2 33,2 33,1 34,1 34,0 53,0 53,1 63,1 63,0 74,0 74,1 76,1 76,2 77,2 77,3 78,3 78,4 79,4 79,7 80,7 80,25 79,25 79,38 80,38 80,61 79,61 79,62 78,62 78,63 77,63 77,64 66,64 66,63 60,63 60,64 43,64 43,63 23,63 23,64 4,64 4,63 3,63 3,62 2,62 2,61 1,61 1,57 0,57 0,38 1,38 1,30 0,30 0,9 1,9 1,6 2,6 2,4 3,4 3,3 5,3 5,2 6,2 6,1 7,1 7,0Z\"/></svg>"};
       const stock = [
         ["supplyCoffee", "Выпить кофе", () => +coffeeInStock, drinkCoffee],
         ["supplyFood", "Покормить кошку", () => varManager.instVars.CatFood, feedCat],
         ["supplyCan", "Съесть консервы", () => cansInStock, eatCanned],
         ["supplyCandle", "Зажечь свечу", () => candlesInStock, lightCandle],
         ["supplyModule", "Установить модуль", () => modulesInStock, installModule],
-        ["supplyCoin", "Монета смерти", () => +coinOwned, useCoin],
       ].map(([type,label,count,use]) => {
         const sprite=getOne(type);
         const key=make(root,"",()=>{
           const v=runtime.globalVars;
           if(v.roomSelect!==1 || v.isTransitioning===1 || v.shopOpen===1 ||
-            overlay || isGameOver || coinBusy || count()<=0 || !sprite.isVisible) return;
+            overlay || isGameOver || count()<=0 || !sprite.isVisible) return;
           use();
           syncSupplies();
         });
@@ -2007,11 +2146,15 @@ RAULE ECHO — студенческий игровой проект, созда�
         key.hidden=true;
         return {key,sprite,label,count,caption,lastCount:-1};
       });
-      const casters=[...stock.map(item=>item.sprite),station,monitor,mapButton,listButton];
+      // Кадр тени №5 принадлежит талисману на столе, а не расходникам.
+      const talisman=getOne("supplyCoin");
+      const casters=[...stock.map(item=>item.sprite),talisman,station,monitor,mapButton,listButton];
       const shadows=getAll("propShade");
       function syncSupplies(){
         const v=runtime.globalVars;
-        const active=v.roomSelect===1 && !overlay && !isGameOver && !coinBusy &&
+        const onDesk=coinOwned && v.roomSelect!==1 && v.shopOpen!==1 && !isGameOver;
+        if(talisman && talisman.isVisible!==onDesk)talisman.isVisible=onDesk;
+        const active=v.roomSelect===1 && !overlay && !isGameOver &&
           v.shopOpen!==1 && v.isTransitioning!==1;
         for(const item of stock){
           const {sprite,key,caption,label}=item;
@@ -2189,7 +2332,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         const v=runtime.globalVars;
         const turning=v.isTransitioning===1;
         if(turning)notice.hidden=true;
-        root.hidden=(!!overlay && overlay!=="settings")||isGameOver||coinBusy||v.shopOpen===1;
+        root.hidden=(!!overlay && overlay!=="settings" && overlay!=="exit")||isGameOver||v.shopOpen===1;
         if(root.hidden)return;
         const rear=v.roomSelect===1;
         root.classList.toggle("rear",rear);
@@ -2252,6 +2395,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         });
       }
       return {ready,sync,syncSupplies,updateFrequency,notify,remove(){
+        window.removeEventListener("keydown",exitKeys,true);
         terminal?.destroy();
         root.remove();
       }};
@@ -2370,7 +2514,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         const personIndex = (callNumber - 1) % shiftPersons.length;
         currentPerson = shiftPersons[personIndex];
         currentSpeaker = getSpeaker(currentPerson);
-        if (currentPerson.isEcho) applyEchoMemory(currentPerson, echoMemory, generatorData);
+        if (currentPerson.isEcho) applyEchoMemory(currentPerson, echoMemory, generatorData, shiftPersons.slice(0, personIndex));
 
         // Частота не меняется: следующий сигнал игрок ищет с текущего значения.
         if (currentPerson.isEcho) varManager.instVars.EchoTalks += 1;
@@ -2414,6 +2558,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         }
       } else if (index === 1) {
         deviceText = realPerson.voiceAnalysis || "Речь содержит отдельные изменения темпа и громкости.";
+        exposeCatMistakes(["voice"]);
       } else if (index === 2) {
         const realWeather = (realPerson.fax?.arrivalWeather || realPerson.weather || "").toLowerCase();
         deviceText = `Радар показывает: ${realWeather} в районе конечного пункта.`;
@@ -2458,7 +2603,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         price: CAN_PRICE, max: CAN_MAX, bought: () => cansInStock, buy: buyCanned },
       { title: "Свеча", desc: "Восстанавливает энергию и защищает от темноты.", art: 3,
         price: CANDLE_PRICE, max: CANDLE_MAX, bought: () => candlesInStock, buy: buyCandle },
-      { title: "Монета смерти", desc: "Случайный предмет с непредсказуемым исходом.", art: 5,
+      { title: "Монета смерти", desc: "Ваш талисман. В конце смены спасёт… Или убьёт…", art: 5,
         price: COIN_PRICE, max: 1, bought: () => +coinPurchased, buy: buyCoin },
       { title: "Модуль анализатора шума", desc: "Установите в задней комнате. Даёт 2 запуска анализатора.", art: 4,
         price: MODULE_PRICE, max: MODULE_MAX, bought: () => modulesBought, buy: buyModule },
@@ -2861,23 +3006,38 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
     };
 
-    // Собираем статистику заранее: отдельный END_LAYOUT получит её через endScreenStats.
+    // Учитываем и первый сигнал. EchoTalks в старых сохранениях мог его пропустить.
+    function shiftResults(values, completedShift) {
+      const courierCount = shiftPersons.filter(p => !p.isEcho).length;
+      const success = values.CouriersArrived === courierCount &&
+        values.CouriersLost === 0 && values.ZonesLost === 0;
+      return {
+        completedShift,
+        Status: completedShift ? (success ? "Успех" : "Провал") :
+          (values.Energy <= 0 ? "Смерть" : "Провал"),
+        CourierCount: courierCount,
+        CouriersArrived: values.CouriersArrived,
+        CouriersLost: values.CouriersLost,
+        ZonesLost: values.ZonesLost,
+        EchoTalks: completedShift ? shiftPersons.length - courierCount : values.EchoTalks,
+        EnergySpent: values.EnergySpent,
+      };
+    }
+
     function openEndScreen() {
       if (runtime.layout.name !== GAME_LAYOUT) return;
-      endScreenStats = {
-        Status: varManager.instVars.Energy <= 0 ? "Смерть" : (callNumber >= 10 && decisionPending && varManager.instVars.CouriersLost === 0 && varManager.instVars.ZonesLost === 0 && varManager.instVars.CouriersArrived === shiftPersons.filter(p => !p.isEcho).length ? "Победа" : "Провал"),
-        CouriersArrived: varManager.instVars.CouriersArrived,
-        CouriersLost: varManager.instVars.CouriersLost,
-        ZonesLost: varManager.instVars.ZonesLost,
-        EchoTalks: varManager.instVars.EchoTalks,
-        EnergySpent: varManager.instVars.EnergySpent,
-      };
+      // Если штраф за последний ответ израсходовал остаток энергии,
+      // все десять решений уже приняты и смена завершена.
+      const completed = callNumber === 10 && decisionPending;
+      endScreenStats = completed && coinOwned
+        ? { coinSide: rollCoin() }
+        : shiftResults(varManager.instVars, completed);
       runtime.goToLayout(END_LAYOUT);
     }
     const closeEndScreen = noop;
 
     // ------------------------------------------------------------------------
-    // Карта местности, монета смерти и кнопки поверх игрового canvas
+    // Карта местности и кнопки поверх игрового canvas
     // ------------------------------------------------------------------------
     let mapModal = null;
     function closeMap() {
@@ -2885,7 +3045,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       mapModal?.remove(); mapModal = null; overlay = null; updateCatUI(); renderDialog();
     }
     function openMap() {
-      if (listPanel.isVisible || overlay || isGameOver || coinBusy || runtime.globalVars.shopOpen === 1 || runtime.globalVars.isTransitioning === 1) return;
+      if (listPanel.isVisible || overlay || isGameOver || runtime.globalVars.shopOpen === 1 || runtime.globalVars.isTransitioning === 1) return;
       playClick(); overlay = "map";
       const modal = document.createElement("div"); mapModal = modal;
       Object.assign(modal.style,{position:"fixed",inset:"0",zIndex:"1000000",background:"rgba(0,0,0,.94)"});
@@ -2901,29 +3061,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       Promise.resolve(runtime.assets.getProjectFileUrl("terrain-map.jpg")).then(url=>{if(mapModal===modal) img.src=url;}).catch(()=>{img.alt="Не удалось загрузить карту";});
     }
     function mapEscape(e) { if(e.key === "Escape" && overlay === "map") { e.preventDefault(); closeMap(); } }
-    // Итог броска: 60% — неудача, 10% — секретная концовка, 30% — полная энергия.
-    async function useCoin() {
-      if (!coinOwned || coinBusy || isGameOver || overlay || runtime.globalVars.shopOpen === 1 || runtime.globalVars.isTransitioning === 1) return;
-      coinBusy = true; coinOwned = false; desk?.syncSupplies(); playClick();
-      const roll = Math.random();
-      if (roll >= .7) {
-        varManager.instVars.Energy = MAX_ENERGY; updateEnergyUI();
-        showNotice("Монета восстановила всю энергию.");
-        await saveCheckpoint("action"); coinBusy = false; return;
-      }
-      isGameOver = true; clearTimeout(handshakeTimer); clearTimeout(nextCallTimer);
-      try { await storageOperation(deleteCheckpoint); }
-      catch(e) { console.error(e); showNotice("Не удалось удалить сохранение",true); }
-      loadForNextGame = null;
-      if (roll >= .6) {
-        endScreenStats = { Status: "Секретная концовка", CoinSecret: true };
-        runtime.goToLayout(END_LAYOUT);
-      } else {
-        endScreenStats = null; runtime.goToLayout(MENU_LAYOUT);
-        // В браузере закрытие вкладки может быть запрещено.
-        try { window.close(); } catch(e) {}
-      }
-    }
     if (typeof document !== "undefined" && !runtime.isInWorker) {
       document.addEventListener("keydown",mapEscape);
     }
@@ -2978,6 +3115,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       deviceChatHistory.length = 0;
       dialogTab = "radio";
       renderDialog();
+      if (coinOwned && callNumber === 10) rollCoin();
       void saveCheckpoint("action");
       if (varManager.instVars.Energy <= 0) { handleEnergyDepleted(); return; }
 
@@ -2992,7 +3130,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       }
     }
 
-    // Оба ошибочных решения применяют один и тот же штраф энергии.
+    // Разговор с Эхом расходует энергию при любом решении.
     function applyDecisionPenalty() {
       const askedCount = questionsAsked.filter(Boolean).length;
       const penalty = 1 + Math.floor(askedCount / 2);
@@ -3057,7 +3195,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     let leavingToMenu = false;
     async function saveAndReturnToMenu() {
       const v = runtime.globalVars;
-      if (leavingToMenu || overlay || isGameOver || coinBusy || v.shopOpen === 1 || v.isTransitioning === 1) return;
+      if (leavingToMenu || (overlay && overlay !== "exit") || isGameOver || v.shopOpen === 1 || v.isTransitioning === 1) return;
       leavingToMenu = true;
       if (settingsButton) settingsButton.isEnabled = false;
       stopRadioHold();
@@ -3077,7 +3215,9 @@ RAULE ECHO — студенческий игровой проект, созда�
         if (settingsButton) settingsButton.isEnabled = true;
       }
     }
-    settingsButton?.addEventListener("click", saveAndReturnToMenu);
+    settingsButton?.addEventListener("click", () => {
+      if (runtime.globalVars.roomSelect === 1) void saveAndReturnToMenu();
+    });
 
     if (endTempButton)
       endTempButton.addEventListener("click", () => {
@@ -3132,6 +3272,12 @@ RAULE ECHO — студенческий игровой проект, созда�
         if (turnFinished) turnTargetRoom = null;
       }
       wasTurning = turning;
+
+      if (settingsButton) {
+        const v = runtime.globalVars;
+        const visible = v.roomSelect === 1 && !turning && !overlay && v.shopOpen !== 1 && !isGameOver;
+        if (settingsButton.isVisible !== visible) settingsButton.isVisible = visible;
+      }
 
       if (runtime.globalVars.shopOpen === 1) centerPartsOnScreen(shopParts);
 
@@ -3223,7 +3369,7 @@ RAULE ECHO — студенческий игровой проект, созда�
 
     function buyCoin() {
       shopExitConfirmed = false;
-      if (runtime.globalVars.shopOpen !== 1 || coinBusy) return;
+      if (runtime.globalVars.shopOpen !== 1) return;
       if (coinPurchased) { showShopMessage("Монета уже приобретена"); return; }
       if (varManager.instVars.Credits < COIN_PRICE) { showShopMessage("Не хватает талонов"); return; }
       varManager.instVars.Credits -= COIN_PRICE; coinPurchased = true; coinOwned = true;
@@ -3284,7 +3430,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       if (runtime.globalVars.shopOpen === 1) {
         requestCloseShop();
       } else if (dialogTab === "decision" && runtime.globalVars.roomSelect !== 1 &&
-                 runtime.globalVars.isTransitioning !== 1 && !coinBusy && !isGameOver) {
+                 runtime.globalVars.isTransitioning !== 1 && !isGameOver) {
         showRadioPage("radio");
       }
     });
@@ -3464,7 +3610,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     }
 
     function openChecklist() {
-      if (overlay || isGameOver || coinBusy || listPanel.isVisible ||
+      if (overlay || isGameOver || listPanel.isVisible ||
           runtime.globalVars.roomSelect === 1 || runtime.globalVars.shopOpen === 1 ||
           runtime.globalVars.isTransitioning === 1) return;
       playSound("openList");
@@ -3616,7 +3762,7 @@ RAULE ECHO — студенческий игровой проект, созда�
         variables,
         roomSelect: runtime.globalVars.roomSelect === 1 ? 1 : 0,
         inventory: {
-          coffeeInStock, coinOwned, coinPurchased, modulesBought, modulesInStock, lastModuleSignal, noiseRemaining,
+          coffeeInStock, coinOwned, coinPurchased, coinSide, modulesBought, modulesInStock, lastModuleSignal, noiseRemaining,
           cansInStock,
           candlesInStock,
           catFood: varManager.instVars.CatFood,
@@ -3721,7 +3867,7 @@ RAULE ECHO — студенческий игровой проект, созда�
     let radioHold = null;
     function canTuneHeldRadio() {
       return !isGameOver && !firstCallSoundPending && !decisionPending &&
-        radioPhase === "search" && !overlay && !coinBusy &&
+        radioPhase === "search" && !overlay &&
         runtime.globalVars.shopOpen !== 1 && runtime.globalVars.isTransitioning !== 1 &&
         runtime.globalVars.roomSelect !== 1;
     }
@@ -3895,9 +4041,18 @@ RAULE ECHO — студенческий игровой проект, созда�
         varManager.instVars.Energy = 0;
         updateEnergyUI();
         handleEnergyDepleted();
-      } else if (kind === "secret") {
+      } else if (kind === "eye" || kind === "skull") {
         isGameOver = true;
-        endScreenStats = { Status: "Секретная концовка", CoinSecret: true };
+        endScreenStats = { coinSide: kind, preview: true };
+        runtime.goToLayout(END_LAYOUT);
+      } else if (kind === "win" || kind === "loss") {
+        isGameOver = true;
+        const lost = kind === "loss" ? 1 : 0;
+        const arrived = shiftPersons.filter(person => !person.isEcho).length - lost;
+        endScreenStats = shiftResults({
+          ...varManager.instVars, CouriersArrived: arrived, CouriersLost: lost, ZonesLost: 0,
+        }, true);
+        endScreenStats.preview = true;
         runtime.goToLayout(END_LAYOUT);
       } else {
         openEndScreen();
@@ -4019,9 +4174,11 @@ RAULE ECHO — студенческий игровой проект, созда�
         debugRefreshUI();
       });
       addButton("Следующий звонок (без настройки частоты)", debugSkipCall);
-      addButton("Кат-сцена: итоги смены", () => debugPlayEnding("results"));
-      addButton("Кат-сцена: смерть", () => debugPlayEnding("death"));
-      addButton("Кат-сцена: секретная концовка", () => debugPlayEnding("secret"));
+      addButton("Итоги смены: успех", () => debugPlayEnding("win"));
+      addButton("Итоги смены: провал", () => debugPlayEnding("loss"));
+      addButton("Кат-сцена: плохая концовка", () => debugPlayEnding("death"));
+      addButton("Монета смерти: череп", () => debugPlayEnding("skull"));
+      addButton("Монета смерти: глаз", () => debugPlayEnding("eye"));
       addButton("Скрыть информацию / очистить панель", () => {
         debugInfo.textContent = "";
         debugInfo.style.display = "none";

@@ -47,6 +47,11 @@ function svgImage(width, height, contents) {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
+// Та же пиксельная надпись, что на мониторе главного меню.
+export function terminalWord(text, color) {
+  return svgImage(text.length * 6 - 1, 7, pixels(text, 0, 0, 1, color));
+}
+
 function labelImage(text, selected) {
   const ink = selected ? "#edffd3" : "#afff94";
   const indicator = selected

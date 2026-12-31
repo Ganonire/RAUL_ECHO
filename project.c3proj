@@ -925,6 +925,118 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "prologue-01-after.gif",
+					"type": "image/gif",
+					"sid": 547583990621870,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "prologue-02-courier.gif",
+					"type": "image/gif",
+					"sid": 547583990621871,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "prologue-03-echo.gif",
+					"type": "image/gif",
+					"sid": 547583990621872,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "prologue-04-mayak.gif",
+					"type": "image/gif",
+					"sid": 547583990621873,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bad-end-01-sleep.gif",
+					"type": "image/gif",
+					"sid": 633875941705630,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bad-end-02-echo.gif",
+					"type": "image/gif",
+					"sid": 633875941705631,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bad-end-03-r01.gif",
+					"type": "image/gif",
+					"sid": 633875941705632,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "shift-terminal.png",
+					"type": "image/png",
+					"sid": 633875941705640,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "shift-win.gif",
+					"type": "image/gif",
+					"sid": 633875941705641,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "shift-loss.gif",
+					"type": "image/gif",
+					"sid": 633875941705642,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "coin-spin.png",
+					"type": "image/png",
+					"sid": 633875941705650,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "coin-death.gif",
+					"type": "image/gif",
+					"sid": 633875941705651,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "coin-tank.gif",
+					"type": "image/gif",
+					"sid": 633875941705652,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "coin-awake.gif",
+					"type": "image/gif",
+					"sid": 633875941705653,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
