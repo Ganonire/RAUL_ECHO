@@ -204,6 +204,102 @@
       },
       "audibility": 0.9,
       "analyzer_group": "precipitation"
+    },
+    {
+      "id": "leaf_rustle",
+      "name": "шорох листьев",
+      "category": "nature",
+      "description": "Листва шумит под порывами ветра.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.75,
+      "analyzer_group": "background"
+    },
+    {
+      "id": "crow_calls",
+      "name": "карканье ворон",
+      "category": "animals",
+      "description": "Вороны перекликаются над лесом или свалкой.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.55,
+      "analyzer_group": "background"
+    },
+    {
+      "id": "fire_crackle",
+      "name": "треск огня",
+      "category": "fire",
+      "description": "Горит небольшой костёр или тлеют отходы.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.7,
+      "analyzer_group": "background"
+    },
+    {
+      "id": "water_lapping",
+      "name": "плеск воды",
+      "category": "water",
+      "description": "Вода плещется о борт затопленной баржи или берег.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.8,
+      "analyzer_group": "background"
+    },
+    {
+      "id": "loose_sheet",
+      "name": "хлопки листового металла",
+      "category": "metal",
+      "description": "Незакреплённый лист металла хлопает на ветру.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.75,
+      "analyzer_group": "background"
+    },
+    {
+      "id": "distant_engine",
+      "name": "гул двигателя вдали",
+      "category": "machinery",
+      "description": "Вдали работает двигатель транспорта или генератора.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.65,
+      "analyzer_group": "engine"
+    },
+    {
+      "id": "chain_rattle",
+      "name": "дребезг цепи",
+      "category": "metal",
+      "description": "Незакреплённая цепь бьётся о металлическую опору.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.7,
+      "analyzer_group": "background"
+    },
+    {
+      "id": "branch_snap",
+      "name": "треск веток",
+      "category": "wood",
+      "description": "Под ногами или под ветром ломаются сухие ветки.",
+      "weather_sensitivity": {
+        "wind": 0.5,
+        "rain": 0.1
+      },
+      "audibility": 0.6,
+      "analyzer_group": "background"
     }
   ]
 }

@@ -4,7 +4,9 @@
     "points_per_route": 2,
     "first_point_role": "start",
     "second_point_role": "end",
-    "intermediate_points_allowed": false
+    "intermediate_points_allowed": false,
+    "allow_same_start_and_end": false,
+    "generated_from_all_locations": true
   },
   "routes": [
     {
@@ -18,13 +20,13 @@
       "end": "tunnel"
     },
     {
-      "id": "r_quarry_tunnel",
-      "start": "quarry",
-      "end": "tunnel"
+      "id": "r_old_bridge_sector_2",
+      "start": "old_bridge",
+      "end": "sector_2"
     },
     {
-      "id": "r_sector2_control",
-      "start": "sector_2",
+      "id": "r_old_bridge_control_post",
+      "start": "old_bridge",
       "end": "control_post"
     },
     {
@@ -33,44 +35,2079 @@
       "end": "cps"
     },
     {
+      "id": "r_old_bridge_radio_mayak",
+      "start": "old_bridge",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_old_bridge_sector_4",
+      "start": "old_bridge",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_old_bridge_sector_3",
+      "start": "old_bridge",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_old_bridge_ridge",
+      "start": "old_bridge",
+      "end": "ridge"
+    },
+    {
+      "id": "r_old_bridge_sector_1",
+      "start": "old_bridge",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_old_bridge_forest_massif",
+      "start": "old_bridge",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_old_bridge_dead_forest",
+      "start": "old_bridge",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_old_bridge_landfill",
+      "start": "old_bridge",
+      "end": "landfill"
+    },
+    {
+      "id": "r_old_bridge_marsh",
+      "start": "old_bridge",
+      "end": "marsh"
+    },
+    {
+      "id": "r_old_bridge_barge",
+      "start": "old_bridge",
+      "end": "barge"
+    },
+    {
+      "id": "r_old_bridge_railway",
+      "start": "old_bridge",
+      "end": "railway"
+    },
+    {
+      "id": "r_old_bridge_broken_bridge",
+      "start": "old_bridge",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_old_bridge_canyons",
+      "start": "old_bridge",
+      "end": "canyons"
+    },
+    {
+      "id": "r_old_bridge_chemical_burial",
+      "start": "old_bridge",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_old_bridge_relay",
+      "start": "old_bridge",
+      "end": "relay"
+    },
+    {
+      "id": "r_quarry_old_bridge",
+      "start": "quarry",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_quarry_tunnel",
+      "start": "quarry",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_quarry_sector_2",
+      "start": "quarry",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_quarry_control_post",
+      "start": "quarry",
+      "end": "control_post"
+    },
+    {
+      "id": "r_quarry_cps",
+      "start": "quarry",
+      "end": "cps"
+    },
+    {
+      "id": "r_quarry_radio_mayak",
+      "start": "quarry",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_quarry_sector_4",
+      "start": "quarry",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_quarry_sector_3",
+      "start": "quarry",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_quarry_ridge",
+      "start": "quarry",
+      "end": "ridge"
+    },
+    {
+      "id": "r_quarry_sector_1",
+      "start": "quarry",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_quarry_forest_massif",
+      "start": "quarry",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_quarry_dead_forest",
+      "start": "quarry",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_quarry_landfill",
+      "start": "quarry",
+      "end": "landfill"
+    },
+    {
+      "id": "r_quarry_marsh",
+      "start": "quarry",
+      "end": "marsh"
+    },
+    {
+      "id": "r_quarry_barge",
+      "start": "quarry",
+      "end": "barge"
+    },
+    {
+      "id": "r_quarry_railway",
+      "start": "quarry",
+      "end": "railway"
+    },
+    {
+      "id": "r_quarry_broken_bridge",
+      "start": "quarry",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_quarry_canyons",
+      "start": "quarry",
+      "end": "canyons"
+    },
+    {
+      "id": "r_quarry_chemical_burial",
+      "start": "quarry",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_quarry_relay",
+      "start": "quarry",
+      "end": "relay"
+    },
+    {
+      "id": "r_tunnel_old_bridge",
+      "start": "tunnel",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_tunnel_quarry",
+      "start": "tunnel",
+      "end": "quarry"
+    },
+    {
+      "id": "r_tunnel_sector_2",
+      "start": "tunnel",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_tunnel_control_post",
+      "start": "tunnel",
+      "end": "control_post"
+    },
+    {
+      "id": "r_tunnel_cps",
+      "start": "tunnel",
+      "end": "cps"
+    },
+    {
+      "id": "r_tunnel_radio_mayak",
+      "start": "tunnel",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_tunnel_sector_4",
+      "start": "tunnel",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_tunnel_sector_3",
+      "start": "tunnel",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_tunnel_ridge",
+      "start": "tunnel",
+      "end": "ridge"
+    },
+    {
+      "id": "r_tunnel_sector_1",
+      "start": "tunnel",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_tunnel_forest_massif",
+      "start": "tunnel",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_tunnel_dead_forest",
+      "start": "tunnel",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_tunnel_landfill",
+      "start": "tunnel",
+      "end": "landfill"
+    },
+    {
+      "id": "r_tunnel_marsh",
+      "start": "tunnel",
+      "end": "marsh"
+    },
+    {
+      "id": "r_tunnel_barge",
+      "start": "tunnel",
+      "end": "barge"
+    },
+    {
+      "id": "r_tunnel_railway",
+      "start": "tunnel",
+      "end": "railway"
+    },
+    {
+      "id": "r_tunnel_broken_bridge",
+      "start": "tunnel",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_tunnel_canyons",
+      "start": "tunnel",
+      "end": "canyons"
+    },
+    {
+      "id": "r_tunnel_chemical_burial",
+      "start": "tunnel",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_tunnel_relay",
+      "start": "tunnel",
+      "end": "relay"
+    },
+    {
+      "id": "r_sector_2_old_bridge",
+      "start": "sector_2",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_sector_2_quarry",
+      "start": "sector_2",
+      "end": "quarry"
+    },
+    {
+      "id": "r_sector_2_tunnel",
+      "start": "sector_2",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_sector_2_control_post",
+      "start": "sector_2",
+      "end": "control_post"
+    },
+    {
+      "id": "r_sector_2_cps",
+      "start": "sector_2",
+      "end": "cps"
+    },
+    {
+      "id": "r_sector_2_radio_mayak",
+      "start": "sector_2",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_sector_2_sector_4",
+      "start": "sector_2",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_sector_2_sector_3",
+      "start": "sector_2",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_sector_2_ridge",
+      "start": "sector_2",
+      "end": "ridge"
+    },
+    {
+      "id": "r_sector_2_sector_1",
+      "start": "sector_2",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_sector_2_forest_massif",
+      "start": "sector_2",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_sector_2_dead_forest",
+      "start": "sector_2",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_sector_2_landfill",
+      "start": "sector_2",
+      "end": "landfill"
+    },
+    {
+      "id": "r_sector_2_marsh",
+      "start": "sector_2",
+      "end": "marsh"
+    },
+    {
+      "id": "r_sector_2_barge",
+      "start": "sector_2",
+      "end": "barge"
+    },
+    {
+      "id": "r_sector_2_railway",
+      "start": "sector_2",
+      "end": "railway"
+    },
+    {
+      "id": "r_sector_2_broken_bridge",
+      "start": "sector_2",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_sector_2_canyons",
+      "start": "sector_2",
+      "end": "canyons"
+    },
+    {
+      "id": "r_sector_2_chemical_burial",
+      "start": "sector_2",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_sector_2_relay",
+      "start": "sector_2",
+      "end": "relay"
+    },
+    {
+      "id": "r_control_post_old_bridge",
+      "start": "control_post",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_control_post_quarry",
+      "start": "control_post",
+      "end": "quarry"
+    },
+    {
+      "id": "r_control_post_tunnel",
+      "start": "control_post",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_control_post_sector_2",
+      "start": "control_post",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_control_post_cps",
+      "start": "control_post",
+      "end": "cps"
+    },
+    {
+      "id": "r_control_post_radio_mayak",
+      "start": "control_post",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_control_post_sector_4",
+      "start": "control_post",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_control_post_sector_3",
+      "start": "control_post",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_control_post_ridge",
+      "start": "control_post",
+      "end": "ridge"
+    },
+    {
+      "id": "r_control_post_sector_1",
+      "start": "control_post",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_control_post_forest_massif",
+      "start": "control_post",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_control_post_dead_forest",
+      "start": "control_post",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_control_post_landfill",
+      "start": "control_post",
+      "end": "landfill"
+    },
+    {
+      "id": "r_control_post_marsh",
+      "start": "control_post",
+      "end": "marsh"
+    },
+    {
+      "id": "r_control_post_barge",
+      "start": "control_post",
+      "end": "barge"
+    },
+    {
+      "id": "r_control_post_railway",
+      "start": "control_post",
+      "end": "railway"
+    },
+    {
+      "id": "r_control_post_broken_bridge",
+      "start": "control_post",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_control_post_canyons",
+      "start": "control_post",
+      "end": "canyons"
+    },
+    {
+      "id": "r_control_post_chemical_burial",
+      "start": "control_post",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_control_post_relay",
+      "start": "control_post",
+      "end": "relay"
+    },
+    {
+      "id": "r_cps_old_bridge",
+      "start": "cps",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_cps_quarry",
+      "start": "cps",
+      "end": "quarry"
+    },
+    {
       "id": "r_cps_tunnel",
       "start": "cps",
       "end": "tunnel"
     },
     {
-      "id": "r_cps_control",
+      "id": "r_cps_sector_2",
+      "start": "cps",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_cps_control_post",
       "start": "cps",
       "end": "control_post"
     },
     {
-      "id": "r_cps_mayak",
+      "id": "r_cps_radio_mayak",
       "start": "cps",
       "end": "radio_mayak"
     },
     {
-      "id": "r_control_sector4",
-      "start": "control_post",
+      "id": "r_cps_sector_4",
+      "start": "cps",
       "end": "sector_4"
     },
     {
-      "id": "r_mayak_sector4",
+      "id": "r_cps_sector_3",
+      "start": "cps",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_cps_ridge",
+      "start": "cps",
+      "end": "ridge"
+    },
+    {
+      "id": "r_cps_sector_1",
+      "start": "cps",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_cps_forest_massif",
+      "start": "cps",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_cps_dead_forest",
+      "start": "cps",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_cps_landfill",
+      "start": "cps",
+      "end": "landfill"
+    },
+    {
+      "id": "r_cps_marsh",
+      "start": "cps",
+      "end": "marsh"
+    },
+    {
+      "id": "r_cps_barge",
+      "start": "cps",
+      "end": "barge"
+    },
+    {
+      "id": "r_cps_railway",
+      "start": "cps",
+      "end": "railway"
+    },
+    {
+      "id": "r_cps_broken_bridge",
+      "start": "cps",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_cps_canyons",
+      "start": "cps",
+      "end": "canyons"
+    },
+    {
+      "id": "r_cps_chemical_burial",
+      "start": "cps",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_cps_relay",
+      "start": "cps",
+      "end": "relay"
+    },
+    {
+      "id": "r_radio_mayak_old_bridge",
       "start": "radio_mayak",
-      "end": "sector_4"
+      "end": "old_bridge"
     },
     {
-      "id": "r_mayak_control",
+      "id": "r_radio_mayak_quarry",
+      "start": "radio_mayak",
+      "end": "quarry"
+    },
+    {
+      "id": "r_radio_mayak_tunnel",
+      "start": "radio_mayak",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_radio_mayak_sector_2",
+      "start": "radio_mayak",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_radio_mayak_control_post",
       "start": "radio_mayak",
       "end": "control_post"
     },
     {
-      "id": "r_mayak_sector3",
+      "id": "r_radio_mayak_cps",
+      "start": "radio_mayak",
+      "end": "cps"
+    },
+    {
+      "id": "r_radio_mayak_sector_4",
+      "start": "radio_mayak",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_radio_mayak_sector_3",
       "start": "radio_mayak",
       "end": "sector_3"
     },
     {
-      "id": "r_sector3_tunnel",
+      "id": "r_radio_mayak_ridge",
+      "start": "radio_mayak",
+      "end": "ridge"
+    },
+    {
+      "id": "r_radio_mayak_sector_1",
+      "start": "radio_mayak",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_radio_mayak_forest_massif",
+      "start": "radio_mayak",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_radio_mayak_dead_forest",
+      "start": "radio_mayak",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_radio_mayak_landfill",
+      "start": "radio_mayak",
+      "end": "landfill"
+    },
+    {
+      "id": "r_radio_mayak_marsh",
+      "start": "radio_mayak",
+      "end": "marsh"
+    },
+    {
+      "id": "r_radio_mayak_barge",
+      "start": "radio_mayak",
+      "end": "barge"
+    },
+    {
+      "id": "r_radio_mayak_railway",
+      "start": "radio_mayak",
+      "end": "railway"
+    },
+    {
+      "id": "r_radio_mayak_broken_bridge",
+      "start": "radio_mayak",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_radio_mayak_canyons",
+      "start": "radio_mayak",
+      "end": "canyons"
+    },
+    {
+      "id": "r_radio_mayak_chemical_burial",
+      "start": "radio_mayak",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_radio_mayak_relay",
+      "start": "radio_mayak",
+      "end": "relay"
+    },
+    {
+      "id": "r_sector_4_old_bridge",
+      "start": "sector_4",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_sector_4_quarry",
+      "start": "sector_4",
+      "end": "quarry"
+    },
+    {
+      "id": "r_sector_4_tunnel",
+      "start": "sector_4",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_sector_4_sector_2",
+      "start": "sector_4",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_sector_4_control_post",
+      "start": "sector_4",
+      "end": "control_post"
+    },
+    {
+      "id": "r_sector_4_cps",
+      "start": "sector_4",
+      "end": "cps"
+    },
+    {
+      "id": "r_sector_4_radio_mayak",
+      "start": "sector_4",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_sector_4_sector_3",
+      "start": "sector_4",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_sector_4_ridge",
+      "start": "sector_4",
+      "end": "ridge"
+    },
+    {
+      "id": "r_sector_4_sector_1",
+      "start": "sector_4",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_sector_4_forest_massif",
+      "start": "sector_4",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_sector_4_dead_forest",
+      "start": "sector_4",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_sector_4_landfill",
+      "start": "sector_4",
+      "end": "landfill"
+    },
+    {
+      "id": "r_sector_4_marsh",
+      "start": "sector_4",
+      "end": "marsh"
+    },
+    {
+      "id": "r_sector_4_barge",
+      "start": "sector_4",
+      "end": "barge"
+    },
+    {
+      "id": "r_sector_4_railway",
+      "start": "sector_4",
+      "end": "railway"
+    },
+    {
+      "id": "r_sector_4_broken_bridge",
+      "start": "sector_4",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_sector_4_canyons",
+      "start": "sector_4",
+      "end": "canyons"
+    },
+    {
+      "id": "r_sector_4_chemical_burial",
+      "start": "sector_4",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_sector_4_relay",
+      "start": "sector_4",
+      "end": "relay"
+    },
+    {
+      "id": "r_sector_3_old_bridge",
+      "start": "sector_3",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_sector_3_quarry",
+      "start": "sector_3",
+      "end": "quarry"
+    },
+    {
+      "id": "r_sector_3_tunnel",
       "start": "sector_3",
       "end": "tunnel"
+    },
+    {
+      "id": "r_sector_3_sector_2",
+      "start": "sector_3",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_sector_3_control_post",
+      "start": "sector_3",
+      "end": "control_post"
+    },
+    {
+      "id": "r_sector_3_cps",
+      "start": "sector_3",
+      "end": "cps"
+    },
+    {
+      "id": "r_sector_3_radio_mayak",
+      "start": "sector_3",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_sector_3_sector_4",
+      "start": "sector_3",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_sector_3_ridge",
+      "start": "sector_3",
+      "end": "ridge"
+    },
+    {
+      "id": "r_sector_3_sector_1",
+      "start": "sector_3",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_sector_3_forest_massif",
+      "start": "sector_3",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_sector_3_dead_forest",
+      "start": "sector_3",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_sector_3_landfill",
+      "start": "sector_3",
+      "end": "landfill"
+    },
+    {
+      "id": "r_sector_3_marsh",
+      "start": "sector_3",
+      "end": "marsh"
+    },
+    {
+      "id": "r_sector_3_barge",
+      "start": "sector_3",
+      "end": "barge"
+    },
+    {
+      "id": "r_sector_3_railway",
+      "start": "sector_3",
+      "end": "railway"
+    },
+    {
+      "id": "r_sector_3_broken_bridge",
+      "start": "sector_3",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_sector_3_canyons",
+      "start": "sector_3",
+      "end": "canyons"
+    },
+    {
+      "id": "r_sector_3_chemical_burial",
+      "start": "sector_3",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_sector_3_relay",
+      "start": "sector_3",
+      "end": "relay"
+    },
+    {
+      "id": "r_ridge_old_bridge",
+      "start": "ridge",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_ridge_quarry",
+      "start": "ridge",
+      "end": "quarry"
+    },
+    {
+      "id": "r_ridge_tunnel",
+      "start": "ridge",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_ridge_sector_2",
+      "start": "ridge",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_ridge_control_post",
+      "start": "ridge",
+      "end": "control_post"
+    },
+    {
+      "id": "r_ridge_cps",
+      "start": "ridge",
+      "end": "cps"
+    },
+    {
+      "id": "r_ridge_radio_mayak",
+      "start": "ridge",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_ridge_sector_4",
+      "start": "ridge",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_ridge_sector_3",
+      "start": "ridge",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_ridge_sector_1",
+      "start": "ridge",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_ridge_forest_massif",
+      "start": "ridge",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_ridge_dead_forest",
+      "start": "ridge",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_ridge_landfill",
+      "start": "ridge",
+      "end": "landfill"
+    },
+    {
+      "id": "r_ridge_marsh",
+      "start": "ridge",
+      "end": "marsh"
+    },
+    {
+      "id": "r_ridge_barge",
+      "start": "ridge",
+      "end": "barge"
+    },
+    {
+      "id": "r_ridge_railway",
+      "start": "ridge",
+      "end": "railway"
+    },
+    {
+      "id": "r_ridge_broken_bridge",
+      "start": "ridge",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_ridge_canyons",
+      "start": "ridge",
+      "end": "canyons"
+    },
+    {
+      "id": "r_ridge_chemical_burial",
+      "start": "ridge",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_ridge_relay",
+      "start": "ridge",
+      "end": "relay"
+    },
+    {
+      "id": "r_sector_1_old_bridge",
+      "start": "sector_1",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_sector_1_quarry",
+      "start": "sector_1",
+      "end": "quarry"
+    },
+    {
+      "id": "r_sector_1_tunnel",
+      "start": "sector_1",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_sector_1_sector_2",
+      "start": "sector_1",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_sector_1_control_post",
+      "start": "sector_1",
+      "end": "control_post"
+    },
+    {
+      "id": "r_sector_1_cps",
+      "start": "sector_1",
+      "end": "cps"
+    },
+    {
+      "id": "r_sector_1_radio_mayak",
+      "start": "sector_1",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_sector_1_sector_4",
+      "start": "sector_1",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_sector_1_sector_3",
+      "start": "sector_1",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_sector_1_ridge",
+      "start": "sector_1",
+      "end": "ridge"
+    },
+    {
+      "id": "r_sector_1_forest_massif",
+      "start": "sector_1",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_sector_1_dead_forest",
+      "start": "sector_1",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_sector_1_landfill",
+      "start": "sector_1",
+      "end": "landfill"
+    },
+    {
+      "id": "r_sector_1_marsh",
+      "start": "sector_1",
+      "end": "marsh"
+    },
+    {
+      "id": "r_sector_1_barge",
+      "start": "sector_1",
+      "end": "barge"
+    },
+    {
+      "id": "r_sector_1_railway",
+      "start": "sector_1",
+      "end": "railway"
+    },
+    {
+      "id": "r_sector_1_broken_bridge",
+      "start": "sector_1",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_sector_1_canyons",
+      "start": "sector_1",
+      "end": "canyons"
+    },
+    {
+      "id": "r_sector_1_chemical_burial",
+      "start": "sector_1",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_sector_1_relay",
+      "start": "sector_1",
+      "end": "relay"
+    },
+    {
+      "id": "r_forest_massif_old_bridge",
+      "start": "forest_massif",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_forest_massif_quarry",
+      "start": "forest_massif",
+      "end": "quarry"
+    },
+    {
+      "id": "r_forest_massif_tunnel",
+      "start": "forest_massif",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_forest_massif_sector_2",
+      "start": "forest_massif",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_forest_massif_control_post",
+      "start": "forest_massif",
+      "end": "control_post"
+    },
+    {
+      "id": "r_forest_massif_cps",
+      "start": "forest_massif",
+      "end": "cps"
+    },
+    {
+      "id": "r_forest_massif_radio_mayak",
+      "start": "forest_massif",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_forest_massif_sector_4",
+      "start": "forest_massif",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_forest_massif_sector_3",
+      "start": "forest_massif",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_forest_massif_ridge",
+      "start": "forest_massif",
+      "end": "ridge"
+    },
+    {
+      "id": "r_forest_massif_sector_1",
+      "start": "forest_massif",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_forest_massif_dead_forest",
+      "start": "forest_massif",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_forest_massif_landfill",
+      "start": "forest_massif",
+      "end": "landfill"
+    },
+    {
+      "id": "r_forest_massif_marsh",
+      "start": "forest_massif",
+      "end": "marsh"
+    },
+    {
+      "id": "r_forest_massif_barge",
+      "start": "forest_massif",
+      "end": "barge"
+    },
+    {
+      "id": "r_forest_massif_railway",
+      "start": "forest_massif",
+      "end": "railway"
+    },
+    {
+      "id": "r_forest_massif_broken_bridge",
+      "start": "forest_massif",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_forest_massif_canyons",
+      "start": "forest_massif",
+      "end": "canyons"
+    },
+    {
+      "id": "r_forest_massif_chemical_burial",
+      "start": "forest_massif",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_forest_massif_relay",
+      "start": "forest_massif",
+      "end": "relay"
+    },
+    {
+      "id": "r_dead_forest_old_bridge",
+      "start": "dead_forest",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_dead_forest_quarry",
+      "start": "dead_forest",
+      "end": "quarry"
+    },
+    {
+      "id": "r_dead_forest_tunnel",
+      "start": "dead_forest",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_dead_forest_sector_2",
+      "start": "dead_forest",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_dead_forest_control_post",
+      "start": "dead_forest",
+      "end": "control_post"
+    },
+    {
+      "id": "r_dead_forest_cps",
+      "start": "dead_forest",
+      "end": "cps"
+    },
+    {
+      "id": "r_dead_forest_radio_mayak",
+      "start": "dead_forest",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_dead_forest_sector_4",
+      "start": "dead_forest",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_dead_forest_sector_3",
+      "start": "dead_forest",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_dead_forest_ridge",
+      "start": "dead_forest",
+      "end": "ridge"
+    },
+    {
+      "id": "r_dead_forest_sector_1",
+      "start": "dead_forest",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_dead_forest_forest_massif",
+      "start": "dead_forest",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_dead_forest_landfill",
+      "start": "dead_forest",
+      "end": "landfill"
+    },
+    {
+      "id": "r_dead_forest_marsh",
+      "start": "dead_forest",
+      "end": "marsh"
+    },
+    {
+      "id": "r_dead_forest_barge",
+      "start": "dead_forest",
+      "end": "barge"
+    },
+    {
+      "id": "r_dead_forest_railway",
+      "start": "dead_forest",
+      "end": "railway"
+    },
+    {
+      "id": "r_dead_forest_broken_bridge",
+      "start": "dead_forest",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_dead_forest_canyons",
+      "start": "dead_forest",
+      "end": "canyons"
+    },
+    {
+      "id": "r_dead_forest_chemical_burial",
+      "start": "dead_forest",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_dead_forest_relay",
+      "start": "dead_forest",
+      "end": "relay"
+    },
+    {
+      "id": "r_landfill_old_bridge",
+      "start": "landfill",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_landfill_quarry",
+      "start": "landfill",
+      "end": "quarry"
+    },
+    {
+      "id": "r_landfill_tunnel",
+      "start": "landfill",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_landfill_sector_2",
+      "start": "landfill",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_landfill_control_post",
+      "start": "landfill",
+      "end": "control_post"
+    },
+    {
+      "id": "r_landfill_cps",
+      "start": "landfill",
+      "end": "cps"
+    },
+    {
+      "id": "r_landfill_radio_mayak",
+      "start": "landfill",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_landfill_sector_4",
+      "start": "landfill",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_landfill_sector_3",
+      "start": "landfill",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_landfill_ridge",
+      "start": "landfill",
+      "end": "ridge"
+    },
+    {
+      "id": "r_landfill_sector_1",
+      "start": "landfill",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_landfill_forest_massif",
+      "start": "landfill",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_landfill_dead_forest",
+      "start": "landfill",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_landfill_marsh",
+      "start": "landfill",
+      "end": "marsh"
+    },
+    {
+      "id": "r_landfill_barge",
+      "start": "landfill",
+      "end": "barge"
+    },
+    {
+      "id": "r_landfill_railway",
+      "start": "landfill",
+      "end": "railway"
+    },
+    {
+      "id": "r_landfill_broken_bridge",
+      "start": "landfill",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_landfill_canyons",
+      "start": "landfill",
+      "end": "canyons"
+    },
+    {
+      "id": "r_landfill_chemical_burial",
+      "start": "landfill",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_landfill_relay",
+      "start": "landfill",
+      "end": "relay"
+    },
+    {
+      "id": "r_marsh_old_bridge",
+      "start": "marsh",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_marsh_quarry",
+      "start": "marsh",
+      "end": "quarry"
+    },
+    {
+      "id": "r_marsh_tunnel",
+      "start": "marsh",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_marsh_sector_2",
+      "start": "marsh",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_marsh_control_post",
+      "start": "marsh",
+      "end": "control_post"
+    },
+    {
+      "id": "r_marsh_cps",
+      "start": "marsh",
+      "end": "cps"
+    },
+    {
+      "id": "r_marsh_radio_mayak",
+      "start": "marsh",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_marsh_sector_4",
+      "start": "marsh",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_marsh_sector_3",
+      "start": "marsh",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_marsh_ridge",
+      "start": "marsh",
+      "end": "ridge"
+    },
+    {
+      "id": "r_marsh_sector_1",
+      "start": "marsh",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_marsh_forest_massif",
+      "start": "marsh",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_marsh_dead_forest",
+      "start": "marsh",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_marsh_landfill",
+      "start": "marsh",
+      "end": "landfill"
+    },
+    {
+      "id": "r_marsh_barge",
+      "start": "marsh",
+      "end": "barge"
+    },
+    {
+      "id": "r_marsh_railway",
+      "start": "marsh",
+      "end": "railway"
+    },
+    {
+      "id": "r_marsh_broken_bridge",
+      "start": "marsh",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_marsh_canyons",
+      "start": "marsh",
+      "end": "canyons"
+    },
+    {
+      "id": "r_marsh_chemical_burial",
+      "start": "marsh",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_marsh_relay",
+      "start": "marsh",
+      "end": "relay"
+    },
+    {
+      "id": "r_barge_old_bridge",
+      "start": "barge",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_barge_quarry",
+      "start": "barge",
+      "end": "quarry"
+    },
+    {
+      "id": "r_barge_tunnel",
+      "start": "barge",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_barge_sector_2",
+      "start": "barge",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_barge_control_post",
+      "start": "barge",
+      "end": "control_post"
+    },
+    {
+      "id": "r_barge_cps",
+      "start": "barge",
+      "end": "cps"
+    },
+    {
+      "id": "r_barge_radio_mayak",
+      "start": "barge",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_barge_sector_4",
+      "start": "barge",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_barge_sector_3",
+      "start": "barge",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_barge_ridge",
+      "start": "barge",
+      "end": "ridge"
+    },
+    {
+      "id": "r_barge_sector_1",
+      "start": "barge",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_barge_forest_massif",
+      "start": "barge",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_barge_dead_forest",
+      "start": "barge",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_barge_landfill",
+      "start": "barge",
+      "end": "landfill"
+    },
+    {
+      "id": "r_barge_marsh",
+      "start": "barge",
+      "end": "marsh"
+    },
+    {
+      "id": "r_barge_railway",
+      "start": "barge",
+      "end": "railway"
+    },
+    {
+      "id": "r_barge_broken_bridge",
+      "start": "barge",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_barge_canyons",
+      "start": "barge",
+      "end": "canyons"
+    },
+    {
+      "id": "r_barge_chemical_burial",
+      "start": "barge",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_barge_relay",
+      "start": "barge",
+      "end": "relay"
+    },
+    {
+      "id": "r_railway_old_bridge",
+      "start": "railway",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_railway_quarry",
+      "start": "railway",
+      "end": "quarry"
+    },
+    {
+      "id": "r_railway_tunnel",
+      "start": "railway",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_railway_sector_2",
+      "start": "railway",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_railway_control_post",
+      "start": "railway",
+      "end": "control_post"
+    },
+    {
+      "id": "r_railway_cps",
+      "start": "railway",
+      "end": "cps"
+    },
+    {
+      "id": "r_railway_radio_mayak",
+      "start": "railway",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_railway_sector_4",
+      "start": "railway",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_railway_sector_3",
+      "start": "railway",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_railway_ridge",
+      "start": "railway",
+      "end": "ridge"
+    },
+    {
+      "id": "r_railway_sector_1",
+      "start": "railway",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_railway_forest_massif",
+      "start": "railway",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_railway_dead_forest",
+      "start": "railway",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_railway_landfill",
+      "start": "railway",
+      "end": "landfill"
+    },
+    {
+      "id": "r_railway_marsh",
+      "start": "railway",
+      "end": "marsh"
+    },
+    {
+      "id": "r_railway_barge",
+      "start": "railway",
+      "end": "barge"
+    },
+    {
+      "id": "r_railway_broken_bridge",
+      "start": "railway",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_railway_canyons",
+      "start": "railway",
+      "end": "canyons"
+    },
+    {
+      "id": "r_railway_chemical_burial",
+      "start": "railway",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_railway_relay",
+      "start": "railway",
+      "end": "relay"
+    },
+    {
+      "id": "r_broken_bridge_old_bridge",
+      "start": "broken_bridge",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_broken_bridge_quarry",
+      "start": "broken_bridge",
+      "end": "quarry"
+    },
+    {
+      "id": "r_broken_bridge_tunnel",
+      "start": "broken_bridge",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_broken_bridge_sector_2",
+      "start": "broken_bridge",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_broken_bridge_control_post",
+      "start": "broken_bridge",
+      "end": "control_post"
+    },
+    {
+      "id": "r_broken_bridge_cps",
+      "start": "broken_bridge",
+      "end": "cps"
+    },
+    {
+      "id": "r_broken_bridge_radio_mayak",
+      "start": "broken_bridge",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_broken_bridge_sector_4",
+      "start": "broken_bridge",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_broken_bridge_sector_3",
+      "start": "broken_bridge",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_broken_bridge_ridge",
+      "start": "broken_bridge",
+      "end": "ridge"
+    },
+    {
+      "id": "r_broken_bridge_sector_1",
+      "start": "broken_bridge",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_broken_bridge_forest_massif",
+      "start": "broken_bridge",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_broken_bridge_dead_forest",
+      "start": "broken_bridge",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_broken_bridge_landfill",
+      "start": "broken_bridge",
+      "end": "landfill"
+    },
+    {
+      "id": "r_broken_bridge_marsh",
+      "start": "broken_bridge",
+      "end": "marsh"
+    },
+    {
+      "id": "r_broken_bridge_barge",
+      "start": "broken_bridge",
+      "end": "barge"
+    },
+    {
+      "id": "r_broken_bridge_railway",
+      "start": "broken_bridge",
+      "end": "railway"
+    },
+    {
+      "id": "r_broken_bridge_canyons",
+      "start": "broken_bridge",
+      "end": "canyons"
+    },
+    {
+      "id": "r_broken_bridge_chemical_burial",
+      "start": "broken_bridge",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_broken_bridge_relay",
+      "start": "broken_bridge",
+      "end": "relay"
+    },
+    {
+      "id": "r_canyons_old_bridge",
+      "start": "canyons",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_canyons_quarry",
+      "start": "canyons",
+      "end": "quarry"
+    },
+    {
+      "id": "r_canyons_tunnel",
+      "start": "canyons",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_canyons_sector_2",
+      "start": "canyons",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_canyons_control_post",
+      "start": "canyons",
+      "end": "control_post"
+    },
+    {
+      "id": "r_canyons_cps",
+      "start": "canyons",
+      "end": "cps"
+    },
+    {
+      "id": "r_canyons_radio_mayak",
+      "start": "canyons",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_canyons_sector_4",
+      "start": "canyons",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_canyons_sector_3",
+      "start": "canyons",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_canyons_ridge",
+      "start": "canyons",
+      "end": "ridge"
+    },
+    {
+      "id": "r_canyons_sector_1",
+      "start": "canyons",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_canyons_forest_massif",
+      "start": "canyons",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_canyons_dead_forest",
+      "start": "canyons",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_canyons_landfill",
+      "start": "canyons",
+      "end": "landfill"
+    },
+    {
+      "id": "r_canyons_marsh",
+      "start": "canyons",
+      "end": "marsh"
+    },
+    {
+      "id": "r_canyons_barge",
+      "start": "canyons",
+      "end": "barge"
+    },
+    {
+      "id": "r_canyons_railway",
+      "start": "canyons",
+      "end": "railway"
+    },
+    {
+      "id": "r_canyons_broken_bridge",
+      "start": "canyons",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_canyons_chemical_burial",
+      "start": "canyons",
+      "end": "chemical_burial"
+    },
+    {
+      "id": "r_canyons_relay",
+      "start": "canyons",
+      "end": "relay"
+    },
+    {
+      "id": "r_chemical_burial_old_bridge",
+      "start": "chemical_burial",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_chemical_burial_quarry",
+      "start": "chemical_burial",
+      "end": "quarry"
+    },
+    {
+      "id": "r_chemical_burial_tunnel",
+      "start": "chemical_burial",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_chemical_burial_sector_2",
+      "start": "chemical_burial",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_chemical_burial_control_post",
+      "start": "chemical_burial",
+      "end": "control_post"
+    },
+    {
+      "id": "r_chemical_burial_cps",
+      "start": "chemical_burial",
+      "end": "cps"
+    },
+    {
+      "id": "r_chemical_burial_radio_mayak",
+      "start": "chemical_burial",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_chemical_burial_sector_4",
+      "start": "chemical_burial",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_chemical_burial_sector_3",
+      "start": "chemical_burial",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_chemical_burial_ridge",
+      "start": "chemical_burial",
+      "end": "ridge"
+    },
+    {
+      "id": "r_chemical_burial_sector_1",
+      "start": "chemical_burial",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_chemical_burial_forest_massif",
+      "start": "chemical_burial",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_chemical_burial_dead_forest",
+      "start": "chemical_burial",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_chemical_burial_landfill",
+      "start": "chemical_burial",
+      "end": "landfill"
+    },
+    {
+      "id": "r_chemical_burial_marsh",
+      "start": "chemical_burial",
+      "end": "marsh"
+    },
+    {
+      "id": "r_chemical_burial_barge",
+      "start": "chemical_burial",
+      "end": "barge"
+    },
+    {
+      "id": "r_chemical_burial_railway",
+      "start": "chemical_burial",
+      "end": "railway"
+    },
+    {
+      "id": "r_chemical_burial_broken_bridge",
+      "start": "chemical_burial",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_chemical_burial_canyons",
+      "start": "chemical_burial",
+      "end": "canyons"
+    },
+    {
+      "id": "r_chemical_burial_relay",
+      "start": "chemical_burial",
+      "end": "relay"
+    },
+    {
+      "id": "r_relay_old_bridge",
+      "start": "relay",
+      "end": "old_bridge"
+    },
+    {
+      "id": "r_relay_quarry",
+      "start": "relay",
+      "end": "quarry"
+    },
+    {
+      "id": "r_relay_tunnel",
+      "start": "relay",
+      "end": "tunnel"
+    },
+    {
+      "id": "r_relay_sector_2",
+      "start": "relay",
+      "end": "sector_2"
+    },
+    {
+      "id": "r_relay_control_post",
+      "start": "relay",
+      "end": "control_post"
+    },
+    {
+      "id": "r_relay_cps",
+      "start": "relay",
+      "end": "cps"
+    },
+    {
+      "id": "r_relay_radio_mayak",
+      "start": "relay",
+      "end": "radio_mayak"
+    },
+    {
+      "id": "r_relay_sector_4",
+      "start": "relay",
+      "end": "sector_4"
+    },
+    {
+      "id": "r_relay_sector_3",
+      "start": "relay",
+      "end": "sector_3"
+    },
+    {
+      "id": "r_relay_ridge",
+      "start": "relay",
+      "end": "ridge"
+    },
+    {
+      "id": "r_relay_sector_1",
+      "start": "relay",
+      "end": "sector_1"
+    },
+    {
+      "id": "r_relay_forest_massif",
+      "start": "relay",
+      "end": "forest_massif"
+    },
+    {
+      "id": "r_relay_dead_forest",
+      "start": "relay",
+      "end": "dead_forest"
+    },
+    {
+      "id": "r_relay_landfill",
+      "start": "relay",
+      "end": "landfill"
+    },
+    {
+      "id": "r_relay_marsh",
+      "start": "relay",
+      "end": "marsh"
+    },
+    {
+      "id": "r_relay_barge",
+      "start": "relay",
+      "end": "barge"
+    },
+    {
+      "id": "r_relay_railway",
+      "start": "relay",
+      "end": "railway"
+    },
+    {
+      "id": "r_relay_broken_bridge",
+      "start": "relay",
+      "end": "broken_bridge"
+    },
+    {
+      "id": "r_relay_canyons",
+      "start": "relay",
+      "end": "canyons"
+    },
+    {
+      "id": "r_relay_chemical_burial",
+      "start": "relay",
+      "end": "chemical_burial"
     }
   ]
 }

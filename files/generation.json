@@ -57,5 +57,11 @@
     "show_all_groups": true,
     "empty_group_label": "Не обнаружено",
     "route_point": "end"
+  },
+  "routes": {
+    "source": "locations.json",
+    "all_locations_available": true,
+    "distinct_start_and_end": true,
+    "generate_all_valid_pairs": true
   }
 }

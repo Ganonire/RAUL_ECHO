@@ -3,7 +3,7 @@
   "weather_conditions": [
     {
       "id": "calm",
-      "name": "Штиль",
+      "name": "штиль",
       "sound_modifiers": {
         "wind": 0.2,
         "rain": 0.0,
@@ -13,7 +13,7 @@
     },
     {
       "id": "windy",
-      "name": "Сильный ветер",
+      "name": "сильный ветер",
       "sound_modifiers": {
         "wind": 1.0,
         "rain": 0.0,
@@ -23,7 +23,7 @@
     },
     {
       "id": "rain",
-      "name": "Дождь",
+      "name": "дождь",
       "sound_modifiers": {
         "wind": 0.7,
         "rain": 1.0,
@@ -33,7 +33,7 @@
     },
     {
       "id": "storm",
-      "name": "Гроза",
+      "name": "гроза",
       "sound_modifiers": {
         "wind": 1.0,
         "rain": 1.0,
@@ -43,7 +43,7 @@
     },
     {
       "id": "fog",
-      "name": "Туман",
+      "name": "туман",
       "sound_modifiers": {
         "wind": 0.4,
         "rain": 0.0,

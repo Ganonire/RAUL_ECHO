@@ -163,6 +163,275 @@
         "river_noise",
         "mosquitoes"
       ]
+    },
+    {
+      "location_id": "ridge",
+      "main_sounds": [
+        "rockfall",
+        "wind_howl",
+        "leaf_rustle",
+        "branch_snap"
+      ],
+      "ambient_sounds": [
+        "dry_trees",
+        "crow_calls"
+      ],
+      "rare_sounds": [
+        "wire_hum",
+        "rain_patters",
+        "loose_sheet"
+      ],
+      "forbidden_sounds": [
+        "mosquitoes",
+        "generator"
+      ]
+    },
+    {
+      "location_id": "sector_1",
+      "main_sounds": [
+        "generator",
+        "gate_clang",
+        "chain_rattle",
+        "distant_engine"
+      ],
+      "ambient_sounds": [
+        "rats",
+        "footsteps_echo",
+        "crow_calls"
+      ],
+      "rare_sounds": [
+        "metal_creak",
+        "rain_patters",
+        "fire_crackle"
+      ],
+      "forbidden_sounds": [
+        "mosquitoes"
+      ]
+    },
+    {
+      "location_id": "forest_massif",
+      "main_sounds": [
+        "dry_trees",
+        "wind_howl",
+        "leaf_rustle",
+        "crow_calls"
+      ],
+      "ambient_sounds": [
+        "crickets",
+        "rats",
+        "branch_snap"
+      ],
+      "rare_sounds": [
+        "rockfall",
+        "rain_patters",
+        "fire_crackle"
+      ],
+      "forbidden_sounds": [
+        "generator",
+        "gas_hiss"
+      ]
+    },
+    {
+      "location_id": "dead_forest",
+      "main_sounds": [
+        "dry_trees",
+        "wind_howl",
+        "branch_snap",
+        "leaf_rustle"
+      ],
+      "ambient_sounds": [
+        "rockfall",
+        "crow_calls"
+      ],
+      "rare_sounds": [
+        "footsteps_echo",
+        "wire_hum",
+        "loose_sheet"
+      ],
+      "forbidden_sounds": [
+        "river_noise",
+        "mosquitoes"
+      ]
+    },
+    {
+      "location_id": "landfill",
+      "main_sounds": [
+        "rats",
+        "metal_creak",
+        "loose_sheet",
+        "chain_rattle"
+      ],
+      "ambient_sounds": [
+        "gate_clang",
+        "generator",
+        "fire_crackle",
+        "crow_calls"
+      ],
+      "rare_sounds": [
+        "gas_hiss",
+        "rain_patters",
+        "distant_engine"
+      ],
+      "forbidden_sounds": [
+        "crickets",
+        "river_noise"
+      ]
+    },
+    {
+      "location_id": "marsh",
+      "main_sounds": [
+        "mosquitoes",
+        "water_drip",
+        "leaf_rustle",
+        "water_lapping"
+      ],
+      "ambient_sounds": [
+        "wind_howl",
+        "rats",
+        "crow_calls"
+      ],
+      "rare_sounds": [
+        "crickets",
+        "rain_patters",
+        "branch_snap"
+      ],
+      "forbidden_sounds": [
+        "generator",
+        "tunnel_echo"
+      ]
+    },
+    {
+      "location_id": "barge",
+      "main_sounds": [
+        "river_noise",
+        "metal_creak",
+        "water_lapping",
+        "chain_rattle"
+      ],
+      "ambient_sounds": [
+        "water_drip",
+        "loose_sheet"
+      ],
+      "rare_sounds": [
+        "gate_clang",
+        "rain_patters",
+        "distant_engine"
+      ],
+      "forbidden_sounds": [
+        "crickets",
+        "generator"
+      ]
+    },
+    {
+      "location_id": "railway",
+      "main_sounds": [
+        "rail_ring",
+        "metal_creak",
+        "chain_rattle",
+        "distant_engine"
+      ],
+      "ambient_sounds": [
+        "wind_howl",
+        "rats",
+        "loose_sheet"
+      ],
+      "rare_sounds": [
+        "footsteps_echo",
+        "rain_patters",
+        "crow_calls"
+      ],
+      "forbidden_sounds": [
+        "mosquitoes",
+        "river_noise"
+      ]
+    },
+    {
+      "location_id": "broken_bridge",
+      "main_sounds": [
+        "river_noise",
+        "metal_creak",
+        "water_lapping",
+        "loose_sheet"
+      ],
+      "ambient_sounds": [
+        "wind_howl",
+        "chain_rattle"
+      ],
+      "rare_sounds": [
+        "rockfall",
+        "rain_patters",
+        "crow_calls"
+      ],
+      "forbidden_sounds": [
+        "generator",
+        "crickets"
+      ]
+    },
+    {
+      "location_id": "canyons",
+      "main_sounds": [
+        "wind_howl",
+        "rockfall",
+        "branch_snap",
+        "leaf_rustle"
+      ],
+      "ambient_sounds": [
+        "footsteps_echo",
+        "crow_calls"
+      ],
+      "rare_sounds": [
+        "dry_trees",
+        "rain_patters",
+        "fire_crackle"
+      ],
+      "forbidden_sounds": [
+        "generator",
+        "mosquitoes"
+      ]
+    },
+    {
+      "location_id": "chemical_burial",
+      "main_sounds": [
+        "gas_hiss",
+        "wire_hum",
+        "loose_sheet",
+        "distant_engine"
+      ],
+      "ambient_sounds": [
+        "metal_creak",
+        "chain_rattle"
+      ],
+      "rare_sounds": [
+        "generator",
+        "rain_patters",
+        "fire_crackle"
+      ],
+      "forbidden_sounds": [
+        "crickets",
+        "river_noise"
+      ]
+    },
+    {
+      "location_id": "relay",
+      "main_sounds": [
+        "wire_hum",
+        "wind_howl",
+        "loose_sheet",
+        "chain_rattle"
+      ],
+      "ambient_sounds": [
+        "metal_creak",
+        "distant_engine"
+      ],
+      "rare_sounds": [
+        "generator",
+        "rain_patters",
+        "crow_calls"
+      ],
+      "forbidden_sounds": [
+        "mosquitoes",
+        "river_noise"
+      ]
     }
   ]
 }

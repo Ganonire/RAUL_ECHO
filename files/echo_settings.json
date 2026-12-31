@@ -15,26 +15,31 @@
   },
   "checkable_parameters": [
     "frequency_mhz",
+    "callsign_id",
     "arrival_weather_claim_id",
     "cargo_id",
     "start_location_id",
     "end_location_id",
-    "sound_claims"
+    "sound_claims",
+    "voice_analysis"
   ],
   "route_error_rule": "Маршрут считается неверным, если неверна начальная или конечная точка.",
   "weather_rule": "Эхо может назвать неверную погоду у города прибытия; игрок сравнивает заявление с показанием метеорологического радиолокатора.",
   "error_types": [
     "replace_frequency",
+    "replace_callsign",
     "replace_arrival_weather",
     "replace_cargo",
     "replace_start_location",
     "replace_end_location",
-    "alter_sound_claims"
+    "alter_sound_claims",
+    "alter_voice_analysis"
   ],
   "selection": {
     "choose_error_types_randomly": true,
     "do_not_count_unchanged_values_as_errors": true,
     "minimum_errors_must_be_applied": true
   },
-  "frequency_rule": "Частота принятого сигнала сравнивается с ожидаемой частотой соответствующего курьера в факсе."
+  "frequency_rule": "Частота принятого сигнала сравнивается с ожидаемой частотой соответствующего курьера в факсе.",
+  "voice_rule": "Эхо может говорить с неестественной интонацией; анализатор голоса должен обнаруживать расхождение с естественным голосовым профилем."
 }

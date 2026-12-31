@@ -3,15 +3,15 @@
   "templates": [
     {
       "id": "route_01",
-      "text": "Вышел из {start_location_genitive}, сейчас держу курс к {end_location_dative}."
+      "text": "Выехал {start_location_prepositional}, держу курс к {end_location_dative}."
     },
     {
       "id": "route_02",
-      "text": "Стартовал у {start_location_genitive}. Дальше по старой дороге к {end_location_dative}."
+      "text": "Стартовал {start_location_prepositional}. Дальше иду к {end_location_dative}."
     },
     {
       "id": "route_03",
-      "text": "Между {start_location} и {end_location} иду без остановок. Пока дорога проходимая."
+      "text": "Сейчас между точками, путь держу от {start_location_genitive} к {end_location_dative}."
     },
     {
       "id": "route_04",
@@ -19,27 +19,27 @@
     },
     {
       "id": "route_05",
-      "text": "От {start_location_genitive} двигаюсь к {end_location_dative}. Объездов не делал."
+      "text": "От {start_location_genitive} направляюсь к {end_location_dative}. Объездов пока не было."
     },
     {
       "id": "route_06",
-      "text": "Сначала был {start_location}, теперь направляюсь к {end_location_dative}."
+      "text": "Покинул {start_location_accusative}, следую к {end_location_dative}."
     },
     {
       "id": "route_07",
-      "text": "Маршрут простой: {start_location} — {end_location}. Если ничего не перекроют, дойду."
+      "text": "Маршрут: {start_location} — {end_location}. Пока препятствий нет."
     },
     {
       "id": "route_08",
-      "text": "Покинул {start_location}, следую к {end_location_dative}. На дороге пока тихо."
+      "text": "Отошёл от {start_location_genitive}, продолжаю путь к {end_location_dative}."
     },
     {
       "id": "route_09",
-      "text": "Я у {start_location_genitive} выехал. До {end_location_dative} должен добраться по основному пути."
+      "text": "Выехал из района {start_location_genitive}. До {end_location_genitive} доберусь по основному пути."
     },
     {
       "id": "route_10",
-      "text": "Держу маршрут от {start_location_genitive} к {end_location_dative}. Других точек не было."
+      "text": "Держу маршрут от {start_location_genitive} к {end_location_dative}. Иду по плану."
     }
   ]
 }

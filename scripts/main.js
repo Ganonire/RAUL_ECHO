@@ -3551,7 +3551,8 @@ RAULE ECHO — студенческий игровой проект, созда�
         weather: ["weather", "arrival_weather_claim_id"],
         sound: ["sound", "sound_claims"],
         biome: ["biome"],
-        name: ["name"],
+        name: ["name", "callsign_id"],
+        voice: ["voice", "voice_analysis"],
       };
       for (const field of fields) {
         const candidates = aliases[field] || [field];

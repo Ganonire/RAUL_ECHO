@@ -130,6 +130,136 @@
         "instrumental": "Кедром",
         "prepositional": "о Кедре"
       }
+    },
+    {
+      "id": "medved",
+      "text": "Медведь",
+      "gender": "masculine",
+      "forms": {
+        "nominative": "Медведь",
+        "genitive": "Медведя",
+        "dative": "Медведю",
+        "accusative": "Медведя",
+        "instrumental": "Медведем",
+        "prepositional": "о Медведе"
+      }
+    },
+    {
+      "id": "lasta",
+      "text": "Ласточка",
+      "gender": "feminine",
+      "forms": {
+        "nominative": "Ласточка",
+        "genitive": "Ласточки",
+        "dative": "Ласточке",
+        "accusative": "Ласточка",
+        "instrumental": "Ласточкой",
+        "prepositional": "о Ласточке"
+      }
+    },
+    {
+      "id": "yakor",
+      "text": "Якорь",
+      "gender": "masculine",
+      "forms": {
+        "nominative": "Якорь",
+        "genitive": "Якоря",
+        "dative": "Якорю",
+        "accusative": "Якоря",
+        "instrumental": "Якорем",
+        "prepositional": "о Якоре"
+      }
+    },
+    {
+      "id": "iskra",
+      "text": "Искра",
+      "gender": "feminine",
+      "forms": {
+        "nominative": "Искра",
+        "genitive": "Искры",
+        "dative": "Искре",
+        "accusative": "Искра",
+        "instrumental": "Искрой",
+        "prepositional": "об Искре"
+      }
+    },
+    {
+      "id": "krot",
+      "text": "Крот",
+      "gender": "masculine",
+      "forms": {
+        "nominative": "Крот",
+        "genitive": "Крота",
+        "dative": "Кроту",
+        "accusative": "Крота",
+        "instrumental": "Кротом",
+        "prepositional": "о Кроте"
+      }
+    },
+    {
+      "id": "shtorm",
+      "text": "Шторм",
+      "gender": "masculine",
+      "forms": {
+        "nominative": "Шторм",
+        "genitive": "Шторма",
+        "dative": "Шторму",
+        "accusative": "Шторма",
+        "instrumental": "Штормом",
+        "prepositional": "о Шторме"
+      }
+    },
+    {
+      "id": "snegir",
+      "text": "Снегирь",
+      "gender": "masculine",
+      "forms": {
+        "nominative": "Снегирь",
+        "genitive": "Снегиря",
+        "dative": "Снегирю",
+        "accusative": "Снегиря",
+        "instrumental": "Снегирём",
+        "prepositional": "о Снегире"
+      }
+    },
+    {
+      "id": "zarya",
+      "text": "Заря",
+      "gender": "feminine",
+      "forms": {
+        "nominative": "Заря",
+        "genitive": "Зари",
+        "dative": "Заре",
+        "accusative": "Заря",
+        "instrumental": "Зарёй",
+        "prepositional": "о Заре"
+      }
+    },
+    {
+      "id": "mayakari",
+      "text": "Мотылёк",
+      "gender": "masculine",
+      "forms": {
+        "nominative": "Мотылёк",
+        "genitive": "Мотылька",
+        "dative": "Мотыльку",
+        "accusative": "Мотылька",
+        "instrumental": "Мотыльком",
+        "prepositional": "о Мотыльке"
+      }
+    },
+    {
+      "id": "volna",
+      "text": "Волна",
+      "gender": "feminine",
+      "forms": {
+        "nominative": "Волна",
+        "genitive": "Волны",
+        "dative": "Волне",
+        "accusative": "Волна",
+        "instrumental": "Волной",
+        "prepositional": "о Волне"
+      }
     }
   ]
 }

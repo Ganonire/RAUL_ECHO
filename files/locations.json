@@ -12,7 +12,8 @@
         "nominative": "Старый мост",
         "genitive": "Старого моста",
         "prepositional": "на Старом мосту",
-        "dative": "Старому мосту"
+        "dative": "Старому мосту",
+        "accusative": "Старый мост"
       }
     },
     {
@@ -26,7 +27,8 @@
         "nominative": "Карьер",
         "genitive": "Карьера",
         "prepositional": "в Карьере",
-        "dative": "Карьеру"
+        "dative": "Карьеру",
+        "accusative": "Карьер"
       }
     },
     {
@@ -40,7 +42,8 @@
         "nominative": "Тоннель",
         "genitive": "Тоннеля",
         "prepositional": "в Тоннеле",
-        "dative": "Тоннелю"
+        "dative": "Тоннелю",
+        "accusative": "Тоннель"
       }
     },
     {
@@ -54,7 +57,8 @@
         "nominative": "Сектор 2",
         "genitive": "Сектора 2",
         "prepositional": "в Секторе 2",
-        "dative": "Сектору 2"
+        "dative": "Сектору 2",
+        "accusative": "Сектор 2"
       }
     },
     {
@@ -68,21 +72,23 @@
         "nominative": "Контрольный пост",
         "genitive": "Контрольного поста",
         "prepositional": "на Контрольном посту",
-        "dative": "Контрольному посту"
+        "dative": "Контрольному посту",
+        "accusative": "Контрольный пост"
       }
     },
     {
       "id": "cps",
-      "name": "ЦПС",
+      "name": "Центральный пункт снабжения",
       "terrain": [
         "industrial",
         "communications"
       ],
       "forms": {
-        "nominative": "ЦПС",
-        "genitive": "ЦПС",
-        "prepositional": "на ЦПС",
-        "dative": "ЦПС"
+        "nominative": "Центральный пункт снабжения",
+        "genitive": "Центрального пункта снабжения",
+        "prepositional": "в Центральном пункте снабжения",
+        "dative": "Центральному пункту снабжения",
+        "accusative": "Центральный пункт снабжения"
       }
     },
     {
@@ -96,7 +102,8 @@
         "nominative": "Радиоузел «Маяк»",
         "genitive": "Радиоузла «Маяк»",
         "prepositional": "на Радиоузле «Маяк»",
-        "dative": "Радиоузлу «Маяк»"
+        "dative": "Радиоузлу «Маяк»",
+        "accusative": "Радиоузел «Маяк»"
       }
     },
     {
@@ -110,7 +117,8 @@
         "nominative": "Сектор 4",
         "genitive": "Сектора 4",
         "prepositional": "в Секторе 4",
-        "dative": "Сектору 4"
+        "dative": "Сектору 4",
+        "accusative": "Сектор 4"
       }
     },
     {
@@ -124,7 +132,189 @@
         "nominative": "Сектор 3",
         "genitive": "Сектора 3",
         "prepositional": "в Секторе 3",
-        "dative": "Сектору 3"
+        "dative": "Сектору 3",
+        "accusative": "Сектор 3"
+      }
+    },
+    {
+      "id": "ridge",
+      "name": "Каменистая гряда",
+      "terrain": [
+        "rock",
+        "forest"
+      ],
+      "forms": {
+        "nominative": "Каменистая гряда",
+        "genitive": "Каменистой гряды",
+        "prepositional": "у Каменистой гряды",
+        "dative": "Каменистой гряде",
+        "accusative": "Каменистая гряда"
+      }
+    },
+    {
+      "id": "sector_1",
+      "name": "Сектор 1",
+      "terrain": [
+        "settlement",
+        "forest"
+      ],
+      "forms": {
+        "nominative": "Сектор 1",
+        "genitive": "Сектора 1",
+        "prepositional": "в Секторе 1",
+        "dative": "Сектору 1",
+        "accusative": "Сектор 1"
+      }
+    },
+    {
+      "id": "forest_massif",
+      "name": "Лесной массив",
+      "terrain": [
+        "forest",
+        "dead_forest"
+      ],
+      "forms": {
+        "nominative": "Лесной массив",
+        "genitive": "Лесного массива",
+        "prepositional": "в Лесном массиве",
+        "dative": "Лесному массиву",
+        "accusative": "Лесной массив"
+      }
+    },
+    {
+      "id": "dead_forest",
+      "name": "Мёртвый лес",
+      "terrain": [
+        "dead_forest",
+        "ruins"
+      ],
+      "forms": {
+        "nominative": "Мёртвый лес",
+        "genitive": "Мёртвого леса",
+        "prepositional": "в Мёртвом лесу",
+        "dative": "Мёртвому лесу",
+        "accusative": "Мёртвый лес"
+      }
+    },
+    {
+      "id": "landfill",
+      "name": "Гигантская свалка",
+      "terrain": [
+        "ruins",
+        "industrial"
+      ],
+      "forms": {
+        "nominative": "Гигантская свалка",
+        "genitive": "Гигантской свалки",
+        "prepositional": "на Гигантской свалке",
+        "dative": "Гигантской свалке",
+        "accusative": "Гигантская свалка"
+      }
+    },
+    {
+      "id": "marsh",
+      "name": "Заболоченная низина",
+      "terrain": [
+        "swamp",
+        "water"
+      ],
+      "forms": {
+        "nominative": "Заболоченная низина",
+        "genitive": "Заболоченной низины",
+        "prepositional": "в Заболоченной низине",
+        "dative": "Заболоченной низине",
+        "accusative": "Заболоченная низина"
+      }
+    },
+    {
+      "id": "barge",
+      "name": "Затопленная баржа",
+      "terrain": [
+        "water",
+        "ruins"
+      ],
+      "forms": {
+        "nominative": "Затопленная баржа",
+        "genitive": "Затопленной баржи",
+        "prepositional": "у Затопленной баржи",
+        "dative": "Затопленной барже",
+        "accusative": "Затопленная баржа"
+      }
+    },
+    {
+      "id": "railway",
+      "name": "Разрушенная железнодорожная линия",
+      "terrain": [
+        "railway",
+        "ruins"
+      ],
+      "forms": {
+        "nominative": "Разрушенная железнодорожная линия",
+        "genitive": "Разрушенной железнодорожной линии",
+        "prepositional": "у Разрушенной железнодорожной линии",
+        "dative": "Разрушенной железнодорожной линии",
+        "accusative": "Разрушенная железнодорожная линия"
+      }
+    },
+    {
+      "id": "broken_bridge",
+      "name": "Разрушенный мост",
+      "terrain": [
+        "river",
+        "bridge",
+        "ruins"
+      ],
+      "forms": {
+        "nominative": "Разрушенный мост",
+        "genitive": "Разрушенного моста",
+        "prepositional": "у Разрушенного моста",
+        "dative": "Разрушенному мосту",
+        "accusative": "Разрушенный мост"
+      }
+    },
+    {
+      "id": "canyons",
+      "name": "Карстовые каньоны",
+      "terrain": [
+        "rock",
+        "forest"
+      ],
+      "forms": {
+        "nominative": "Карстовые каньоны",
+        "genitive": "Карстовых каньонов",
+        "prepositional": "в Карстовых каньонах",
+        "dative": "Карстовым каньонам",
+        "accusative": "Карстовые каньоны"
+      }
+    },
+    {
+      "id": "chemical_burial",
+      "name": "Химический могильник",
+      "terrain": [
+        "chemical",
+        "industrial"
+      ],
+      "forms": {
+        "nominative": "Химический могильник",
+        "genitive": "Химического могильника",
+        "prepositional": "у Химического могильника",
+        "dative": "Химическому могильнику",
+        "accusative": "Химический могильник"
+      }
+    },
+    {
+      "id": "relay",
+      "name": "Заброшенный ретранслятор",
+      "terrain": [
+        "communications",
+        "rock"
+      ],
+      "forms": {
+        "nominative": "Заброшенный ретранслятор",
+        "genitive": "Заброшенного ретранслятора",
+        "prepositional": "у Заброшенного ретранслятора",
+        "dative": "Заброшенному ретранслятору",
+        "accusative": "Заброшенный ретранслятор"
       }
     }
   ]

@@ -81,9 +81,29 @@ function prepareData(files) {
     locationProfiles: new Map(locationProfiles.map((profile) => [profile.location_id, profile])),
   };
 
+  const routePairs = new Set();
   for (const route of routes) {
     if (!index.locations.has(route.start) || !index.locations.has(route.end)) {
       throw new Error(`SIDE ECHO: маршрут ${route.id} ссылается на неизвестную локацию`);
+    }
+    if (route.start === route.end) {
+      throw new Error(`SIDE ECHO: маршрут ${route.id} имеет одинаковые начальную и конечную точки`);
+    }
+    const pair = `${route.start}->${route.end}`;
+    if (routePairs.has(pair)) {
+      throw new Error(`SIDE ECHO: повторяется маршрут ${pair}`);
+    }
+    routePairs.add(pair);
+  }
+  const expectedRouteCount = locations.length * (locations.length - 1);
+  if (routes.length !== expectedRouteCount) {
+    throw new Error(`SIDE ECHO: ожидалось ${expectedRouteCount} направленных маршрутов, найдено ${routes.length}`);
+  }
+  for (const start of locations) {
+    for (const end of locations) {
+      if (start.id !== end.id && !routePairs.has(`${start.id}->${end.id}`)) {
+        throw new Error(`SIDE ECHO: отсутствует маршрут ${start.id}->${end.id}`);
+      }
     }
   }
   for (const profile of locationProfiles) {
@@ -96,6 +116,12 @@ function prepareData(files) {
           throw new Error(`SIDE ECHO: профиль ${profile.location_id} ссылается на неизвестный звук ${id}`);
         }
       }
+    }
+  }
+
+  for (const location of locations) {
+    if (!index.locationProfiles.has(location.id)) {
+      throw new Error(`SIDE ECHO: для локации ${location.id} отсутствует звуковой профиль`);
     }
   }
 
@@ -232,7 +258,17 @@ function soundNames(ids, data) {
 
 function makeBaseRecord(callsign, frequencyMhz, data) {
   const cargo = rnd(data.cargo.cargo);
-  const route = rnd(data.routeProfiles.routes);
+  // Берём готовую направленную пару из route_profiles.json, чтобы
+  // генерация использовала маршруты, описанные для реальной карты региона.
+  const routeProfile = rnd(data.routeProfiles.routes);
+  const route = {
+    id: routeProfile.id,
+    start: routeProfile.start,
+    end: routeProfile.end,
+  };
+  if (route.start === route.end) {
+    throw new Error(`SIDE ECHO: недопустимый маршрут ${route.id}: точки совпадают`);
+  }
   const routePoints = {};
 
   for (const role of ["start", "end"]) {
@@ -288,11 +324,21 @@ function applyEchoError(field, claims, data) {
     let value = current;
     while (value === current) value = randomRange(minimum, maximum);
     claims.frequencyMhz = value / 10;
+  } else if (field === "callsign_id") {
+    const alternatives = data.names.callsigns.filter((item) => item.id !== claims.callsignId);
+    claims.callsignId = rnd(alternatives).id;
+  } else if (field === "voice_analysis") {
+    const alternatives = data.voiceAnalysis.templates.filter((item) => item.id !== claims.voiceAnalysisId);
+    if (alternatives.length) claims.voiceAnalysisId = rnd(alternatives).id;
   } else if (field === "cargo_id") {
     claims.cargoId = rnd(data.cargo.cargo.filter((item) => item.id !== claims.cargoId)).id;
   } else if (field === "start_location_id" || field === "end_location_id") {
-    const key = field === "start_location_id" ? "startLocationId" : "endLocationId";
-    claims[key] = rnd(data.locations.locations.filter((item) => item.id !== claims[key])).id;
+    const isStart = field === "start_location_id";
+    const key = isStart ? "startLocationId" : "endLocationId";
+    const otherKey = isStart ? "endLocationId" : "startLocationId";
+    claims[key] = rnd(data.locations.locations.filter((item) =>
+      item.id !== claims[key] && item.id !== claims[otherKey]
+    )).id;
   } else if (field === "arrival_weather_claim_id") {
     claims.arrivalWeatherId = rnd(
       data.weather.weather_conditions.filter((item) => item.id !== claims.arrivalWeatherId),
@@ -312,6 +358,54 @@ function pickProfileTemplate(profile, category, previousIds) {
     text,
   }));
   return pickTemplate(templates, previousIds, `personality_${profile.id}_${category}`);
+}
+
+// Уникальность проверяется по готовому тексту после подстановки фактов,
+// а не только по ID шаблона: разные шаблоны могут дать одинаковую реплику.
+function pickUniquePhrase(templates, values, usedPhrases, uniquenessKey, previousIds, previousKey, personalityId) {
+  requireArray(templates, `шаблоны ${uniquenessKey}`);
+  const used = usedPhrases.get(uniquenessKey) || new Set();
+  const available = templates.filter((template) =>
+    !used.has(renderTemplate(template, values))
+  );
+
+  let selected;
+  if (available.length > 0) {
+    const previous = previousIds.get(previousKey);
+    const withoutPrevious = available.length > 1
+      ? available.filter((template) => template.id !== previous)
+      : available;
+    selected = rnd(withoutPrevious.length ? withoutPrevious : available);
+  } else {
+    // Резервный вариант для исчерпанного набора шаблонов.
+    // Добавка сохраняет речевой типаж и не позволяет повторить готовую фразу.
+    selected = rnd(templates);
+  }
+
+  let rendered = renderTemplate(selected, values);
+  if (used.has(rendered)) {
+    const variations = {
+      hurried: [" Не задерживаюсь.", " Дальше нужно двигаться."],
+      protocol: [" Доклад окончен.", " Информация зафиксирована."],
+      irritable: [" Надеюсь, этого достаточно.", " Больше добавить нечего."],
+      joker: [" На этом моя радиопьеса окончена.", " Хоть что-то сегодня прошло без сюрпризов."],
+      exhausted: [" Дайте секунду перевести дух.", " Простите, мысли сегодня путаются."],
+    };
+    const options = variations[personalityId] || [" Это всё, что могу добавить."];
+    let suffixIndex = 0;
+    while (used.has(rendered) && suffixIndex < options.length) {
+      rendered = `${renderTemplate(selected, values)}${options[suffixIndex++]}`;
+    }
+    // Последняя страховка: уникальный нейтральный номер внутри текущей смены.
+    while (used.has(rendered)) {
+      rendered = `${renderTemplate(selected, values)} Ещё раз уточняю: ${used.size + 1}.`;
+    }
+  }
+
+  used.add(rendered);
+  usedPhrases.set(uniquenessKey, used);
+  previousIds.set(previousKey, selected.id);
+  return rendered;
 }
 
 function assignPersonality(callsign, data, personalityByCallsign) {
@@ -398,29 +492,41 @@ export function applyEchoMemory(person, echoMemory, data) {
   return person;
 }
 
-function buildDialogue(person, data, previousIds, signalNumber) {
+function buildDialogue(person, data, previousIds, signalNumber, usedPhrases) {
   const { facts, claims } = person;
   const cargo = fromId(data.index.cargo, claims.cargoId, "груз");
   const start = fromId(data.index.locations, claims.startLocationId, "локация");
   const end = fromId(data.index.locations, claims.endLocationId, "локация");
   const weather = fromId(data.index.weather, claims.arrivalWeatherId, "погода");
   const values = {
-    callsign: facts.callsign,
+    callsign: fromId(data.index.names, claims.callsignId, "позывной").text,
     cargo_nominative: cargo.forms.nominative,
     cargo_accusative: cargo.forms.accusative,
     arrival_weather: weather.name,
     start_location: start.name,
     end_location: end.name,
     start_location_genitive: start.forms.genitive,
+    start_location_prepositional: start.forms.prepositional,
+    start_location_accusative: start.forms.accusative || start.forms.nominative,
     end_location_dative: end.forms.dative,
     sound_list: soundNames(claims.soundIds, data).join(", "),
   };
   const personality = data.personalityIndex.get(person.personalityId);
 
   function phrase(category, baseTemplates, key) {
-    const profileTemplate = pickProfileTemplate(personality, category, previousIds);
-    const template = profileTemplate || pickTemplate(baseTemplates, previousIds, key);
-    return renderTemplate(template, values);
+    const profileLines = personality?.[category];
+    const templates = Array.isArray(profileLines) && profileLines.length > 0
+      ? profileLines.map((text, index) => ({
+          id: `${personality.id}_${category}_${index}`,
+          text,
+        }))
+      : baseTemplates;
+    const uniquenessKey = `${personality?.id || "default"}:${category}`;
+    return pickUniquePhrase(
+      templates, values, usedPhrases, uniquenessKey,
+      previousIds, `personality_${personality?.id || "default"}_${category}`,
+      personality?.id,
+    );
   }
 
   const dialogue = {
@@ -433,31 +539,43 @@ function buildDialogue(person, data, previousIds, signalNumber) {
 
   if (person.isEcho) {
     const storyLine = pickEchoStoryLine(person, data, previousIds, signalNumber);
-    dialogue.greetings = renderTemplate(storyLine, values);
+    dialogue.greetings = pickUniquePhrase(
+      [storyLine], values, usedPhrases, `${personality?.id || "default"}:greetings`,
+      previousIds, `personality_${personality?.id || "default"}_greetings`,
+      personality?.id,
+    );
   }
   return dialogue;
 }
 
-function buildReactions(isEcho, data, previousIds) {
+function buildReactions(isEcho, data, previousIds, personalityId, usedPhrases) {
+  function uniqueReaction(templates, key) {
+    return pickUniquePhrase(
+      templates, {}, usedPhrases, `${personalityId || "default"}:reaction:${key}`,
+      previousIds, `${personalityId || "default"}:${key}`, personalityId,
+    );
+  }
+
   function reaction(trigger, key) {
     const group = data.reactions.reactions.find((item) => item.trigger === trigger);
     if (!group) throw new Error(`SIDE ECHO: не найдена реакция ${trigger}`);
-    const template = pickTemplate(group.templates.map((text, index) => ({
+    return uniqueReaction(group.templates.map((text, index) => ({
       id: `${group.id || key}_${index}`,
       text,
-    })), previousIds, key);
-    return template.text;
+    })), key);
   }
 
   if (isEcho) {
     const groups = data.echoDialogues.reactions || [];
     function echoReaction(trigger, key, fallback) {
       const group = groups.find((item) => item.trigger === trigger);
-      if (!group || !Array.isArray(group.templates) || group.templates.length === 0) return fallback;
-      return pickTemplate(group.templates.map((text, index) => ({
+      if (!group || !Array.isArray(group.templates) || group.templates.length === 0) {
+        return uniqueReaction([{ id: `${key}_fallback`, text: fallback }], key);
+      }
+      return uniqueReaction(group.templates.map((text, index) => ({
         id: `${group.id || key}_${index}`,
         text,
-      })), previousIds, key).text;
+      })), key);
     }
     return {
       transfer: echoReaction("player_gives_coordinates", "echoTransfer", "Координаты приняты."),
@@ -473,7 +591,7 @@ function buildReactions(isEcho, data, previousIds) {
   };
 }
 
-function finalizePerson(base, isEcho, data, previousIds, signalNumber, personalityByCallsign) {
+function finalizePerson(base, isEcho, data, previousIds, signalNumber, personalityByCallsign, usedPhrases) {
   const { facts, fax } = base;
   const claims = {
     frequencyMhz: facts.frequencyMhz,
@@ -482,7 +600,9 @@ function finalizePerson(base, isEcho, data, previousIds, signalNumber, personali
     endLocationId: facts.endLocationId,
     arrivalWeatherId: facts.routePoints.end.weatherId,
     soundIds: facts.routePoints.end.expectedSoundIds.slice(),
+    callsignId: facts.callsignId,
   };
+  claims.voiceAnalysisId = rnd(data.voiceAnalysis.templates).id;
   const person = { facts, fax, claims, isEcho, mistakes: [], generationVersion: 4, signalNumber };
   person.personalityId = assignPersonality(data.index.names.get(facts.callsignId), data, personalityByCallsign);
   person.echoKnowledgeFlags = [];
@@ -501,9 +621,11 @@ function finalizePerson(base, isEcho, data, previousIds, signalNumber, personali
     }
   }
 
-  person.dialogue = buildDialogue(person, data, previousIds, signalNumber);
-  person.reactions = buildReactions(isEcho, data, previousIds);
-  person.voiceAnalysis = pickTemplate(data.voiceAnalysis.templates, previousIds, "voiceAnalysis").text;
+  person.dialogue = buildDialogue(person, data, previousIds, signalNumber, usedPhrases);
+  person.reactions = buildReactions(
+    isEcho, data, previousIds, person.personalityId, usedPhrases,
+  );
+  person.voiceAnalysis = fromId(new Map(data.voiceAnalysis.templates.map((item) => [item.id, item])), claims.voiceAnalysisId, "анализ голоса").text;
 
   const analyzerPoint = data.generation.sound_analyzer.route_point || "end";
   const point = facts.routePoints[analyzerPoint];
@@ -583,8 +705,13 @@ export function generateShiftPersons(data) {
   const echoPositions = new Set(sampleUnique(Array.from({ length: count }, (_, i) => i), echoCount));
   const previousIds = new Map();
   const personalityByCallsign = new Map();
+  // Отдельный реестр готовых реплик для каждого характера и типа реплики.
+  const usedPhrases = new Map();
 
   return records.map((record, index) =>
-    finalizePerson(record, echoPositions.has(index), data, previousIds, index + 1, personalityByCallsign),
+    finalizePerson(
+      record, echoPositions.has(index), data, previousIds,
+      index + 1, personalityByCallsign, usedPhrases,
+    ),
   );
 }
