@@ -2101,7 +2101,6 @@ RAULE ECHO — студенческий игровой проект, созда�
       function deskIcon(sprite, label, outline, action) {
         const key = make(root, "", action);
         key.className = "desk-icon";
-        key.title = label;
         key.setAttribute("aria-label", label);
         // place() масштабирует от целочисленных offsetWidth и offsetHeight.
         key.style.width = Math.round(sprite.width) + "px";
@@ -2201,7 +2200,7 @@ RAULE ECHO — студенческий игровой проект, созда�
       const raisedUntil=[0,0,0];
       function picture(data,label,x,y,w,h,action){
         const b=make(rack,"",action);
-        b.title=label; b.setAttribute("aria-label",label);
+        b.setAttribute("aria-label",label);
         Object.assign(b.style,{left:x*2+"px",top:y*2+"px",width:w*2+"px",height:h*2+"px",backgroundImage:"url(data:image/webp;base64,"+data+")"});
         return b;
       }
